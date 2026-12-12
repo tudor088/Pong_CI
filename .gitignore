@@ -7,3 +7,4 @@ Release/
 *.hex
 *.srec
 *.d
+tests/*.exe

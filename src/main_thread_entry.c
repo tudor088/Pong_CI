@@ -5,6 +5,7 @@
 #include "gui/guiapp_specifications.h"
 #include "gui/guiapp_resources.h"
 #include "input_test.h"
+#include "pong_app.h"
 
 #if defined(BSP_BOARD_S7G2_SK)||defined(BSP_BOARD_S5D9_PK)
 #include "hardware/lcd.h"
@@ -80,7 +81,7 @@ void main_thread_entry(void) {
     gx_widget_hide((GX_WIDGET *) &window1.window1_instructions);
     gx_widget_hide((GX_WIDGET *) &window1.window1_windowchanger);
     gx_widget_hide((GX_WIDGET *) &window1.window1_window1_text);
-    gx_widget_draw_set((GX_WIDGET *) &window1, input_test_window_draw);
+    gx_widget_draw_set((GX_WIDGET *) &window1, pong_window_draw);
 
     // window1 is attached to the root by gx_studio_named_widget_create above.
 
@@ -156,7 +157,15 @@ void main_thread_entry(void) {
             gx_system_event_send(&redraw_event);
         }
 
-        if (event_flag != INPUT_TEST_DISPLAY_FLAG)
+        if (0 != (event_flag & PONG_DISPLAY_EVENT_FLAG))
+        {
+            GX_EVENT redraw_event = { 0 };
+            redraw_event.gx_event_type = GX_EVENT_REDRAW;
+            redraw_event.gx_event_target = (GX_WIDGET *) &window1;
+            gx_system_event_send(&redraw_event);
+        }
+
+        if (0 != (event_flag & ~(INPUT_TEST_DISPLAY_FLAG | PONG_DISPLAY_EVENT_FLAG)))
         {
             gx_system_event_send(&g_gx_event);
         }

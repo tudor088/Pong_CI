@@ -2,6 +2,7 @@
 #include "main_thread.h"
 #include "input_test.h"
 #include "qe_touch_config.h"
+#include "pong_app.h"
 
 volatile uint8_t g_input_test_buttons;
 volatile uint32_t g_input_test_irq_up_count;
@@ -106,6 +107,7 @@ void input_thread_entry(void)
 {
     ssp_err_t err;
     uint8_t capacitive_state = 0;
+    PongInput input;
 
     err = g_qe_touch_instance_config01.p_api->open(
             g_qe_touch_instance_config01.p_ctrl,
@@ -138,8 +140,18 @@ void input_thread_entry(void)
         }
 
         g_input_test_buttons = (uint8_t) (capacitive_state | read_mechanical_buttons());
+        /* Physical capacitive controls are intentionally crossed for Player 1:
+           S3 is up and S1 is down. */
+        input.p1_up = 0 != (g_input_test_buttons & INPUT_TEST_P1_DOWN);
+        input.p1_down = 0 != (g_input_test_buttons & INPUT_TEST_P1_UP);
+        input.p2_up = 0 != (g_input_test_buttons & INPUT_TEST_P2_UP);
+        input.p2_down = 0 != (g_input_test_buttons & INPUT_TEST_P2_DOWN);
+        pong_publish_input(&input);
         (void) g_button_irq_pending;
-        (void) tx_event_flags_set(&g_touch_event_flags, INPUT_TEST_DISPLAY_FLAG, TX_OR);
+        if (g_pong_diagnostic_mode)
+        {
+            (void) tx_event_flags_set(&g_touch_event_flags, INPUT_TEST_DISPLAY_FLAG, TX_OR);
+        }
         tx_thread_sleep(1);
     }
 }

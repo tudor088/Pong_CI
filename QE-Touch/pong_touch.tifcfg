@@ -62,7 +62,7 @@
       <TouchIFType>1</TouchIFType>
       <Capacitance>24.942097</Capacitance>
       <DrivePulseFrequency>1.0</DrivePulseFrequency>
-      <Threshold>490</Threshold>
+      <Threshold>350</Threshold>
       <Hysteresis>24</Hysteresis>
       <ScanTime>0.526</ScanTime>
       <CTSUSSDIV>3</CTSUSSDIV>

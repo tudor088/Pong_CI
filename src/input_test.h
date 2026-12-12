@@ -17,5 +17,6 @@ extern volatile uint32_t g_input_test_touch_scan_count;
 extern volatile uint32_t g_input_test_touch_error_count;
 
 void input_test_window_draw(GX_WIDGET * widget);
+void pong_window_draw(GX_WIDGET * widget);
 
 #endif /* INPUT_TEST_H_ */

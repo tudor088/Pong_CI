@@ -5,8 +5,8 @@
 The current implementation uses four onboard buttons. This section supersedes any
 older control wording elsewhere in this document:
 
-- S1 / CTSU TS00 / P204: Player 1 up.
-- S3 / CTSU TS01 / P206: Player 1 down.
+- S1 / CTSU TS00 / P204: Player 1 down.
+- S3 / CTSU TS01 / P206: Player 1 up.
 - S4 / GPIO P006 / IRQ11: Player 2 up.
 - S5 / GPIO P005 / IRQ10: Player 2 down.
 - Both players use identical velocity-based movement. Both directions held for
@@ -17,9 +17,11 @@ older control wording elsewhere in this document:
 The manual SSP/QE configuration is complete for SSP 2.7.0. QE Touch 4.1.0
 generated the two-button configuration in `qe_gen/`, and the generated project
 contains the CTSU framework, CTSU driver, Input Thread, Game Thread and the two
-mechanical-button IRQ instances. The immediate milestone is the four-button
-diagnostic application. Full Pong implementation must wait until the diagnostic
-has been flashed and the four physical controls have been verified on hardware.
+mechanical-button IRQ instances. The four-button diagnostic was validated on
+physical hardware for press, hold, release and simultaneous input. The current
+source now also contains the standalone Pong engine, ThreadX game loop, GUIX
+display path, touchscreen commands and host-side engine tests. Complete
+gameplay, timing and long-run stability remain hardware-validation tasks.
 
 ## Implementation specification for Codex
 
@@ -110,8 +112,8 @@ Use a deterministic initial serve sequence or a simple pseudo-random sequence se
 
 | Input | Action |
 | --- | --- |
-| Hold S1 | Move Player 1 paddle continuously upward |
-| Hold S3 | Move Player 1 paddle continuously downward |
+| Hold S1 | Move Player 1 paddle continuously downward |
+| Hold S3 | Move Player 1 paddle continuously upward |
 | Hold S4 | Move Player 2 paddle continuously upward |
 | Hold S5 | Move Player 2 paddle continuously downward |
 | Hold S4 and S5 | Neutral movement (do not assign arbitrary precedence) |
@@ -465,8 +467,8 @@ the completed QE configuration. Use S1/TS00 and S3/TS01 as velocity buttons;
 there is no slider position, normalization, release sentinel or slider filter.
 
 The installed QE Touch configuration defines two capacitive buttons, not a
-continuous position sensor. S1 / CTSU TS00 / P204 maps to Player 1 up, and S3 /
-CTSU TS01 / P206 maps to Player 1 down. The Input Thread opens
+continuous position sensor. S1 / CTSU TS00 / P204 maps to Player 1 down, and S3 /
+CTSU TS01 / P206 maps to Player 1 up. The Input Thread opens
 `g_qe_touch_instance_config01`, starts a scan, waits for the generated QE
 callback flag, and reads the button bitmask with the installed `dataGet` API.
 No position normalization, release sentinel, slider filtering or slider

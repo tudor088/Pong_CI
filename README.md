@@ -23,6 +23,23 @@ source now also contains the standalone Pong engine, ThreadX game loop, GUIX
 display path, touchscreen commands and host-side engine tests. Complete
 gameplay, timing and long-run stability remain hardware-validation tasks.
 
+### Current implementation and validation notes
+
+The source implementation now includes the pure-C Pong engine, host-side tests,
+the ThreadX Game Thread and Display Thread, GUIX game/menu rendering,
+touchscreen commands, explicit game/thread state machines, RTOS synchronization,
+and optional runtime instrumentation. The default firmware is playable Pong;
+`PONG_CONTEXT_BENCHMARK` is `0` by default. A separate benchmark mode reuses
+the existing Input and Game Threads and collects 100 DWT/semaphore/
+`tx_thread_relinquish()` samples without creating a benchmark-only thread.
+
+The verified build and test procedures are documented in
+[docs/setup.md](docs/setup.md), the actual ownership and FSM design is in
+[docs/architecture.md](docs/architecture.md), and the debugger variables and
+memory report are in [docs/measurements.md](docs/measurements.md). No physical
+timing, latency, display-rate or long-run stability values are claimed until
+they are measured on the SK-S7G2.
+
 ## Implementation specification for Codex
 
 Implement a complete, playable, two-player Pong game on the **Renesas Synergy SK-S7G2 Starter Kit**, written in C and running on **ThreadX**, using the board's integrated LCD, two capacitive buttons and two mechanical push buttons. Use the Renesas Synergy Software Package (SSP) and GUIX already available in the development environment.

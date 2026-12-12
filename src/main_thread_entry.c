@@ -155,6 +155,7 @@ void main_thread_entry(void) {
             redraw_event.gx_event_type = GX_EVENT_REDRAW;
             redraw_event.gx_event_target = (GX_WIDGET *) &window1;
             gx_system_event_send(&redraw_event);
+            g_pong_performance.guix_event_submissions++;
         }
 
         if (0 != (event_flag & PONG_DISPLAY_EVENT_FLAG))
@@ -163,6 +164,7 @@ void main_thread_entry(void) {
             redraw_event.gx_event_type = GX_EVENT_REDRAW;
             redraw_event.gx_event_target = (GX_WIDGET *) &window1;
             gx_system_event_send(&redraw_event);
+            g_pong_performance.guix_event_submissions++;
         }
 
         if (0 != (event_flag & ~(INPUT_TEST_DISPLAY_FLAG | PONG_DISPLAY_EVENT_FLAG)))

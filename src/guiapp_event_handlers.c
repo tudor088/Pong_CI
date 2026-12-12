@@ -144,6 +144,7 @@ void pong_window_draw(GX_WIDGET * widget)
 {
     PongRenderState render;
 
+    g_pong_performance.guix_draw_count++;
     gx_window_draw((GX_WINDOW *) widget);
     if (g_pong_diagnostic_mode)
     {

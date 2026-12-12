@@ -4,6 +4,8 @@
 #include "qe_touch_config.h"
 #include "pong_app.h"
 
+extern TX_THREAD input_thread;
+
 volatile uint8_t g_input_test_buttons;
 volatile uint32_t g_input_test_irq_up_count;
 volatile uint32_t g_input_test_irq_down_count;
@@ -11,9 +13,34 @@ volatile uint32_t g_input_test_touch_scan_count;
 volatile uint32_t g_input_test_touch_error_count;
 
 static volatile uint8_t g_button_irq_pending;
+#if !PONG_CONTEXT_BENCHMARK
 static uint8_t g_mechanical_stable;
 static uint8_t g_mechanical_last_raw;
 static uint8_t g_mechanical_same_count;
+#endif
+
+#if PONG_CONTEXT_BENCHMARK
+static void input_thread_benchmark_entry(void)
+{
+    UINT old_priority;
+    UINT old_threshold;
+    uint32_t sample;
+
+    (void) tx_thread_priority_change(&input_thread, 5, &old_priority);
+    (void) tx_thread_preemption_change(&input_thread, 5, &old_threshold);
+    pong_dwt_start();
+
+    for (sample = 0; sample < PONG_BENCHMARK_SAMPLE_COUNT; sample++)
+    {
+        (void) tx_semaphore_get(&g_pong_benchmark_go_input, TX_WAIT_FOREVER);
+        g_pong_benchmark.samples[sample] = pong_dwt_now() - g_pong_benchmark_start_cycles;
+        (void) tx_semaphore_put(&g_pong_benchmark_done);
+        tx_thread_relinquish();
+    }
+
+    (void) tx_semaphore_get(&g_pong_benchmark_hold, TX_WAIT_FOREVER);
+}
+#endif
 
 void button_up_callback(external_irq_callback_args_t * p_args)
 {
@@ -29,6 +56,7 @@ void button_down_callback(external_irq_callback_args_t * p_args)
     g_button_irq_pending |= INPUT_TEST_P2_DOWN;
 }
 
+#if !PONG_CONTEXT_BENCHMARK
 static uint8_t read_mechanical_buttons(void)
 {
     ioport_level_t level;
@@ -101,10 +129,15 @@ static uint8_t read_capacitive_buttons(void)
 
     return state;
 }
+#endif
 
 /* Input Thread entry function */
 void input_thread_entry(void)
 {
+#if PONG_CONTEXT_BENCHMARK
+    input_thread_benchmark_entry();
+    return;
+#else
     ssp_err_t err;
     uint8_t capacitive_state = 0;
     PongInput input;
@@ -147,6 +180,10 @@ void input_thread_entry(void)
         input.p2_up = 0 != (g_input_test_buttons & INPUT_TEST_P2_UP);
         input.p2_down = 0 != (g_input_test_buttons & INPUT_TEST_P2_DOWN);
         pong_publish_input(&input);
+        g_pong_performance.mechanical_irq_up_count = g_input_test_irq_up_count;
+        g_pong_performance.mechanical_irq_down_count = g_input_test_irq_down_count;
+        g_pong_performance.capacitive_scan_count = g_input_test_touch_scan_count;
+        g_pong_performance.capacitive_scan_error_count = g_input_test_touch_error_count;
         (void) g_button_irq_pending;
         if (g_pong_diagnostic_mode)
         {
@@ -154,4 +191,5 @@ void input_thread_entry(void)
         }
         tx_thread_sleep(1);
     }
+#endif
 }

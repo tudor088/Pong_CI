@@ -1,0 +1,9 @@
+Debug/
+Release/
+.metadata/
+*.o
+*.elf
+*.map
+*.hex
+*.srec
+*.d

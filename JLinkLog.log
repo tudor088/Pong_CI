@@ -1,0 +1,2421 @@
+T78D4 000:000.581   SEGGER J-Link V7.98b Log File
+T78D4 000:000.718   DLL Compiled: Jul 31 2024 16:10:46
+T78D4 000:000.735   Logging started @ 2026-12-12 17:41
+T78D4 000:000.750   Process: C:\Users\Tudor\.eclipse\com.renesas.platform_888051624\DebugComp\Synergy\e2-server-gdb.exe
+T78D4 000:000.767 - 0.764ms
+T78D4 000:000.792 JLINK_GetDLLVersion()
+T78D4 000:000.808 - 0.016ms returns 79802
+T78D4 000:003.515 JLINK_OpenEx(...)
+T78D4 000:009.290   Firmware: J-Link OB RX621-ARM-SWD V1 compiled Mar  8 2017 13:46:30
+T78D4 000:009.860   Firmware: J-Link OB RX621-ARM-SWD V1 compiled Mar  8 2017 13:46:30
+T78D4 000:010.070   Decompressing FW timestamp took 146 us
+T78D4 000:011.398   Hardware: V2.10
+T78D4 000:011.438   S/N: 708001807
+T78D4 000:011.573   OEM: SEGGER
+T78D4 000:011.580   Feature(s): None
+T78D4 000:012.034   Bootloader: (Could not read)
+T78D4 000:012.641   TELNET listener socket opened on port 19021
+T78D4 000:012.880   WEBSRV WEBSRV_Init(): Starting webserver thread(s)
+T78D4 000:013.033   WEBSRV Webserver running on local port 19080
+T78D4 000:013.160   Looking for J-Link GUI Server exe at: C:\Users\Tudor\.eclipse\com.renesas.platform_888051624\DebugComp\Synergy\ARM\Segger\JLinkGUIServer.exe
+T78D4 000:013.379   Looking for J-Link GUI Server exe at: \JLinkGUIServer.exe
+T78D4 000:315.385   Failed to connect to J-Link GUI Server.
+T78D4 000:315.421 - 311.899ms returns "O.K."
+T78D4 000:315.570 JLINK_ExecCommand("ProjectFile=D:\Facultate\MASTER_I\Pong_CI/GUIApp Debug.jlink", ...). 
+T78D4 000:334.281 - 18.714ms returns 0x00
+T78D4 000:334.630 JLINK_ExecCommand("device=R7FS7G27H", ...). 
+T78D4 000:335.571   Flash bank @ 0x40120040: SFL: Parsing sectorization info from ELF file
+T78D4 000:335.582     FlashDevice.SectorInfo[0]: .SectorSize = 0x00000030, .SectorStartAddr = 0x00000000
+T78D4 000:340.498   Device "R7FS7G27H" selected.
+T78D4 000:341.152 - 6.509ms returns 0x00
+T78D4 000:341.240 JLINK_ExecCommand("SetCPUConnectIDCODE = FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", ...). 
+T78D4 000:341.259 - 0.006ms returns 0x00
+T78D4 000:341.270 JLINK_TIF_GetAvailable(...)
+T78D4 000:341.432 - 0.161ms
+T78D4 000:341.448 JLINK_TIF_Select(JLINKARM_TIF_SWD)
+T78D4 000:341.941 - 0.493ms returns 0x00
+T78D4 000:341.964 JLINK_SetSpeed(0)
+T78D4 000:342.145   InitTarget() start
+T78D4 000:342.161    J-Link Script File: Executing InitTarget()
+T78D4 000:342.177   Identifying target device...
+T78D4 000:342.188   SWD selected. Executing JTAG -> SWD switching sequence...
+T78D4 000:345.057   Initializing DAP...
+T78D4 000:347.724   DAP initialized successfully.
+T78D4 000:351.753   Low power mode detected. Waking device from low power mode.
+T78D4 000:360.539   InitTarget() end - Took 18.3ms
+T78D4 000:362.382   Found SW-DP with ID 0x5BA02477
+T78D4 000:367.278   Old FW that does not support reading DPIDR via DAP jobs
+T78D4 000:372.173   DPv0 detected
+T78D4 000:372.190   CoreSight SoC-400 or earlier
+T78D4 000:372.197   Scanning AP map to find all available APs
+T78D4 000:376.805   AP[2]: Stopped AP scan as end of AP map has been reached
+T78D4 000:376.835   AP[0]: AHB-AP (IDR: 0x24770011)
+T78D4 000:376.845   AP[1]: APB-AP (IDR: 0x44770002)
+T78D4 000:376.856   Iterating through AP map to find AHB-AP to use
+T78D4 000:382.017   AP[0]: Core found
+T78D4 000:382.036   AP[0]: AHB-AP ROM base: 0xE00FF000
+T78D4 000:384.726   CPUID register: 0x410FC241. Implementer code: 0x41 (ARM)
+T78D4 000:384.746   Found Cortex-M4 r0p1, Little endian.
+T78D4 000:384.948   -- Max. mem block: 0x0000E9C8
+T78D4 000:385.520   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T78D4 000:387.306   CPU_ReadMem(4 bytes @ 0xE0002000)
+T78D4 000:389.101   FPUnit: 6 code (BP) slots and 2 literal slots
+T78D4 000:389.118   CPU_ReadMem(4 bytes @ 0xE000EDFC)
+T78D4 000:390.893   CPU_ReadMem(4 bytes @ 0xE0001000)
+T78D4 000:392.749   CPU_WriteMem(4 bytes @ 0xE0001000)
+T78D4 000:394.519   CPU_ReadMem(4 bytes @ 0xE000ED88)
+T78D4 000:396.307   CPU_WriteMem(4 bytes @ 0xE000ED88)
+T78D4 000:398.049   CPU_ReadMem(4 bytes @ 0xE000ED88)
+T78D4 000:399.811   CPU_WriteMem(4 bytes @ 0xE000ED88)
+T78D4 000:401.638   CoreSight components:
+T78D4 000:401.659   ROMTbl[0] @ E00FF000
+T78D4 000:401.671   CPU_ReadMem(64 bytes @ 0xE00FF000)
+T78D4 000:407.343   CPU_ReadMem(32 bytes @ 0xE000EFE0)
+T78D4 000:410.967   [0][0]: E000E000 CID B105E00D PID 000BB00C SCS-M7
+T78D4 000:410.990   CPU_ReadMem(32 bytes @ 0xE0001FE0)
+T78D4 000:414.577   [0][1]: E0001000 CID B105E00D PID 003BB002 DWT
+T78D4 000:414.592   CPU_ReadMem(32 bytes @ 0xE0002FE0)
+T78D4 000:418.198   [0][2]: E0002000 CID B105E00D PID 002BB003 FPB
+T78D4 000:418.213   CPU_ReadMem(32 bytes @ 0xE0000FE0)
+T78D4 000:421.804   [0][3]: E0000000 CID B105E00D PID 003BB001 ITM
+T78D4 000:421.828   CPU_ReadMem(32 bytes @ 0xE0040FE0)
+T78D4 000:425.472   [0][4]: E0040000 CID B105900D PID 000BB9A1 TPIU
+T78D4 000:425.501   CPU_ReadMem(32 bytes @ 0xE0041FE0)
+T78D4 000:429.094   [0][5]: E0041000 CID B105900D PID 000BB925 ETM
+T78D4 000:429.113   CPU_ReadMem(32 bytes @ 0xE0042FE0)
+T78D4 000:432.765   [0][6]: E0042000 CID B105900D PID 002BB908 CSTF
+T78D4 000:432.787   CPU_ReadMem(32 bytes @ 0xE0043FE0)
+T78D4 000:436.377   [0][7]: E0043000 CID B105900D PID 001BB961 TMC
+T78D4 000:436.399   CPU_ReadMem(32 bytes @ 0xE0044FE0)
+T78D4 000:440.002   [0][8]: E0044000 CID B105F00D PID 001BB101 TSG
+T78D4 000:440.124 - 98.162ms
+T78D4 000:440.147 JLINK_SetEndian(ARM_ENDIAN_LITTLE)
+T78D4 000:440.153 - 0.005ms returns 0
+T78D4 000:440.159 JLINK_SetInitRegsOnReset(OFF)
+T78D4 000:440.163 - 0.005ms returns 1
+T78D4 000:440.172 JLINK_SetResetType(JLINKARM_CM3_RESET_TYPE_CONNECT_UNDER_RESET)
+T78D4 000:440.177 - 0.005ms returns JLINKARM_CM3_RESET_TYPE_NORMAL
+T78D4 000:440.226 JLINK_ExecCommand("EnableFlashBPs", ...). 
+T78D4 000:440.234 - 0.000ms returns 0x00
+T78D4 000:440.242 JLINK_ExecCommand("SetAllowFlashCache = 1", ...). 
+T78D4 000:440.248 - 0.000ms returns 0x01
+T78D4 000:440.255 JLINK_ExecCommand("SetRestartOnClose = 0", ...). 
+T78D4 000:440.262 - 0.001ms returns 0x01
+T78D4 000:440.271 JLINK_EnableSoftBPs(ON)
+T78D4 000:440.275 - 0.007ms
+T78D4 000:440.283 JLINK_Connect()
+T78D4 000:440.438   InitTarget() start
+T78D4 000:440.448    J-Link Script File: Executing InitTarget()
+T78D4 000:440.455   Identifying target device...
+T78D4 000:440.462   SWD selected. Executing JTAG -> SWD switching sequence...
+T78D4 000:441.448   Initializing DAP...
+T78D4 000:442.846   DAP initialized successfully.
+T78D4 000:448.418   InitTarget() end - Took 7.96ms
+T78D4 000:448.956   Found SW-DP with ID 0x5BA02477
+T78D4 000:451.361   Old FW that does not support reading DPIDR via DAP jobs
+T78D4 000:453.715   DPv0 detected
+T78D4 000:453.731   CoreSight SoC-400 or earlier
+T78D4 000:453.739   AP map detection skipped. Manually configured AP map found.
+T78D4 000:453.746   AP[0]: AHB-AP (IDR: Not set)
+T78D4 000:456.298   AP[0]: Core found
+T78D4 000:456.312   AP[0]: AHB-AP ROM base: 0xE00FF000
+T78D4 000:457.716   CPUID register: 0x410FC241. Implementer code: 0x41 (ARM)
+T78D4 000:457.735   Found Cortex-M4 r0p1, Little endian.
+T78D4 000:457.856   -- Max. mem block: 0x0000E910
+T78D4 000:457.885   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T78D4 000:458.243   CPU_ReadMem(4 bytes @ 0xE0002000)
+T78D4 000:458.596   FPUnit: 6 code (BP) slots and 2 literal slots
+T78D4 000:458.605   CPU_ReadMem(4 bytes @ 0xE000EDFC)
+T78D4 000:458.985   CPU_ReadMem(4 bytes @ 0xE0001000)
+T78D4 000:459.315   CPU_WriteMem(4 bytes @ 0xE0001000)
+T78D4 000:459.721   CPU_ReadMem(4 bytes @ 0xE000ED88)
+T78D4 000:460.065   CPU_WriteMem(4 bytes @ 0xE000ED88)
+T78D4 000:460.394   CPU_ReadMem(4 bytes @ 0xE000ED88)
+T78D4 000:460.714   CPU_WriteMem(4 bytes @ 0xE000ED88)
+T78D4 000:461.044   CoreSight components:
+T78D4 000:461.053   ROMTbl[0] @ E00FF000
+T78D4 000:461.061   CPU_ReadMem(64 bytes @ 0xE00FF000)
+T78D4 000:461.913   CPU_ReadMem(32 bytes @ 0xE000EFE0)
+T78D4 000:462.478   [0][0]: E000E000 CID B105E00D PID 000BB00C SCS-M7
+T78D4 000:462.494   CPU_ReadMem(32 bytes @ 0xE0001FE0)
+T78D4 000:463.077   [0][1]: E0001000 CID B105E00D PID 003BB002 DWT
+T78D4 000:463.090   CPU_ReadMem(32 bytes @ 0xE0002FE0)
+T78D4 000:463.750   [0][2]: E0002000 CID B105E00D PID 002BB003 FPB
+T78D4 000:463.838   CPU_ReadMem(32 bytes @ 0xE0000FE0)
+T78D4 000:464.422   [0][3]: E0000000 CID B105E00D PID 003BB001 ITM
+T78D4 000:464.435   CPU_ReadMem(32 bytes @ 0xE0040FE0)
+T78D4 000:464.999   [0][4]: E0040000 CID B105900D PID 000BB9A1 TPIU
+T78D4 000:465.011   CPU_ReadMem(32 bytes @ 0xE0041FE0)
+T78D4 000:465.584   [0][5]: E0041000 CID B105900D PID 000BB925 ETM
+T78D4 000:465.595   CPU_ReadMem(32 bytes @ 0xE0042FE0)
+T78D4 000:466.164   [0][6]: E0042000 CID B105900D PID 002BB908 CSTF
+T78D4 000:466.174   CPU_ReadMem(32 bytes @ 0xE0043FE0)
+T78D4 000:466.734   [0][7]: E0043000 CID B105900D PID 001BB961 TMC
+T78D4 000:466.746   CPU_ReadMem(32 bytes @ 0xE0044FE0)
+T78D4 000:467.315   [0][8]: E0044000 CID B105F00D PID 001BB101 TSG
+T78D4 000:467.330 - 27.045ms returns 0x00
+T78D4 000:467.397 JLINK_Halt()
+T78D4 000:471.324 - 3.925ms returns 0x00
+T78D4 000:471.345 JLINK_IsHalted()
+T78D4 000:471.359 - 0.014ms returns TRUE
+T78D4 000:471.369 JLINK_ResetPullsRESET(ON)
+T78D4 000:471.376 - 0.007ms
+T78D4 000:471.385 JLINK_Reset()
+T78D4 000:471.411   CPU_WriteMem(4 bytes @ 0xE000EDF0)
+T78D4 000:471.763   CPU_WriteMem(4 bytes @ 0xE000EDFC)
+T78D4 000:472.101   Reset: Halt core after reset via DEMCR.VC_CORERESET.
+T78D4 000:472.372   Reset: Reset device via AIRCR.SYSRESETREQ.
+T78D4 000:472.395   CPU_WriteMem(4 bytes @ 0xE000ED0C)
+T78D4 000:525.417   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T78D4 000:525.779   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T78D4 000:526.480   CPU_WriteMem(4 bytes @ 0xE000EDFC)
+T78D4 000:532.275   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T78D4 000:536.559   CPU_WriteMem(4 bytes @ 0xE0002000)
+T78D4 000:536.938   CPU_ReadMem(4 bytes @ 0xE000EDFC)
+T78D4 000:537.394   CPU_ReadMem(4 bytes @ 0xE0001000)
+T78D4 000:537.769 - 66.384ms
+T78D4 000:537.850 JLINK_ReadMemEx(0x407FB19C, 0x8 Bytes, Flags = 0x00000004)
+T78D4 000:537.875   CPU_ReadMem(8 bytes @ 0x407FB19C)
+T78D4 000:538.264   Data:  00 80 00 01 00 00 00 00
+T78D4 000:538.274 - 0.424ms returns 8 (0x8)
+T78D4 000:538.292 JLINK_ReadMem(0x01008024, 0x10 Bytes, ...)
+T78D4 000:538.301   CPU_ReadMem(16 bytes @ 0x01008024)
+T78D4 000:538.747   Data:  52 37 46 53 37 47 32 37 48 33 41 30 31 43 46 43
+T78D4 000:538.760 - 0.467ms returns 0
+T78D4 000:538.771 JLINK_IsHalted()
+T78D4 000:538.777 - 0.005ms returns TRUE
+T78D4 000:539.013 JLINK_MeasureCPUSpeed(RAMAddr = 0xFFFFFFFF)
+T78D4 000:539.024   CPU_ReadMem(16 bytes @ 0x1FFE0000)
+T78D4 000:539.515   CPU_ReadMem(64 bytes @ 0x1FFE0000)
+T78D4 000:540.386    -- Updating C cache (64 bytes @ 0x1FFE0000)
+T78D4 000:540.400    -- Read from C cache (6 bytes @ 0x1FFE0000)
+T78D4 000:540.412   CPU_ReadMem(4 bytes @ 0xE000ED90)
+T78D4 000:540.746   CPU_ReadMem(4 bytes @ 0xE000ED94)
+T78D4 000:541.109   CPU_WriteMem(16 bytes @ 0x1FFE0000)
+T78D4 000:541.574   CPU_WriteMem(6 bytes @ 0x1FFE0000)
+T78D4 000:542.057   CPU_ReadMem(64 bytes @ 0x1FFE0000)
+T78D4 000:542.936    -- Updating C cache (64 bytes @ 0x1FFE0000)
+T78D4 000:542.956    -- Read from C cache (6 bytes @ 0x1FFE0000)
+T78D4 000:542.974   CPU_WriteMem(4 bytes @ 0xE0002008)
+T78D4 000:542.982   CPU_WriteMem(4 bytes @ 0xE000200C)
+T78D4 000:542.989   CPU_WriteMem(4 bytes @ 0xE0002010)
+T78D4 000:542.996   CPU_WriteMem(4 bytes @ 0xE0002014)
+T78D4 000:543.003   CPU_WriteMem(4 bytes @ 0xE0002018)
+T78D4 000:543.010   CPU_WriteMem(4 bytes @ 0xE000201C)
+T78D4 000:550.988   CPU_WriteMem(4 bytes @ 0xE0002008)
+T78D4 000:551.335   CPU_WriteMem(4 bytes @ 0xE000200C)
+T78D4 000:551.728   CPU_WriteMem(4 bytes @ 0xE0002010)
+T78D4 000:552.072   CPU_WriteMem(4 bytes @ 0xE0002014)
+T78D4 000:552.424   CPU_WriteMem(4 bytes @ 0xE0002018)
+T78D4 000:552.757   CPU_WriteMem(4 bytes @ 0xE000201C)
+T78D4 000:580.131   CPU_WriteMem(6 bytes @ 0x1FFE0000)
+T78D4 000:580.584   ClockFreq: 1997100 Hz
+T78D4 000:580.597 - 41.583ms returns 1997100
+T78D4 000:580.629 JLINK_ReadReg(XPSR)
+T78D4 000:580.641 - 0.011ms returns 0x01000000
+T84B8 002:657.044 JLINK_WriteMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 002:657.066   Data:  00 00 00 00
+T84B8 002:657.268   CPU_WriteMem(4 bytes @ 0x200496DC)
+T84B8 002:657.720 - 0.676ms returns 0x4
+T84B8 002:658.283 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 002:658.305   CPU_ReadMem(64 bytes @ 0x200496C0)
+T84B8 002:659.194    -- Updating C cache (64 bytes @ 0x200496C0)
+T84B8 002:659.218    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 002:659.229   Data:  00 00 00 00
+T84B8 002:659.242 - 0.959ms returns 0
+T84B8 002:659.300 JLINK_ReadReg(XPSR)
+T84B8 002:659.727 - 0.426ms returns 0x01000000
+T84B8 002:659.754 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 002:659.763    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 002:659.771   Data:  00 00 00 00
+T84B8 002:659.778 - 0.023ms returns 0
+T84B8 002:678.321 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 002:678.346    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 002:678.354   Data:  00 00 00 00
+T84B8 002:678.363 - 0.042ms returns 0
+T84B8 002:678.407 JLINK_ReadReg(XPSR)
+T84B8 002:678.415 - 0.008ms returns 0x01000000
+T84B8 002:678.425 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 002:678.431    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 002:678.437   Data:  00 00 00 00
+T84B8 002:678.444 - 0.019ms returns 0
+T84B8 002:803.610 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 002:803.642    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 002:803.650   Data:  00 00 00 00
+T84B8 002:803.658 - 0.048ms returns 0
+T84B8 002:803.704 JLINK_ReadReg(XPSR)
+T84B8 002:803.713 - 0.008ms returns 0x01000000
+T84B8 002:803.723 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 002:803.729    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 002:803.736   Data:  00 00 00 00
+T84B8 002:803.743 - 0.019ms returns 0
+T84B8 003:069.246 JLINK_BeginDownload(Flags = 0x00000000)
+T84B8 003:069.268 - 0.021ms
+T84B8 003:086.874 JLINK_WriteMem(0x00000000, 0xBC0 Bytes, ...)
+T84B8 003:086.894   Data:  38 2C 05 20 A9 5E 01 00 59 59 01 00 A5 5E 01 00 ...
+T84B8 003:087.120   completely In flash
+T84B8 003:087.132 - 0.258ms returns 0xBC0
+T84B8 003:087.512 JLINK_WriteMem(0x00000BC0, 0xBB0 Bytes, ...)
+T84B8 003:087.524   Data:  74 01 00 90 38 46 06 F0 AD FE B0 06 00 F1 B2 80 ...
+T84B8 003:087.536   completely In flash
+T84B8 003:087.544 - 0.032ms returns 0xBB0
+T84B8 003:087.817 JLINK_WriteMem(0x00001770, 0xBB0 Bytes, ...)
+T84B8 003:087.827   Data:  CD E9 00 6A 12 B2 28 46 07 93 FF F7 D1 FB E9 6A ...
+T84B8 003:087.840   completely In flash
+T84B8 003:087.848 - 0.031ms returns 0xBB0
+T84B8 003:088.107 JLINK_WriteMem(0x00002320, 0xBC0 Bytes, ...)
+T84B8 003:088.117   Data:  00 32 1C EB 02 02 02 D5 0F 33 42 F1 00 02 DB F8 ...
+T84B8 003:088.129   completely In flash
+T84B8 003:088.137 - 0.029ms returns 0xBC0
+T84B8 003:088.389 JLINK_WriteMem(0x00002EE0, 0xBB0 Bytes, ...)
+T84B8 003:088.398   Data:  FF 41 42 F8 04 1B 1A 61 D6 E7 18 46 FF F7 40 FC ...
+T84B8 003:088.420   completely In flash
+T84B8 003:088.428 - 0.039ms returns 0xBB0
+T84B8 003:088.680 JLINK_WriteMem(0x00003A90, 0xBC0 Bytes, ...)
+T84B8 003:088.689   Data:  02 32 8E E7 00 00 FF FF 70 B5 05 9D 04 9E D5 F8 ...
+T84B8 003:088.697   completely In flash
+T84B8 003:088.705 - 0.025ms returns 0xBC0
+T84B8 003:088.947 JLINK_WriteMem(0x00004650, 0xBC0 Bytes, ...)
+T84B8 003:088.955   Data:  14 00 10 60 C4 F8 BC 31 3F F7 00 AF D4 F8 C0 31 ...
+T84B8 003:088.978   completely In flash
+T84B8 003:088.986 - 0.039ms returns 0xBC0
+T84B8 003:089.231 JLINK_WriteMem(0x00005210, 0xBC0 Bytes, ...)
+T84B8 003:089.239   Data:  1A B2 09 B2 00 F0 A7 82 00 26 20 AB 18 46 01 96 ...
+T84B8 003:089.248   completely In flash
+T84B8 003:089.255 - 0.024ms returns 0xBC0
+T84B8 003:089.496 JLINK_WriteMem(0x00005DD0, 0xBB0 Bytes, ...)
+T84B8 003:089.504   Data:  74 A0 BD F9 70 90 DD F8 78 B0 16 46 0A 46 B0 F8 ...
+T84B8 003:089.516   completely In flash
+T84B8 003:089.524 - 0.028ms returns 0xBB0
+T84B8 003:089.766 JLINK_WriteMem(0x00006980, 0xBC0 Bytes, ...)
+T84B8 003:089.775   Data:  CD E9 05 12 48 46 A0 47 AB 45 DD E9 05 12 D8 D1 ...
+T84B8 003:089.784   completely In flash
+T84B8 003:089.792 - 0.026ms returns 0xBC0
+T84B8 003:090.032 JLINK_WriteMem(0x00007540, 0xBC0 Bytes, ...)
+T84B8 003:090.089   Data:  85 F8 0C 21 85 F8 0E 31 00 20 84 F8 C6 01 70 BD ...
+T84B8 003:090.105   completely In flash
+T84B8 003:090.113 - 0.080ms returns 0xBC0
+T84B8 003:090.361 JLINK_WriteMem(0x00008100, 0xBC0 Bytes, ...)
+T84B8 003:090.370   Data:  01 97 50 46 FB F7 C8 FC 2E 9B 59 07 00 F1 92 81 ...
+T84B8 003:090.378   completely In flash
+T84B8 003:090.386 - 0.024ms returns 0xBC0
+T84B8 003:090.630 JLINK_WriteMem(0x00008CC0, 0xB90 Bytes, ...)
+T84B8 003:090.638   Data:  00 2B BF F6 BF AE 0D F1 26 03 00 93 63 6A 06 93 ...
+T84B8 003:090.650   completely In flash
+T84B8 003:090.657 - 0.028ms returns 0xB90
+T84B8 003:090.930 JLINK_WriteMem(0x00009850, 0xB50 Bytes, ...)
+T84B8 003:090.939   Data:  88 09 FE 1F 48 56 03 00 00 E1 00 E0 FC EC 00 E0 ...
+T84B8 003:090.949   completely In flash
+T84B8 003:090.957 - 0.027ms returns 0xB50
+T84B8 003:091.204 JLINK_WriteMem(0x0000A3A0, 0xBA0 Bytes, ...)
+T84B8 003:091.212   Data:  5A 68 00 2A 32 D0 23 4A 01 68 91 42 04 46 3E D0 ...
+T84B8 003:091.221   completely In flash
+T84B8 003:091.228 - 0.025ms returns 0xBA0
+T84B8 003:091.472 JLINK_WriteMem(0x0000AF40, 0xB90 Bytes, ...)
+T84B8 003:091.480   Data:  10 9B 0E 94 1A 0C 11 9B 4F EA 1C 41 18 0C A4 46 ...
+T84B8 003:091.489   completely In flash
+T84B8 003:091.497 - 0.025ms returns 0xB90
+T84B8 003:091.756 JLINK_WriteMem(0x0000BAD0, 0xB80 Bytes, ...)
+T84B8 003:091.765   Data:  00 30 0C 4A 42 F8 23 00 94 F9 01 20 01 33 03 2A ...
+T84B8 003:091.774   completely In flash
+T84B8 003:091.781 - 0.025ms returns 0xB80
+T84B8 003:092.030 JLINK_WriteMem(0x0000C650, 0xB40 Bytes, ...)
+T84B8 003:092.038   Data:  84 F8 20 30 57 D8 63 6A 02 2B 02 D1 A3 6A 03 2B ...
+T84B8 003:092.047   completely In flash
+T84B8 003:092.054 - 0.024ms returns 0xB40
+T84B8 003:092.300 JLINK_WriteMem(0x0000D190, 0xB60 Bytes, ...)
+T84B8 003:092.308   Data:  FB FA 63 68 00 2B A2 D0 00 23 63 60 04 B0 BD E8 ...
+T84B8 003:092.318   completely In flash
+T84B8 003:092.325 - 0.025ms returns 0xB60
+T84B8 003:092.572 JLINK_WriteMem(0x0000DCF0, 0xB40 Bytes, ...)
+T84B8 003:092.580   Data:  0B 03 36 B2 1B 01 04 96 01 93 30 26 00 23 40 46 ...
+T84B8 003:092.589   completely In flash
+T84B8 003:092.597 - 0.025ms returns 0xB40
+T84B8 003:092.886 JLINK_WriteMem(0x0000E830, 0xBA0 Bytes, ...)
+T84B8 003:092.901   Data:  6F FF E3 6A 02 2B 3F F4 C7 AE F1 E7 FB F7 4A FF ...
+T84B8 003:092.911   completely In flash
+T84B8 003:092.919 - 0.032ms returns 0xBA0
+T84B8 003:093.371 JLINK_WriteMem(0x0000F3D0, 0xBC0 Bytes, ...)
+T84B8 003:093.391   Data:  01 46 3C 22 20 46 21 F0 73 F8 AD F8 18 70 07 9F ...
+T84B8 003:093.404   completely In flash
+T84B8 003:093.416 - 0.044ms returns 0xBC0
+T84B8 003:093.719 JLINK_WriteMem(0x0000FF90, 0xBD0 Bytes, ...)
+T84B8 003:093.737   Data:  8D F8 0C 20 1A 78 C2 F3 C0 12 8D F8 0C 20 9D F8 ...
+T84B8 003:093.756   completely In flash
+T84B8 003:093.772 - 0.054ms returns 0xBD0
+T84B8 003:094.105 JLINK_WriteMem(0x00010B60, 0xBC0 Bytes, ...)
+T84B8 003:094.123   Data:  5A 71 5A 79 42 F0 02 02 5A 71 5A 79 42 F0 04 02 ...
+T84B8 003:094.143   completely In flash
+T84B8 003:094.160 - 0.055ms returns 0xBC0
+T84B8 003:094.502 JLINK_WriteMem(0x00011720, 0xBB0 Bytes, ...)
+T84B8 003:094.512   Data:  86 B0 00 29 00 F0 C6 80 06 46 00 28 00 F0 C2 80 ...
+T84B8 003:094.520   completely In flash
+T84B8 003:094.528 - 0.025ms returns 0xBB0
+T84B8 003:094.808 JLINK_WriteMem(0x000122D0, 0xBC0 Bytes, ...)
+T84B8 003:094.822   Data:  68 0A FE 1F 80 B1 09 4B 02 68 9A 42 0A D1 10 B4 ...
+T84B8 003:094.832   completely In flash
+T84B8 003:094.839 - 0.031ms returns 0xBC0
+T84B8 003:095.136 JLINK_WriteMem(0x00012E90, 0xB90 Bytes, ...)
+T84B8 003:095.145   Data:  04 C0 48 88 6C F3 09 02 B1 F8 06 C0 A3 F8 C8 23 ...
+T84B8 003:095.154   completely In flash
+T84B8 003:095.161 - 0.025ms returns 0xB90
+T84B8 003:095.405 JLINK_WriteMem(0x00013A20, 0xBA0 Bytes, ...)
+T84B8 003:095.414   Data:  50 30 00 2B 52 D1 D4 F8 D0 23 80 23 63 F3 17 42 ...
+T84B8 003:095.422   completely In flash
+T84B8 003:095.430 - 0.025ms returns 0xBA0
+T84B8 003:095.672 JLINK_WriteMem(0x000145C0, 0xBC0 Bytes, ...)
+T84B8 003:095.693   Data:  6F F3 C7 13 00 20 84 F8 3E 30 01 F0 09 FC 00 20 ...
+T84B8 003:095.703   completely In flash
+T84B8 003:095.710 - 0.038ms returns 0xBC0
+T84B8 003:095.962 JLINK_WriteMem(0x00015180, 0xBC0 Bytes, ...)
+T84B8 003:095.974   Data:  31 78 03 29 02 D0 00 29 40 F0 BB 80 E8 69 FF F7 ...
+T84B8 003:095.982   completely In flash
+T84B8 003:095.990 - 0.027ms returns 0xBC0
+T84B8 003:096.222 JLINK_WriteMem(0x00015D40, 0xBC0 Bytes, ...)
+T84B8 003:096.232   Data:  C8 0A FE 1F 0B 4B 10 B4 1C 68 84 B1 0A 4B 00 68 ...
+T84B8 003:096.241   completely In flash
+T84B8 003:096.249 - 0.027ms returns 0xBC0
+T84B8 003:096.502 JLINK_WriteMem(0x00016900, 0xBD0 Bytes, ...)
+T84B8 003:096.511   Data:  88 B0 92 46 0A 46 56 F8 33 10 B5 F9 1C 30 00 93 ...
+T84B8 003:096.520   completely In flash
+T84B8 003:096.527 - 0.025ms returns 0xBD0
+T84B8 003:096.790 JLINK_WriteMem(0x000174D0, 0xBD0 Bytes, ...)
+T84B8 003:096.799   Data:  38 BD 12 20 38 BD 11 20 38 BD 07 20 38 BD 00 BF ...
+T84B8 003:096.808   completely In flash
+T84B8 003:096.815 - 0.025ms returns 0xBD0
+T84B8 003:097.228 JLINK_WriteMem(0x000180A0, 0xBD0 Bytes, ...)
+T84B8 003:097.237   Data:  FF 35 ED DA B8 F9 06 20 02 99 05 9D 03 98 49 1B ...
+T84B8 003:097.246   completely In flash
+T84B8 003:097.253 - 0.024ms returns 0xBD0
+T84B8 003:097.515 JLINK_WriteMem(0x00018C70, 0xBD0 Bytes, ...)
+T84B8 003:097.523   Data:  CA 18 CB 5C 46 88 19 93 53 78 11 93 E3 0A 1C 93 ...
+T84B8 003:097.584   completely In flash
+T84B8 003:097.592 - 0.077ms returns 0xBD0
+T84B8 003:097.843 JLINK_WriteMem(0x00019840, 0xBC0 Bytes, ...)
+T84B8 003:097.854   Data:  05 92 14 AE 99 46 34 88 75 68 04 9B 14 FB 09 82 ...
+T84B8 003:097.865   completely In flash
+T84B8 003:097.873 - 0.030ms returns 0xBC0
+T84B8 003:098.196 JLINK_WriteMem(0x0001A400, 0xBC0 Bytes, ...)
+T84B8 003:098.205   Data:  33 20 05 E7 23 99 2A A8 06 F0 2E FD 00 28 B3 D1 ...
+T84B8 003:098.216   completely In flash
+T84B8 003:098.224 - 0.027ms returns 0xBC0
+T84B8 003:098.532 JLINK_WriteMem(0x0001AFC0, 0xBC0 Bytes, ...)
+T84B8 003:098.541   Data:  14 FB 03 92 2D B2 17 B2 AD F8 6C 50 AD F8 6E 70 ...
+T84B8 003:098.550   completely In flash
+T84B8 003:098.558 - 0.025ms returns 0xBC0
+T84B8 003:098.798 JLINK_WriteMem(0x0001BB80, 0xBC0 Bytes, ...)
+T84B8 003:098.806   Data:  13 99 0D 98 05 F0 70 F9 00 28 7F F4 3A AF 13 99 ...
+T84B8 003:098.818   completely In flash
+T84B8 003:098.825 - 0.027ms returns 0xBC0
+T84B8 003:099.121 JLINK_WriteMem(0x0001C740, 0xBC0 Bytes, ...)
+T84B8 003:099.131   Data:  0F 93 02 EB C1 03 07 93 00 23 0D 92 0B 93 0B 9B ...
+T84B8 003:099.140   completely In flash
+T84B8 003:099.148 - 0.027ms returns 0xBC0
+T84B8 003:099.376 JLINK_WriteMem(0x0001D300, 0xBC0 Bytes, ...)
+T84B8 003:099.385   Data:  00 24 43 46 3A 46 31 46 28 46 02 94 00 F0 10 FD ...
+T84B8 003:099.400   completely In flash
+T84B8 003:099.408 - 0.032ms returns 0xBC0
+T84B8 003:099.649 JLINK_WriteMem(0x0001DEC0, 0xBC0 Bytes, ...)
+T84B8 003:099.658   Data:  92 46 11 9D 10 9E DD F8 3C 80 3C 9B AD F8 64 50 ...
+T84B8 003:099.666   completely In flash
+T84B8 003:099.674 - 0.024ms returns 0xBC0
+T84B8 003:099.928 JLINK_WriteMem(0x0001EA80, 0xBD0 Bytes, ...)
+T84B8 003:099.938   Data:  01 22 A2 83 0A 43 A2 61 0B F1 FF 39 06 AA A3 EB ...
+T84B8 003:099.952   completely In flash
+T84B8 003:099.963 - 0.035ms returns 0xBD0
+T84B8 003:100.343 JLINK_WriteMem(0x0001F650, 0xBA0 Bytes, ...)
+T84B8 003:100.356   Data:  96 42 23 46 48 46 04 F1 01 04 31 46 05 F1 08 05 ...
+T84B8 003:100.365   completely In flash
+T84B8 003:100.373 - 0.030ms returns 0xBA0
+T84B8 003:100.612 JLINK_WriteMem(0x000201F0, 0xBC0 Bytes, ...)
+T84B8 003:100.621   Data:  20 66 04 20 89 4A 8A 49 8A 4B 8B 48 2D E9 F0 4F ...
+T84B8 003:100.630   completely In flash
+T84B8 003:100.638 - 0.026ms returns 0xBC0
+T84B8 003:100.882 JLINK_WriteMem(0x00020DB0, 0xBC0 Bytes, ...)
+T84B8 003:100.890   Data:  9F E7 00 BF 0F A8 FE 7F 30 4C 03 00 B1 F9 00 30 ...
+T84B8 003:100.900   completely In flash
+T84B8 003:100.907 - 0.025ms returns 0xBC0
+T84B8 003:101.151 JLINK_WriteMem(0x00021970, 0xBB0 Bytes, ...)
+T84B8 003:101.166   Data:  60 68 30 B1 04 F1 20 01 FE F7 2C FB A3 6B 9B 06 ...
+T84B8 003:101.197   completely In flash
+T84B8 003:101.206 - 0.054ms returns 0xBB0
+T84B8 003:101.451 JLINK_WriteMem(0x00022520, 0xBC0 Bytes, ...)
+T84B8 003:101.460   Data:  00 2C EE D1 38 BD 00 BF 08 B5 90 F9 3A 33 80 F8 ...
+T84B8 003:101.471   completely In flash
+T84B8 003:101.479 - 0.027ms returns 0xBC0
+T84B8 003:101.720 JLINK_WriteMem(0x000230E0, 0xBE0 Bytes, ...)
+T84B8 003:101.728   Data:  33 FF A5 68 00 2D F5 D0 28 46 FC F7 2D FF 2D 69 ...
+T84B8 003:101.739   completely In flash
+T84B8 003:101.747 - 0.027ms returns 0xBE0
+T84B8 003:101.987 JLINK_WriteMem(0x00023CC0, 0xBD0 Bytes, ...)
+T84B8 003:101.996   Data:  09 9C B3 F9 18 00 05 9B 1C 44 99 E7 93 46 4D E7 ...
+T84B8 003:102.005   completely In flash
+T84B8 003:102.013 - 0.026ms returns 0xBD0
+T84B8 003:102.251 JLINK_WriteMem(0x00024890, 0xBD0 Bytes, ...)
+T84B8 003:102.260   Data:  E8 D1 02 9F 04 9A 03 98 BD F8 18 C0 01 30 8A 45 ...
+T84B8 003:102.271   completely In flash
+T84B8 003:102.279 - 0.027ms returns 0xBD0
+T84B8 003:102.517 JLINK_WriteMem(0x00025460, 0xBD0 Bytes, ...)
+T84B8 003:102.525   Data:  04 F1 04 08 03 EB 09 0A 07 94 BD 42 0C DC BE 42 ...
+T84B8 003:102.536   completely In flash
+T84B8 003:102.544 - 0.027ms returns 0xBD0
+T84B8 003:102.784 JLINK_WriteMem(0x00026030, 0xBC0 Bytes, ...)
+T84B8 003:102.793   Data:  E3 DA 09 9B 78 11 00 FB 10 30 FA F7 3F FE 48 F3 ...
+T84B8 003:102.801   completely In flash
+T84B8 003:102.809 - 0.024ms returns 0xBC0
+T84B8 003:103.138 JLINK_WriteMem(0x00026BF0, 0xBB0 Bytes, ...)
+T84B8 003:103.146   Data:  05 9D D1 45 DC BF 7F 1B AA EB 09 0A B2 42 08 DB ...
+T84B8 003:103.159   completely In flash
+T84B8 003:103.166 - 0.028ms returns 0xBB0
+T84B8 003:103.413 JLINK_WriteMem(0x000277A0, 0xBC0 Bytes, ...)
+T84B8 003:103.422   Data:  98 46 10 9B 04 97 DB 00 8C 42 03 93 CC BF 63 1A ...
+T84B8 003:103.433   completely In flash
+T84B8 003:103.440 - 0.027ms returns 0xBC0
+T84B8 003:103.684 JLINK_WriteMem(0x00028360, 0xBB0 Bytes, ...)
+T84B8 003:103.693   Data:  21 77 02 00 84 66 04 20 95 77 02 00 71 77 02 00 ...
+T84B8 003:103.704   completely In flash
+T84B8 003:103.711 - 0.027ms returns 0xBB0
+T84B8 003:103.964 JLINK_WriteMem(0x00028F10, 0xBC0 Bytes, ...)
+T84B8 003:103.973   Data:  D9 E7 00 BF 4B 78 91 F8 02 C0 82 69 00 B5 91 F8 ...
+T84B8 003:103.984   completely In flash
+T84B8 003:103.991 - 0.027ms returns 0xBC0
+T84B8 003:104.235 JLINK_WriteMem(0x00029AD0, 0xBC0 Bytes, ...)
+T84B8 003:104.244   Data:  CD E9 03 9B CA F8 00 90 4C 46 4E 9B 4F 9A 04 3B ...
+T84B8 003:104.253   completely In flash
+T84B8 003:104.260 - 0.025ms returns 0xBC0
+T84B8 003:104.499 JLINK_WriteMem(0x0002A690, 0xBB0 Bytes, ...)
+T84B8 003:104.507   Data:  7F F7 8F AE 50 9A E8 18 D6 5C 11 5C 01 EB 56 01 ...
+T84B8 003:104.518   completely In flash
+T84B8 003:104.525 - 0.027ms returns 0xBB0
+T84B8 003:104.800 JLINK_WriteMem(0x0002B240, 0xBC0 Bytes, ...)
+T84B8 003:104.810   Data:  2B B3 40 46 BD E8 F0 87 15 B1 96 68 AE 42 E8 D1 ...
+T84B8 003:104.818   completely In flash
+T84B8 003:104.826 - 0.025ms returns 0xBC0
+T84B8 003:105.064 JLINK_WriteMem(0x0002BE00, 0xBC0 Bytes, ...)
+T84B8 003:105.073   Data:  20 46 5C 06 03 D5 0B 4B 1B 68 83 42 F0 D0 5D F8 ...
+T84B8 003:105.086   completely In flash
+T84B8 003:105.094 - 0.029ms returns 0xBC0
+T84B8 003:105.353 JLINK_WriteMem(0x0002C9C0, 0xBD0 Bytes, ...)
+T84B8 003:105.361   Data:  0E DB 20 46 5A 46 39 46 F6 F7 A6 F8 BB F8 18 30 ...
+T84B8 003:105.370   completely In flash
+T84B8 003:105.378 - 0.025ms returns 0xBD0
+T84B8 003:105.618 JLINK_WriteMem(0x0002D590, 0xBB0 Bytes, ...)
+T84B8 003:105.627   Data:  43 D8 27 69 87 42 40 D9 00 9F D4 F8 88 40 00 25 ...
+T84B8 003:105.638   completely In flash
+T84B8 003:105.645 - 0.027ms returns 0xBB0
+T84B8 003:105.884 JLINK_WriteMem(0x0002E140, 0xBB0 Bytes, ...)
+T84B8 003:105.892   Data:  67 FE EF F3 10 82 72 B6 D4 F8 98 30 E5 62 AB 42 ...
+T84B8 003:105.903   completely In flash
+T84B8 003:105.911 - 0.027ms returns 0xBB0
+T84B8 003:106.156 JLINK_WriteMem(0x0002ECF0, 0xBB0 Bytes, ...)
+T84B8 003:106.167   Data:  0A 4B 12 68 1B 68 9A 42 0B D0 09 4B 4F F0 80 52 ...
+T84B8 003:106.175   completely In flash
+T84B8 003:106.183 - 0.027ms returns 0xBB0
+T84B8 003:106.426 JLINK_WriteMem(0x0002F8A0, 0xBC0 Bytes, ...)
+T84B8 003:106.435   Data:  10 B5 EF F3 10 83 72 B6 1C 4A 84 6E 94 42 02 D0 ...
+T84B8 003:106.446   completely In flash
+T84B8 003:106.454 - 0.028ms returns 0xBC0
+T84B8 003:106.713 JLINK_WriteMem(0x00030460, 0xBD0 Bytes, ...)
+T84B8 003:106.727   Data:  03 11 02 F0 0F 04 00 EB 03 13 27 D0 04 3C 24 F0 ...
+T84B8 003:106.739   completely In flash
+T84B8 003:106.747 - 0.034ms returns 0xBD0
+T84B8 003:106.979 JLINK_WriteMem(0x00031030, 0xBF0 Bytes, ...)
+T84B8 003:106.988   Data:  D8 0C 03 00 02 00 00 00 80 1A 06 00 00 00 01 00 ...
+T84B8 003:107.000   completely In flash
+T84B8 003:107.007 - 0.028ms returns 0xBF0
+T84B8 003:107.253 JLINK_WriteMem(0x00031C20, 0xBE0 Bytes, ...)
+T84B8 003:107.262   Data:  00 0F F8 FC F8 00 F8 FC F8 00 D0 C4 B0 B3 A8 B0 ...
+T84B8 003:107.270   completely In flash
+T84B8 003:107.278 - 0.025ms returns 0xBE0
+T84B8 003:107.521 JLINK_WriteMem(0x00032800, 0xBE0 Bytes, ...)
+T84B8 003:107.529   Data:  00 05 ED 40 00 4A DB 01 00 C0 6C 00 1D C6 05 00 ...
+T84B8 003:107.539   completely In flash
+T84B8 003:107.546 - 0.025ms returns 0xBE0
+T84B8 003:107.768 JLINK_WriteMem(0x000333E0, 0xBE0 Bytes, ...)
+T84B8 003:107.777   Data:  00 00 00 00 60 FF 1C 00 00 00 00 00 60 FF 1C 00 ...
+T84B8 003:107.786   completely In flash
+T84B8 003:107.793 - 0.025ms returns 0xBE0
+T84B8 003:108.037 JLINK_WriteMem(0x00033FC0, 0xBE0 Bytes, ...)
+T84B8 003:108.046   Data:  88 F0 00 00 00 00 00 00 88 F0 00 00 00 AB DF 14 ...
+T84B8 003:108.054   completely In flash
+T84B8 003:108.062 - 0.025ms returns 0xBE0
+T84B8 003:108.303 JLINK_WriteMem(0x00034BA0, 0xBD0 Bytes, ...)
+T84B8 003:108.311   Data:  CF CF D0 D1 D1 D2 D2 D3 D4 D4 D5 D6 D6 D7 D7 D8 ...
+T84B8 003:108.320   completely In flash
+T84B8 003:108.327 - 0.024ms returns 0xBD0
+T84B8 003:108.467 JLINK_WriteMem(0x00035770, 0x2F8 Bytes, ...)
+T84B8 003:108.475   Data:  FF FF 3F 00 00 80 00 00 00 01 00 00 06 07 01 10 ...
+T84B8 003:108.484   completely In flash
+T84B8 003:108.491 - 0.024ms returns 0x2F8
+T84B8 003:108.631 JLINK_WriteMem(0x00035A68, 0x8 Bytes, ...)
+T84B8 003:108.639   Data:  58 A5 FF 7F 01 00 00 00
+T84B8 003:108.647   completely In flash
+T84B8 003:108.654 - 0.024ms returns 0x8
+T84B8 003:108.962 JLINK_WriteMem(0x00035A70, 0x704 Bytes, ...)
+T84B8 003:108.979   Data:  01 00 00 00 00 4B FF 1F 00 01 40 01 00 01 00 00 ...
+T84B8 003:108.991   completely In flash
+T84B8 003:109.002 - 0.040ms returns 0x704
+T84B8 003:109.289 JLINK_WriteMem(0x40120050, 0x10 Bytes, ...)
+T84B8 003:109.307   Data:  FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+T84B8 003:109.637   completely In flash
+T84B8 003:109.653 - 0.364ms returns 0x10
+T84B8 003:110.042 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 003:110.255   CPU_ReadMem(4 bytes @ 0xE000ED90)
+T84B8 003:110.628   CPU_ReadMem(4 bytes @ 0xE000ED94)
+T84B8 003:111.022    -- --------------------------------------
+T84B8 003:111.043    -- Start of determining flash info (Bank @ 0x40120040)
+T84B8 003:111.053    -- End of determining flash info
+T84B8 003:111.061    -- Start of determining dirty areas in flash cache
+T84B8 003:111.071    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x40120040 if necessary
+T84B8 003:111.083    -- End of determining dirty areas
+T84B8 003:111.094    -- Start of preparing flash programming
+T84B8 003:111.103    -- Preparing RAMCode
+T84B8 003:111.111    -- Calculating RAM usage
+T84B8 003:111.119    -- RAM usage = 3912 Bytes
+T84B8 003:111.127    -- Preserving CPU registers
+T84B8 003:111.150    -- Preparing memory
+T84B8 003:111.162    -- Preparing target
+T84B8 003:111.170    -- Preserving target RAM temporarily used for programming
+T84B8 003:145.926    -- Downloading RAMCode
+T84B8 003:184.644    -- Initializing RAMCode (InitType: 3 = Verify)
+T84B8 003:184.674    -- Executing SEGGER_FL_Prepare(3)
+T84B8 003:191.911    -- SEGGER_FL_Prepare() changed clock speed to 120000000Hz
+T84B8 003:191.934    -- End of preparing flash programming
+T84B8 003:191.949    -- CPU is running at 120000 kHz.
+T84B8 003:191.961    -- Start of comparing flash
+T84B8 003:191.972    -- Flash algorithm supports a native verify function which is used to compare the flash content.
+T84B8 003:191.987    -- Comparing range 0x40120040 - 0x4012006F (1 Sector, 48 Bytes), using verify function of the RAMCode
+T84B8 003:193.775    -- Data matches for sector 0
+T84B8 003:193.800    -- End of comparing flash
+T84B8 003:193.814    -- Start of erasing sectors
+T84B8 003:193.890    -- End of erasing sectors
+T84B8 003:193.901    -- Start of flash programming
+T84B8 003:193.912    -- End of flash programming
+T84B8 003:193.922    -- Start of verifying flash
+T84B8 003:193.933    -- End of verifying flash
+T84B8 003:193.943    -- Start of restoring
+T84B8 003:193.955    -- Executing SEGGER_FL_Restore()
+T84B8 003:201.277    -- Restoring target memory
+T84B8 003:233.321    -- Restoring CPU registers
+T84B8 003:233.368    -- End of restoring
+T84B8 003:233.382    -- Bank 0 @ 0x40120040: Skipped. Contents already match
+T84B8 003:233.394    -- Bank 0 @ 0x40120040: Skipped. Contents already match
+T84B8 003:233.408    -- --------------------------------------
+T84B8 003:233.420    -- Flash bank @ 0x00000000: Default: L2 verify disabled because algorithm performs L1 verify
+T84B8 003:233.432    -- Start of determining dirty areas in flash cache
+T84B8 003:233.445    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00000000 if necessary
+T84B8 003:233.458    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00002000 if necessary
+T84B8 003:233.478    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00004000 if necessary
+T84B8 003:233.490    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00006000 if necessary
+T84B8 003:233.502    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00008000 if necessary
+T84B8 003:233.515    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x0000A000 if necessary
+T84B8 003:233.527    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x0000C000 if necessary
+T84B8 003:233.539    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x0000E000 if necessary
+T84B8 003:233.551    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00010000 if necessary
+T84B8 003:233.566    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00018000 if necessary
+T84B8 003:233.579    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00020000 if necessary
+T84B8 003:233.591    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00028000 if necessary
+T84B8 003:233.604    -- Filling invalid ranges in sector buffer (flash cache) for sector @ 0x00030000 if necessary
+T84B8 003:234.210    -- End of determining dirty areas
+T84B8 003:234.222    -- Start of preparing flash programming
+T84B8 003:234.233    -- Calculating RAM usage
+T84B8 003:234.358    -- RAM usage = 10740 Bytes
+T84B8 003:234.370    -- Preserving CPU registers
+T84B8 003:234.392    -- Determining CPU clock frequency
+T84B8 003:271.833    -- Preparing target
+T84B8 003:272.556    -- Preserving target RAM temporarily used for programming
+T84B8 003:366.808    -- Downloading RAMCode
+T84B8 003:404.304    -- Preparing RAMCode
+T84B8 003:413.217    -- CPU frequency = 120000 kHz
+T84B8 003:413.241    -- End of preparing flash programming
+T84B8 003:413.253    -- CPU is running at 120000 kHz.
+T84B8 003:413.262    -- Start of comparing flash
+T84B8 003:413.270    -- CRC check was estimated as fastest method
+T84B8 003:413.280    -- Comparing range 0x0000 - 0xFFFF (8 Sectors, 64 KB), using multi-block CRC calculation
+T84B8 003:416.230    -- CRC does not match for sectors 0-7
+T84B8 003:416.263    -- Comparing range 0x10000 - 0x2FFFF (4 Sectors, 128 KB), using multi-block CRC calculation
+T84B8 003:418.680    -- CRC does not match for sectors 0-3
+T84B8 003:418.707    -- Comparing range 0x30000 - 0x37FFF (1 Sector, 32 KB), using multi-block CRC calculation
+T84B8 003:420.519    -- CRC does not match for sector 0
+T84B8 003:420.537    -- End of comparing flash
+T84B8 003:420.547    -- Start of erasing sectors
+T84B8 003:420.556    -- Erasing range 0x00000000 - 0x0000FFFF (  8 Sectors, 64 KB)
+T84B8 003:684.105    -- Erasing range 0x00010000 - 0x0002FFFF (  4 Sectors, 128 KB)
+T84B8 004:162.946    -- Erasing range 0x00030000 - 0x00037FFF (  1 Sector, 32 KB)
+T84B8 004:283.246    -- End of erasing sectors
+T84B8 004:283.273    -- Start of flash programming
+T84B8 004:283.283    -- Programming range 0x00000000 - 0x00007FFF (  4 Sectors, 32 KB)
+T84B8 004:524.386    -- Programming range 0x00008000 - 0x0000FFFF (  4 Sectors, 32 KB)
+T84B8 004:800.623    -- Programming range 0x00010000 - 0x00017FFF (  1 Sector, 32 KB)
+T84B8 005:076.945    -- Programming range 0x00018000 - 0x0001FFFF (  1 Sector, 32 KB)
+T84B8 005:353.255    -- Programming range 0x00020000 - 0x00027FFF (  1 Sector, 32 KB)
+T84B8 005:629.834    -- Programming range 0x00028000 - 0x0002FFFF (  1 Sector, 32 KB)
+T84B8 005:906.143    -- Programming range 0x00030000 - 0x00037FFF (  1 Sector, 32 KB)
+T84B8 006:148.254    -- End of flash programming
+T84B8 006:148.285    -- 0x0000 - 0xFFFF (  8 Sectors, 64 KB)
+T84B8 006:148.293    -- 0x10000 - 0x37FFF (  5 Sectors, 160 KB)
+T84B8 006:148.302    -- Start of restoring
+T84B8 006:148.309    -- Restoring RAMCode
+T84B8 006:188.677    -- Restoring target memory
+T84B8 006:275.771    -- Restore target
+T84B8 006:275.802    -- Restoring CPU registers
+T84B8 006:275.829    -- End of restoring
+T84B8 006:275.843    -- Bank 1 @ 0x00000000: 2 ranges affected (229376 bytes)
+T84B8 006:275.859    -- Total: 3.041s (Prepare: 0.179s, Compare: 0.007s, Erase: 0.862s, Program & Verify: 1.900s, Restore: 0.091s)
+T84B8 006:275.871    -- Program & Verify speed: 117 KB/s
+T84B8 006:282.949   CPU_ReadMem(64 bytes @ 0x200496C0)
+T84B8 006:283.868    -- Updating C cache (64 bytes @ 0x200496C0)
+T84B8 006:283.883    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 006:283.890   Data:  00 00 00 00
+T84B8 006:283.897 - 3173.856ms returns 0
+T84B8 006:302.283 JLINK_EndDownload()
+T84B8 006:302.323 - 0.038ms returns 0 (0x0)
+T84B8 006:302.481 JLINK_WriteReg(R15 (PC), 0x00015EA8)
+T84B8 006:302.493 - 0.011ms returns 0
+T84B8 006:302.503 JLINK_WriteReg(XPSR, 0x01000000)
+T84B8 006:302.510 - 0.007ms returns 0
+T84B8 006:302.526 JLINK_WriteMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 006:302.533   Data:  00 00 00 00
+T84B8 006:302.556   CPU_WriteMem(4 bytes @ 0x200496DC)
+T84B8 006:302.981 - 0.454ms returns 0x4
+T84B8 006:303.312 JLINK_ResetPullsRESET(ON)
+T84B8 006:303.323 - 0.011ms
+T84B8 006:303.329 JLINK_Halt()
+T84B8 006:303.714 - 0.384ms returns 0x00
+T84B8 006:303.727 JLINK_IsHalted()
+T84B8 006:303.733 - 0.005ms returns TRUE
+T84B8 006:303.738 JLINK_Reset()
+T84B8 006:303.751   CPU_WriteMem(4 bytes @ 0xE000EDF0)
+T84B8 006:304.093   CPU_WriteMem(4 bytes @ 0xE000EDFC)
+T84B8 006:304.409   Reset: Halt core after reset via DEMCR.VC_CORERESET.
+T84B8 006:304.702   Reset: Reset device via AIRCR.SYSRESETREQ.
+T84B8 006:304.718   CPU_WriteMem(4 bytes @ 0xE000ED0C)
+T84B8 006:357.628   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T84B8 006:358.009   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T84B8 006:358.377   CPU_WriteMem(4 bytes @ 0xE000EDFC)
+T84B8 006:364.024   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T84B8 006:368.366   CPU_WriteMem(4 bytes @ 0xE0002000)
+T84B8 006:368.752   CPU_ReadMem(4 bytes @ 0xE000EDFC)
+T84B8 006:369.125   CPU_ReadMem(4 bytes @ 0xE0001000)
+T84B8 006:369.487 - 65.748ms
+T84B8 006:369.514 JLINK_SetEndian(ARM_ENDIAN_LITTLE)
+T84B8 006:369.521 - 0.007ms returns 0
+T84B8 006:369.577 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 006:369.598   CPU_ReadMem(64 bytes @ 0x200496C0)
+T84B8 006:370.514    -- Updating C cache (64 bytes @ 0x200496C0)
+T84B8 006:370.528    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 006:370.543   Data:  00 00 00 00
+T84B8 006:370.550 - 0.973ms returns 0
+T84B8 006:398.880 JLINK_WriteMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 006:398.902   Data:  00 00 00 00
+T84B8 006:398.924   CPU_WriteMem(4 bytes @ 0x200496DC)
+T84B8 006:399.281 - 0.401ms returns 0x4
+T84B8 006:627.326 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 006:627.369   CPU_ReadMem(64 bytes @ 0x200496C0)
+T84B8 006:628.267    -- Updating C cache (64 bytes @ 0x200496C0)
+T84B8 006:628.283    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 006:628.290   Data:  00 00 00 00
+T84B8 006:628.298 - 0.972ms returns 0
+T84B8 006:628.341 JLINK_ReadReg(XPSR)
+T84B8 006:628.350 - 0.009ms returns 0x01000000
+T84B8 006:628.364 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 006:628.371    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 006:628.377   Data:  00 00 00 00
+T84B8 006:628.384 - 0.020ms returns 0
+T84B8 006:628.909 JLINK_ReadMem(0x00015EA8, 0x4 Bytes, ...)
+T84B8 006:628.922    -- Read from flash cache (4 bytes @ 0x00015EA8)
+T84B8 006:628.933   Data:  08 B5 00 F0
+T84B8 006:628.941 - 0.032ms returns 0
+T84B8 006:643.795 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 006:643.827    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 006:643.835   Data:  00 00 00 00
+T84B8 006:643.842 - 0.047ms returns 0
+T84B8 006:643.886 JLINK_ReadReg(XPSR)
+T84B8 006:643.895 - 0.008ms returns 0x01000000
+T84B8 006:643.904 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 006:643.910    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 006:643.918   Data:  00 00 00 00
+T84B8 006:643.925 - 0.020ms returns 0
+T84B8 006:644.483 JLINK_ReadMem(0x00015EA8, 0x4 Bytes, ...)
+T84B8 006:644.501    -- Read from flash cache (4 bytes @ 0x00015EA8)
+T84B8 006:644.508   Data:  08 B5 00 F0
+T84B8 006:644.515 - 0.032ms returns 0
+T84B8 007:227.593 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:227.632    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:227.640   Data:  00 00 00 00
+T84B8 007:227.648 - 0.056ms returns 0
+T84B8 007:227.692 JLINK_ReadReg(XPSR)
+T84B8 007:228.071 - 0.379ms returns 0x01000000
+T84B8 007:228.088 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:228.095    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:228.102   Data:  00 00 00 00
+T84B8 007:228.109 - 0.021ms returns 0
+T84B8 007:572.954 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T84B8 007:572.982 - 0.028ms returns 0x06
+T84B8 007:572.993 JLINK_GetNumWPUnits()
+T84B8 007:573.001 - 0.007ms returns 4
+T84B8 007:573.009 JLINK_GetNumWPUnits()
+T84B8 007:573.017 - 0.008ms returns 4
+T84B8 007:573.027 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T84B8 007:573.032 - 0.005ms returns 0x06
+T84B8 007:573.037 JLINK_GetNumWPUnits()
+T84B8 007:573.042 - 0.004ms returns 4
+T84B8 007:573.048 JLINK_GetNumWPUnits()
+T84B8 007:573.052 - 0.004ms returns 4
+T84B8 007:573.060 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T84B8 007:573.065 - 0.005ms returns 0x06
+T84B8 007:573.070 JLINK_GetNumWPUnits()
+T84B8 007:573.075 - 0.004ms returns 4
+T84B8 007:573.081 JLINK_GetNumWPUnits()
+T84B8 007:573.085 - 0.004ms returns 4
+T84B8 007:573.126 JLINK_SetBPEx(Addr = 0x00016264, Type = 0xFFFFFF00)
+T84B8 007:573.139 - 0.012ms returns 0x00000001
+T84B8 007:573.149 JLINK_ClrBPEx(BPHandle = 0x00000001)
+T84B8 007:573.156 - 0.006ms returns 0x00
+T84B8 007:615.763 JLINK_ReadMem(0x00016264, 0x2 Bytes, ...)
+T84B8 007:615.797    -- Read from flash cache (2 bytes @ 0x00016264)
+T84B8 007:615.808   Data:  08 B5
+T84B8 007:615.833 - 0.071ms returns 0
+T84B8 007:616.325 JLINK_SetBPEx(Addr = 0x00016264, Type = 0xFFFFFF00)
+T84B8 007:616.377 - 0.045ms returns 0x00000002
+T84B8 007:724.306 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:724.344    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:724.352   Data:  00 00 00 00
+T84B8 007:724.360 - 0.054ms returns 0
+T84B8 007:724.757 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:724.786    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:724.795   Data:  00 00 00 00
+T84B8 007:724.803 - 0.046ms returns 0
+T84B8 007:724.827 JLINK_ReadRegs(NumRegs = 20, Indexes: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20)
+T84B8 007:724.849    -- R0=0x1FFE0964, R1=0x36000, R2=0x00, R3=0x4001E0A0, R4=0x1FFE0964, R5=0x1FFE09BC, R6=0x1FFE09BC, R7=0x1FFE02D4, R8=0x00, R9=0x00, R10=0x1FFE1CC0, R11=0x00, R12=0x1FFE08E8, R13 (SP)=0x20052C38, R14=0xFFFFFFFF, R15 (PC)=0x15EA8, XPSR=0x1000000, MSP=0x20052C38, PSP=0x1FFE2038, CFBP=0x00
+T84B8 007:724.857 - 0.030ms returns 0x00
+T84B8 007:725.128 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:725.148    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:725.160   Data:  00 00 00 00
+T84B8 007:725.168 - 0.040ms returns 0
+T84B8 007:725.205 JLINK_ReadReg(XPSR)
+T84B8 007:725.216 - 0.010ms returns 0x01000000
+T84B8 007:725.226 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:725.236    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:725.248   Data:  00 00 00 00
+T84B8 007:725.255 - 0.029ms returns 0
+T84B8 007:725.881 JLINK_ReadMem(0x00015EA8, 0x4 Bytes, ...)
+T84B8 007:725.901    -- Read from flash cache (4 bytes @ 0x00015EA8)
+T84B8 007:725.911   Data:  08 B5 00 F0
+T84B8 007:725.921 - 0.040ms returns 0
+T85C4 007:753.649 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T85C4 007:753.677 - 0.027ms returns 0x06
+T85C4 007:753.683 JLINK_GetNumWPUnits()
+T85C4 007:753.688 - 0.004ms returns 4
+T85C4 007:753.693 JLINK_GetNumWPUnits()
+T85C4 007:753.698 - 0.004ms returns 4
+T85C4 007:754.003 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T85C4 007:754.017 - 0.014ms returns 0x06
+T85C4 007:754.024 JLINK_GetNumWPUnits()
+T85C4 007:754.029 - 0.004ms returns 4
+T85C4 007:754.034 JLINK_GetNumWPUnits()
+T85C4 007:754.039 - 0.005ms returns 4
+T85C4 007:754.334 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T85C4 007:754.351 - 0.017ms returns 0x06
+T85C4 007:754.361 JLINK_GetNumWPUnits()
+T85C4 007:754.365 - 0.004ms returns 4
+T85C4 007:754.371 JLINK_GetNumWPUnits()
+T85C4 007:754.376 - 0.004ms returns 4
+T85C4 007:754.648 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T85C4 007:754.664 - 0.016ms returns 0x06
+T85C4 007:754.673 JLINK_GetNumWPUnits()
+T85C4 007:754.680 - 0.007ms returns 4
+T85C4 007:754.689 JLINK_GetNumWPUnits()
+T85C4 007:754.697 - 0.007ms returns 4
+T85C4 007:754.912 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T85C4 007:754.925 - 0.013ms returns 0x06
+T85C4 007:754.932 JLINK_GetNumWPUnits()
+T85C4 007:754.937 - 0.004ms returns 4
+T85C4 007:754.942 JLINK_GetNumWPUnits()
+T85C4 007:754.947 - 0.004ms returns 4
+T85C4 007:755.246 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T85C4 007:755.261 - 0.014ms returns 0x06
+T85C4 007:755.272 JLINK_GetNumWPUnits()
+T85C4 007:755.280 - 0.007ms returns 4
+T85C4 007:755.289 JLINK_GetNumWPUnits()
+T85C4 007:755.297 - 0.007ms returns 4
+T85C4 007:755.939 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T85C4 007:755.957 - 0.018ms returns 0x06
+T85C4 007:755.965 JLINK_GetNumWPUnits()
+T85C4 007:755.973 - 0.006ms returns 4
+T85C4 007:755.981 JLINK_GetNumWPUnits()
+T85C4 007:755.987 - 0.006ms returns 4
+T85C4 007:756.507 JLINK_GetNumBPUnits(Type = 0xFFFFFF00)
+T85C4 007:756.526 - 0.019ms returns 0x06
+T85C4 007:756.533 JLINK_GetNumWPUnits()
+T85C4 007:756.537 - 0.004ms returns 4
+T85C4 007:756.543 JLINK_GetNumWPUnits()
+T85C4 007:756.548 - 0.004ms returns 4
+T84B8 007:880.919 JLINK_ReadMem(0x00015EA8, 0x4 Bytes, ...)
+T84B8 007:880.959    -- Read from flash cache (4 bytes @ 0x00015EA8)
+T84B8 007:880.968   Data:  08 B5 00 F0
+T84B8 007:880.976 - 0.057ms returns 0
+T84B8 007:896.968 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:897.013    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:897.024   Data:  00 00 00 00
+T84B8 007:897.035 - 0.068ms returns 0
+T84B8 007:897.112 JLINK_ReadReg(XPSR)
+T84B8 007:897.545 - 0.431ms returns 0x01000000
+T84B8 007:897.582 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:897.591    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:897.598   Data:  00 00 00 00
+T84B8 007:897.606 - 0.024ms returns 0
+T84B8 007:898.552 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:898.583    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:898.604   Data:  00 00 00 00
+T84B8 007:898.614 - 0.062ms returns 0
+T84B8 007:898.662 JLINK_ReadReg(XPSR)
+T84B8 007:898.673 - 0.010ms returns 0x01000000
+T84B8 007:898.687 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 007:898.696    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 007:898.705   Data:  00 00 00 00
+T84B8 007:898.715 - 0.028ms returns 0
+T84B8 014:718.117 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 014:718.154    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 014:718.162   Data:  00 00 00 00
+T84B8 014:718.170 - 0.053ms returns 0
+T84B8 014:718.194 JLINK_STRACE_Read(..., NumItems = 0x10000)
+T84B8 014:718.386 - 0.191ms NumItemsRead = 0x00
+T84B8 014:718.405 JLINK_IsHalted()
+T84B8 014:718.771 - 0.365ms returns TRUE
+T84B8 014:718.787 JLINK_STRACE_Read(..., NumItems = 0x10000)
+T84B8 014:718.794 - 0.006ms NumItemsRead = 0x00
+T84B8 014:718.800 JLINK_GoEx(MaxEmulInsts = 0, Flags = 0x01)
+T84B8 014:718.814   CPU_WriteMem(4 bytes @ 0xE0002000)
+T84B8 014:719.174   CPU_ReadMem(4 bytes @ 0xE0001000)
+T84B8 014:719.538   CPU_WriteMem(4 bytes @ 0xE0002008)
+T84B8 014:719.552   CPU_WriteMem(4 bytes @ 0xE000200C)
+T84B8 014:719.558   CPU_WriteMem(4 bytes @ 0xE0002010)
+T84B8 014:719.565   CPU_WriteMem(4 bytes @ 0xE0002014)
+T84B8 014:719.571   CPU_WriteMem(4 bytes @ 0xE0002018)
+T84B8 014:719.578   CPU_WriteMem(4 bytes @ 0xE000201C)
+T84B8 014:721.278   CPU_WriteMem(4 bytes @ 0xE0001004)
+T84B8 014:722.259   Memory map 'after startup completion point' is active
+T84B8 014:722.275 - 3.474ms
+T84B8 014:816.581 JLINK_IsHalted()
+T84B8 014:820.574 - 3.994ms returns TRUE
+T84B8 014:820.602 JLINK_ReadReg(XPSR)
+T84B8 014:820.610 - 0.008ms returns 0xA1000000
+T84B8 014:820.616 JLINK_ReadReg(R15 (PC))
+T84B8 014:820.621 - 0.005ms returns 0x00016264
+T84B8 014:820.632 JLINK_ReadReg(XPSR)
+T84B8 014:820.637 - 0.005ms returns 0xA1000000
+T84B8 014:820.642 JLINK_ReadReg(XPSR)
+T84B8 014:820.646 - 0.004ms returns 0xA1000000
+T84B8 014:820.653 JLINK_ReadReg(R15 (PC))
+T84B8 014:820.658 - 0.004ms returns 0x00016264
+T84B8 014:820.662 JLINK_ReadReg(XPSR)
+T84B8 014:820.667 - 0.004ms returns 0xA1000000
+T84B8 014:820.674 JLINK_ReadReg(XPSR)
+T84B8 014:820.678 - 0.004ms returns 0xA1000000
+T84B8 014:820.685 JLINK_ReadMem(0x00016264, 0x1 Bytes, ...)
+T84B8 014:820.691    -- Read from flash cache (1 bytes @ 0x00016264)
+T84B8 014:820.698   Data:  08
+T84B8 014:820.706 - 0.021ms returns 0
+T84B8 014:820.712 JLINK_IsHalted()
+T84B8 014:820.715 - 0.004ms returns TRUE
+T84B8 014:820.722 JLINK_ReadReg(XPSR)
+T84B8 014:820.726 - 0.004ms returns 0xA1000000
+T84B8 014:820.733 JLINK_ReadReg(XPSR)
+T84B8 014:820.741 - 0.007ms returns 0xA1000000
+T84B8 014:820.749 JLINK_ReadReg(R15 (PC))
+T84B8 014:820.757 - 0.007ms returns 0x00016264
+T84B8 014:820.765 JLINK_ReadReg(XPSR)
+T84B8 014:820.771 - 0.007ms returns 0xA1000000
+T84B8 014:820.779 JLINK_ReadReg(XPSR)
+T84B8 014:820.787 - 0.007ms returns 0xA1000000
+T84B8 014:820.797 JLINK_ReadMem(0x00016264, 0x1 Bytes, ...)
+T84B8 014:820.803    -- Read from flash cache (1 bytes @ 0x00016264)
+T84B8 014:820.813   Data:  08
+T84B8 014:820.822 - 0.027ms returns 0
+T84B8 014:820.894 JLINK_IsHalted()
+T84B8 014:820.904 - 0.009ms returns TRUE
+T84B8 014:820.912 JLINK_ReadReg(XPSR)
+T84B8 014:820.918 - 0.007ms returns 0xA1000000
+T84B8 014:820.926 JLINK_ReadReg(R15 (PC))
+T84B8 014:820.933 - 0.006ms returns 0x00016264
+T84B8 014:820.941 JLINK_ReadReg(XPSR)
+T84B8 014:820.949 - 0.007ms returns 0xA1000000
+T84B8 014:820.957 JLINK_ReadReg(XPSR)
+T84B8 014:820.963 - 0.006ms returns 0xA1000000
+T84B8 014:820.973 JLINK_ReadReg(R15 (PC))
+T84B8 014:820.979 - 0.007ms returns 0x00016264
+T84B8 014:820.989 JLINK_ReadReg(XPSR)
+T84B8 014:820.997 - 0.007ms returns 0xA1000000
+T84B8 014:821.003 JLINK_ReadReg(XPSR)
+T84B8 014:821.008 - 0.004ms returns 0xA1000000
+T84B8 014:821.013 JLINK_ReadMem(0x00016264, 0x1 Bytes, ...)
+T84B8 014:821.019    -- Read from flash cache (1 bytes @ 0x00016264)
+T84B8 014:821.026   Data:  08
+T84B8 014:821.032 - 0.019ms returns 0
+T84B8 014:821.037 JLINK_IsHalted()
+T84B8 014:821.042 - 0.004ms returns TRUE
+T84B8 014:821.056 JLINK_ReadReg(XPSR)
+T84B8 014:821.061 - 0.004ms returns 0xA1000000
+T84B8 014:821.067 JLINK_ReadReg(XPSR)
+T84B8 014:821.072 - 0.004ms returns 0xA1000000
+T84B8 014:821.077 JLINK_ReadReg(R15 (PC))
+T84B8 014:821.082 - 0.004ms returns 0x00016264
+T84B8 014:821.088 JLINK_ReadReg(XPSR)
+T84B8 014:821.093 - 0.004ms returns 0xA1000000
+T84B8 014:821.098 JLINK_ReadReg(XPSR)
+T84B8 014:821.102 - 0.004ms returns 0xA1000000
+T84B8 014:821.109 JLINK_ReadMem(0x00016264, 0x1 Bytes, ...)
+T84B8 014:821.114    -- Read from flash cache (1 bytes @ 0x00016264)
+T84B8 014:821.120   Data:  08
+T84B8 014:821.126 - 0.018ms returns 0
+T84B8 014:821.136 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 014:821.147   CPU_ReadMem(64 bytes @ 0x200496C0)
+T84B8 014:822.030    -- Updating C cache (64 bytes @ 0x200496C0)
+T84B8 014:822.045    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 014:822.053   Data:  00 00 00 00
+T84B8 014:822.059 - 0.922ms returns 0
+T84B8 014:822.461 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 014:822.475    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 014:822.483   Data:  00 00 00 00
+T84B8 014:822.490 - 0.029ms returns 0
+T84B8 014:822.514 JLINK_ReadRegs(NumRegs = 20, Indexes: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20)
+T84B8 014:822.525    -- R0=0x60000000, R1=0xFFF, R2=0x64000000, R3=0x4001E0A0, R4=0x1FFE0964, R5=0x1FFE09BC, R6=0x1FFE09BC, R7=0x1FFE02D4, R8=0x00, R9=0x00, R10=0x1FFE1CC0, R11=0x00, R12=0x20, R13 (SP)=0x20052C30, R14=0x15EB3, R15 (PC)=0x16264, XPSR=0xA1000000, MSP=0x20052C30, PSP=0x1FFE2038, CFBP=0x4000000
+T84B8 014:822.533 - 0.019ms returns 0x00
+T84B8 014:822.893 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 014:822.906    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 014:822.912   Data:  00 00 00 00
+T84B8 014:822.920 - 0.027ms returns 0
+T84B8 014:822.949 JLINK_ReadReg(XPSR)
+T84B8 014:822.955 - 0.006ms returns 0xA1000000
+T84B8 014:822.965 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 014:822.971    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 014:822.978   Data:  00 00 00 00
+T84B8 014:822.984 - 0.019ms returns 0
+T84B8 014:823.384 JLINK_ReadMem(0x00016264, 0x4 Bytes, ...)
+T84B8 014:823.397    -- Read from flash cache (4 bytes @ 0x00016264)
+T84B8 014:823.405   Data:  08 B5 72 B6
+T84B8 014:823.411 - 0.026ms returns 0
+T84B8 014:824.206 JLINK_ClrBPEx(BPHandle = 0x00000002)
+T84B8 014:824.226 - 0.019ms returns 0x00
+T84B8 014:843.685 JLINK_ReadMem(0x00016264, 0x4 Bytes, ...)
+T84B8 014:843.707    -- Read from flash cache (4 bytes @ 0x00016264)
+T84B8 014:843.715   Data:  08 B5 72 B6
+T84B8 014:843.723 - 0.038ms returns 0
+T84B8 014:874.517 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 014:874.558    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 014:874.570   Data:  00 00 00 00
+T84B8 014:874.581 - 0.064ms returns 0
+T84B8 014:874.634 JLINK_ReadReg(XPSR)
+T84B8 014:874.646 - 0.011ms returns 0xA1000000
+T84B8 014:874.659 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 014:874.669    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 014:874.678   Data:  00 00 00 00
+T84B8 014:874.690 - 0.029ms returns 0
+T84B8 014:875.290 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 014:875.314    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 014:875.325   Data:  00 00 00 00
+T84B8 014:875.336 - 0.047ms returns 0
+T84B8 014:875.370 JLINK_ReadReg(XPSR)
+T84B8 014:875.379 - 0.010ms returns 0xA1000000
+T84B8 014:875.392 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 014:875.402    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 014:875.411   Data:  00 00 00 00
+T84B8 014:875.422 - 0.029ms returns 0
+T85C4 015:826.453 JLINK_IsHalted()
+T85C4 015:826.912 - 0.459ms returns TRUE
+T85C4 015:826.930 JLINK_ReadReg(XPSR)
+T85C4 015:826.944 - 0.013ms returns 0xA1000000
+T85C4 015:826.952 JLINK_ReadReg(R15 (PC))
+T85C4 015:826.960 - 0.008ms returns 0x00016264
+T85C4 015:826.970 JLINK_ReadReg(XPSR)
+T85C4 015:826.974 - 0.006ms returns 0xA1000000
+T85C4 015:826.981 JLINK_ReadReg(XPSR)
+T85C4 015:826.986 - 0.004ms returns 0xA1000000
+T85C4 015:826.998 JLINK_ReadReg(R15 (PC))
+T85C4 015:827.003 - 0.005ms returns 0x00016264
+T85C4 015:827.008 JLINK_ReadReg(XPSR)
+T85C4 015:827.013 - 0.004ms returns 0xA1000000
+T85C4 015:827.019 JLINK_ReadReg(XPSR)
+T85C4 015:827.024 - 0.004ms returns 0xA1000000
+T85C4 015:827.030 JLINK_ReadMem(0x00016264, 0x1 Bytes, ...)
+T85C4 015:827.038    -- Read from flash cache (1 bytes @ 0x00016264)
+T85C4 015:827.045   Data:  08
+T85C4 015:827.053 - 0.022ms returns 0
+T85C4 015:827.058 JLINK_IsHalted()
+T85C4 015:827.062 - 0.004ms returns TRUE
+T85C4 015:827.069 JLINK_ReadReg(XPSR)
+T85C4 015:827.074 - 0.004ms returns 0xA1000000
+T85C4 015:827.078 JLINK_ReadReg(XPSR)
+T85C4 015:827.083 - 0.004ms returns 0xA1000000
+T85C4 015:827.090 JLINK_ReadReg(R15 (PC))
+T85C4 015:827.094 - 0.004ms returns 0x00016264
+T85C4 015:827.099 JLINK_ReadReg(XPSR)
+T85C4 015:827.104 - 0.004ms returns 0xA1000000
+T85C4 015:827.109 JLINK_ReadReg(XPSR)
+T85C4 015:827.114 - 0.004ms returns 0xA1000000
+T85C4 015:827.120 JLINK_ReadMem(0x00016264, 0x1 Bytes, ...)
+T85C4 015:827.125    -- Read from flash cache (1 bytes @ 0x00016264)
+T85C4 015:827.131   Data:  08
+T85C4 015:827.138 - 0.018ms returns 0
+T85C4 015:827.170 JLINK_ReadMem(0xE0001000, 0x4 Bytes, ...)
+T85C4 015:827.181   CPU_ReadMem(4 bytes @ 0xE0001000)
+T85C4 015:827.552   Data:  01 00 00 40
+T85C4 015:827.568   Debug reg: DWT_CTRL
+T85C4 015:827.576 - 0.406ms returns 0
+T85C4 015:827.589 JLINK_WriteMem(0xE0001FB0, 0x8 Bytes, ...)
+T85C4 015:827.594   Data:  00 00 00 00 55 CE AC C5
+T85C4 015:827.810   CPU_WriteMem(8 bytes @ 0xE0001FB0)
+T85C4 015:828.214 - 0.625ms returns 0x8
+T85C4 015:828.224 JLINK_ReadMem(0xE000EDFC, 0x4 Bytes, ...)
+T85C4 015:828.232   CPU_ReadMem(4 bytes @ 0xE000EDFC)
+T85C4 015:828.557   Data:  00 00 00 01
+T85C4 015:828.566   Debug reg: DEMCR
+T85C4 015:828.574 - 0.349ms returns 0
+T85C4 015:828.582 JLINK_WriteMem(0xE0001004, 0x8 Bytes, ...)
+T85C4 015:828.587   Data:  00 00 00 00 00 00 00 00
+T85C4 015:828.600   CPU_WriteMem(8 bytes @ 0xE0001004)
+T85C4 015:828.987 - 0.404ms returns 0x8
+T85C4 015:829.003 JLINK_ReadMem(0xE0001004, 0x4 Bytes, ...)
+T85C4 015:829.011   CPU_ReadMem(4 bytes @ 0xE0001004)
+T85C4 015:829.338   Data:  00 00 00 00
+T85C4 015:829.346   Debug reg: DWT_CYCCNT
+T85C4 015:829.352 - 0.349ms returns 0
+T84B8 034:080.592 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 034:080.632    -- Read from C cache (4 bytes @ 0x200496DC)
+T84B8 034:080.640   Data:  00 00 00 00
+T84B8 034:080.652 - 0.060ms returns 0
+T84B8 034:080.672 JLINK_STRACE_Read(..., NumItems = 0x10000)
+T84B8 034:080.684 - 0.012ms NumItemsRead = 0x00
+T84B8 034:080.696 JLINK_ReadMem(0xE0001004, 0x4 Bytes, ...)
+T84B8 034:080.712   Data:  00 00 00 00
+T84B8 034:080.724   Debug reg: DWT_CYCCNT
+T84B8 034:080.732 - 0.033ms returns 0
+T84B8 034:080.744 JLINK_IsHalted()
+T84B8 034:081.148 - 0.405ms returns TRUE
+T84B8 034:081.172 JLINK_STRACE_Read(..., NumItems = 0x10000)
+T84B8 034:081.180 - 0.009ms NumItemsRead = 0x00
+T84B8 034:081.192 JLINK_ReadMem(0xE0001004, 0x4 Bytes, ...)
+T84B8 034:081.208   Data:  00 00 00 00
+T84B8 034:081.216   Debug reg: DWT_CYCCNT
+T84B8 034:081.224 - 0.034ms returns 0
+T84B8 034:081.236 JLINK_GoEx(MaxEmulInsts = 0, Flags = 0x01)
+T84B8 034:081.252   CPU_ReadMem(4 bytes @ 0xE0001000)
+T84B8 034:081.692   CPU_WriteMem(4 bytes @ 0xE0002008)
+T84B8 034:082.684 - 1.449ms
+T84B8 034:191.564 JLINK_IsHalted()
+T84B8 034:191.992 - 0.428ms returns FALSE
+T84B8 034:192.008 JLINK_IsHalted()
+T84B8 034:192.364 - 0.357ms returns FALSE
+T84B8 034:300.928 JLINK_IsHalted()
+T84B8 034:301.352 - 0.425ms returns FALSE
+T84B8 034:301.368 JLINK_IsHalted()
+T84B8 034:301.736 - 0.369ms returns FALSE
+T84B8 034:410.216 JLINK_IsHalted()
+T84B8 034:410.688 - 0.470ms returns FALSE
+T84B8 034:410.708 JLINK_IsHalted()
+T84B8 034:411.060 - 0.351ms returns FALSE
+T84B8 034:519.672 JLINK_IsHalted()
+T84B8 034:520.104 - 0.431ms returns FALSE
+T84B8 034:520.120 JLINK_IsHalted()
+T84B8 034:520.460 - 0.342ms returns FALSE
+T84B8 034:629.432 JLINK_IsHalted()
+T84B8 034:629.864 - 0.435ms returns FALSE
+T84B8 034:629.880 JLINK_IsHalted()
+T84B8 034:630.244 - 0.361ms returns FALSE
+T84B8 034:738.344 JLINK_IsHalted()
+T84B8 034:738.812 - 0.468ms returns FALSE
+T84B8 034:738.828 JLINK_IsHalted()
+T84B8 034:739.216 - 0.387ms returns FALSE
+T84B8 034:848.032 JLINK_IsHalted()
+T84B8 034:848.480 - 0.448ms returns FALSE
+T84B8 034:848.504 JLINK_IsHalted()
+T84B8 034:848.884 - 0.381ms returns FALSE
+T84B8 034:957.652 JLINK_IsHalted()
+T84B8 034:958.072 - 0.423ms returns FALSE
+T84B8 034:958.088 JLINK_IsHalted()
+T84B8 034:958.440 - 0.352ms returns FALSE
+T84B8 035:066.532 JLINK_IsHalted()
+T84B8 035:066.956 - 0.426ms returns FALSE
+T84B8 035:066.968 JLINK_IsHalted()
+T84B8 035:067.332 - 0.359ms returns FALSE
+T85C4 035:083.464 JLINK_IsHalted()
+T85C4 035:083.868 - 0.401ms returns FALSE
+T85C4 035:083.880 JLINK_IsHalted()
+T85C4 035:084.228 - 0.346ms returns FALSE
+T84B8 035:175.728 JLINK_IsHalted()
+T84B8 035:176.144 - 0.414ms returns FALSE
+T84B8 035:176.152 JLINK_IsHalted()
+T84B8 035:176.500 - 0.346ms returns FALSE
+T84B8 035:285.776 JLINK_IsHalted()
+T84B8 035:286.312 - 0.533ms returns FALSE
+T84B8 035:286.332 JLINK_IsHalted()
+T84B8 035:286.712 - 0.376ms returns FALSE
+T84B8 035:395.372 JLINK_IsHalted()
+T84B8 035:395.780 - 0.404ms returns FALSE
+T84B8 035:395.792 JLINK_IsHalted()
+T84B8 035:396.152 - 0.357ms returns FALSE
+T84B8 035:503.912 JLINK_IsHalted()
+T84B8 035:504.312 - 0.401ms returns FALSE
+T84B8 035:504.336 JLINK_IsHalted()
+T84B8 035:504.696 - 0.358ms returns FALSE
+T84B8 035:613.692 JLINK_IsHalted()
+T84B8 035:614.104 - 0.409ms returns FALSE
+T84B8 035:614.120 JLINK_IsHalted()
+T84B8 035:614.468 - 0.350ms returns FALSE
+T84B8 035:722.484 JLINK_IsHalted()
+T84B8 035:722.900 - 0.416ms returns FALSE
+T84B8 035:722.920 JLINK_IsHalted()
+T84B8 035:723.308 - 0.388ms returns FALSE
+T84B8 035:831.580 JLINK_IsHalted()
+T84B8 035:832.040 - 0.457ms returns FALSE
+T84B8 035:832.056 JLINK_IsHalted()
+T84B8 035:832.440 - 0.388ms returns FALSE
+T84B8 035:941.832 JLINK_IsHalted()
+T84B8 035:942.248 - 0.415ms returns FALSE
+T84B8 035:942.268 JLINK_IsHalted()
+T84B8 035:942.668 - 0.398ms returns FALSE
+T84B8 036:050.940 JLINK_IsHalted()
+T84B8 036:051.352 - 0.411ms returns FALSE
+T84B8 036:051.360 JLINK_IsHalted()
+T84B8 036:051.708 - 0.345ms returns FALSE
+T85C4 036:085.000 JLINK_IsHalted()
+T85C4 036:085.456 - 0.454ms returns FALSE
+T85C4 036:085.476 JLINK_IsHalted()
+T85C4 036:085.864 - 0.386ms returns FALSE
+T84B8 036:159.708 JLINK_IsHalted()
+T84B8 036:160.124 - 0.414ms returns FALSE
+T84B8 036:160.136 JLINK_IsHalted()
+T84B8 036:160.496 - 0.358ms returns FALSE
+T84B8 036:269.624 JLINK_IsHalted()
+T84B8 036:270.060 - 0.435ms returns FALSE
+T84B8 036:270.072 JLINK_IsHalted()
+T84B8 036:270.464 - 0.390ms returns FALSE
+T84B8 036:379.088 JLINK_IsHalted()
+T84B8 036:379.480 - 0.395ms returns FALSE
+T84B8 036:379.496 JLINK_IsHalted()
+T84B8 036:379.836 - 0.341ms returns FALSE
+T84B8 036:488.184 JLINK_IsHalted()
+T84B8 036:488.680 - 0.491ms returns FALSE
+T84B8 036:488.704 JLINK_IsHalted()
+T84B8 036:489.120 - 0.414ms returns FALSE
+T84B8 036:597.288 JLINK_IsHalted()
+T84B8 036:597.700 - 0.408ms returns FALSE
+T84B8 036:597.720 JLINK_IsHalted()
+T84B8 036:598.084 - 0.365ms returns FALSE
+T84B8 036:707.276 JLINK_IsHalted()
+T84B8 036:707.732 - 0.453ms returns FALSE
+T84B8 036:707.752 JLINK_IsHalted()
+T84B8 036:708.120 - 0.370ms returns FALSE
+T84B8 036:816.424 JLINK_IsHalted()
+T84B8 036:816.924 - 0.499ms returns FALSE
+T84B8 036:816.944 JLINK_IsHalted()
+T84B8 036:817.400 - 0.453ms returns FALSE
+T84B8 036:925.456 JLINK_IsHalted()
+T84B8 036:925.912 - 0.457ms returns FALSE
+T84B8 036:925.936 JLINK_IsHalted()
+T84B8 036:926.328 - 0.391ms returns FALSE
+T84B8 037:035.384 JLINK_IsHalted()
+T84B8 037:035.856 - 0.470ms returns FALSE
+T84B8 037:035.880 JLINK_IsHalted()
+T84B8 037:036.300 - 0.423ms returns FALSE
+T85C4 037:086.044 JLINK_IsHalted()
+T85C4 037:086.516 - 0.467ms returns FALSE
+T85C4 037:086.536 JLINK_IsHalted()
+T85C4 037:086.948 - 0.414ms returns FALSE
+T84B8 037:144.720 JLINK_IsHalted()
+T84B8 037:145.216 - 0.495ms returns FALSE
+T84B8 037:145.232 JLINK_IsHalted()
+T84B8 037:145.672 - 0.440ms returns FALSE
+T84B8 037:253.540 JLINK_IsHalted()
+T84B8 037:253.960 - 0.419ms returns FALSE
+T84B8 037:253.976 JLINK_IsHalted()
+T84B8 037:254.356 - 0.379ms returns FALSE
+T84B8 037:363.700 JLINK_IsHalted()
+T84B8 037:364.128 - 0.428ms returns FALSE
+T84B8 037:364.140 JLINK_IsHalted()
+T84B8 037:364.484 - 0.343ms returns FALSE
+T84B8 037:473.084 JLINK_IsHalted()
+T84B8 037:473.508 - 0.422ms returns FALSE
+T84B8 037:473.524 JLINK_IsHalted()
+T84B8 037:473.892 - 0.368ms returns FALSE
+T84B8 037:582.008 JLINK_IsHalted()
+T84B8 037:582.428 - 0.419ms returns FALSE
+T84B8 037:582.440 JLINK_IsHalted()
+T84B8 037:582.800 - 0.357ms returns FALSE
+T84B8 037:691.312 JLINK_IsHalted()
+T84B8 037:691.768 - 0.454ms returns FALSE
+T84B8 037:691.788 JLINK_IsHalted()
+T84B8 037:692.172 - 0.383ms returns FALSE
+T84B8 037:800.336 JLINK_IsHalted()
+T84B8 037:800.816 - 0.478ms returns FALSE
+T84B8 037:800.844 JLINK_IsHalted()
+T84B8 037:801.256 - 0.413ms returns FALSE
+T84B8 037:910.604 JLINK_IsHalted()
+T84B8 037:911.100 - 0.496ms returns FALSE
+T84B8 037:911.124 JLINK_IsHalted()
+T84B8 037:911.536 - 0.413ms returns FALSE
+T84B8 038:019.580 JLINK_IsHalted()
+T84B8 038:020.040 - 0.456ms returns FALSE
+T84B8 038:020.056 JLINK_IsHalted()
+T84B8 038:020.468 - 0.409ms returns FALSE
+T85C4 038:086.520 JLINK_IsHalted()
+T85C4 038:086.948 - 0.426ms returns FALSE
+T85C4 038:086.960 JLINK_IsHalted()
+T85C4 038:087.320 - 0.359ms returns FALSE
+T84B8 038:128.812 JLINK_IsHalted()
+T84B8 038:129.248 - 0.436ms returns FALSE
+T84B8 038:129.256 JLINK_IsHalted()
+T84B8 038:129.696 - 0.440ms returns FALSE
+T84B8 038:238.232 JLINK_IsHalted()
+T84B8 038:238.760 - 0.526ms returns FALSE
+T84B8 038:238.776 JLINK_IsHalted()
+T84B8 038:239.144 - 0.372ms returns FALSE
+T84B8 038:347.388 JLINK_IsHalted()
+T84B8 038:347.812 - 0.424ms returns FALSE
+T84B8 038:347.832 JLINK_IsHalted()
+T84B8 038:348.200 - 0.365ms returns FALSE
+T84B8 038:456.968 JLINK_IsHalted()
+T84B8 038:457.404 - 0.433ms returns FALSE
+T84B8 038:457.416 JLINK_IsHalted()
+T84B8 038:457.756 - 0.343ms returns FALSE
+T84B8 038:566.092 JLINK_IsHalted()
+T84B8 038:566.488 - 0.394ms returns FALSE
+T84B8 038:566.504 JLINK_IsHalted()
+T84B8 038:566.872 - 0.364ms returns FALSE
+T84B8 038:675.816 JLINK_IsHalted()
+T84B8 038:676.220 - 0.400ms returns FALSE
+T84B8 038:676.228 JLINK_IsHalted()
+T84B8 038:676.568 - 0.342ms returns FALSE
+T84B8 038:784.792 JLINK_IsHalted()
+T84B8 038:785.192 - 0.397ms returns FALSE
+T84B8 038:785.208 JLINK_IsHalted()
+T84B8 038:785.564 - 0.358ms returns FALSE
+T84B8 038:895.084 JLINK_IsHalted()
+T84B8 038:895.492 - 0.405ms returns FALSE
+T84B8 038:895.504 JLINK_IsHalted()
+T84B8 038:895.848 - 0.341ms returns FALSE
+T84B8 039:003.712 JLINK_IsHalted()
+T84B8 039:004.164 - 0.450ms returns FALSE
+T84B8 039:004.184 JLINK_IsHalted()
+T84B8 039:004.580 - 0.395ms returns FALSE
+T85C4 039:088.444 JLINK_IsHalted()
+T85C4 039:088.892 - 0.448ms returns FALSE
+T85C4 039:088.904 JLINK_IsHalted()
+T85C4 039:089.292 - 0.392ms returns FALSE
+T84B8 039:113.288 JLINK_IsHalted()
+T84B8 039:113.720 - 0.428ms returns FALSE
+T84B8 039:113.728 JLINK_IsHalted()
+T84B8 039:114.088 - 0.357ms returns FALSE
+T84B8 039:222.336 JLINK_IsHalted()
+T84B8 039:222.936 - 0.602ms returns FALSE
+T84B8 039:222.960 JLINK_IsHalted()
+T84B8 039:223.360 - 0.398ms returns FALSE
+T84B8 039:331.816 JLINK_IsHalted()
+T84B8 039:332.264 - 0.446ms returns FALSE
+T84B8 039:332.280 JLINK_IsHalted()
+T84B8 039:332.668 - 0.390ms returns FALSE
+T84B8 039:441.332 JLINK_IsHalted()
+T84B8 039:441.780 - 0.447ms returns FALSE
+T84B8 039:441.796 JLINK_IsHalted()
+T84B8 039:442.228 - 0.432ms returns FALSE
+T84B8 039:551.000 JLINK_IsHalted()
+T84B8 039:551.464 - 0.464ms returns FALSE
+T84B8 039:551.476 JLINK_IsHalted()
+T84B8 039:551.848 - 0.372ms returns FALSE
+T84B8 039:660.616 JLINK_IsHalted()
+T84B8 039:661.056 - 0.439ms returns FALSE
+T84B8 039:661.076 JLINK_IsHalted()
+T84B8 039:661.452 - 0.378ms returns FALSE
+T84B8 039:769.888 JLINK_IsHalted()
+T84B8 039:770.344 - 0.455ms returns FALSE
+T84B8 039:770.360 JLINK_IsHalted()
+T84B8 039:770.740 - 0.381ms returns FALSE
+T84B8 039:878.520 JLINK_IsHalted()
+T84B8 039:878.992 - 0.473ms returns FALSE
+T84B8 039:879.012 JLINK_IsHalted()
+T84B8 039:879.420 - 0.407ms returns FALSE
+T84B8 039:988.356 JLINK_IsHalted()
+T84B8 039:988.788 - 0.431ms returns FALSE
+T84B8 039:988.808 JLINK_IsHalted()
+T84B8 039:989.196 - 0.390ms returns FALSE
+T85C4 040:090.252 JLINK_IsHalted()
+T85C4 040:090.680 - 0.427ms returns FALSE
+T85C4 040:090.704 JLINK_IsHalted()
+T85C4 040:091.076 - 0.371ms returns FALSE
+T84B8 040:097.600 JLINK_IsHalted()
+T84B8 040:098.012 - 0.415ms returns FALSE
+T84B8 040:098.024 JLINK_IsHalted()
+T84B8 040:098.384 - 0.356ms returns FALSE
+T84B8 040:206.612 JLINK_IsHalted()
+T84B8 040:207.040 - 0.428ms returns FALSE
+T84B8 040:207.052 JLINK_IsHalted()
+T84B8 040:207.424 - 0.370ms returns FALSE
+T84B8 040:316.672 JLINK_IsHalted()
+T84B8 040:317.096 - 0.422ms returns FALSE
+T84B8 040:317.112 JLINK_IsHalted()
+T84B8 040:317.488 - 0.374ms returns FALSE
+T84B8 040:425.336 JLINK_IsHalted()
+T84B8 040:425.760 - 0.422ms returns FALSE
+T84B8 040:425.776 JLINK_IsHalted()
+T84B8 040:426.120 - 0.341ms returns FALSE
+T84B8 040:535.780 JLINK_IsHalted()
+T84B8 040:536.244 - 0.464ms returns FALSE
+T84B8 040:536.280 JLINK_IsHalted()
+T84B8 040:536.696 - 0.418ms returns FALSE
+T84B8 040:645.460 JLINK_IsHalted()
+T84B8 040:645.888 - 0.427ms returns FALSE
+T84B8 040:645.908 JLINK_IsHalted()
+T84B8 040:646.264 - 0.357ms returns FALSE
+T84B8 040:754.216 JLINK_IsHalted()
+T84B8 040:754.672 - 0.456ms returns FALSE
+T84B8 040:754.688 JLINK_IsHalted()
+T84B8 040:755.032 - 0.345ms returns FALSE
+T84B8 040:863.476 JLINK_IsHalted()
+T84B8 040:863.912 - 0.437ms returns FALSE
+T84B8 040:863.932 JLINK_IsHalted()
+T84B8 040:864.304 - 0.371ms returns FALSE
+T84B8 040:972.420 JLINK_IsHalted()
+T84B8 040:972.844 - 0.425ms returns FALSE
+T84B8 040:972.860 JLINK_IsHalted()
+T84B8 040:973.224 - 0.362ms returns FALSE
+T84B8 041:082.448 JLINK_IsHalted()
+T84B8 041:082.860 - 0.412ms returns FALSE
+T84B8 041:082.872 JLINK_IsHalted()
+T84B8 041:083.220 - 0.345ms returns FALSE
+T85C4 041:092.204 JLINK_IsHalted()
+T85C4 041:092.664 - 0.459ms returns FALSE
+T85C4 041:092.680 JLINK_IsHalted()
+T85C4 041:093.032 - 0.350ms returns FALSE
+T84B8 041:191.576 JLINK_IsHalted()
+T84B8 041:192.040 - 0.466ms returns FALSE
+T84B8 041:192.056 JLINK_IsHalted()
+T84B8 041:192.440 - 0.380ms returns FALSE
+T84B8 041:301.016 JLINK_IsHalted()
+T84B8 041:301.452 - 0.438ms returns FALSE
+T84B8 041:301.464 JLINK_IsHalted()
+T84B8 041:301.824 - 0.358ms returns FALSE
+T84B8 041:410.456 JLINK_IsHalted()
+T84B8 041:410.904 - 0.449ms returns FALSE
+T84B8 041:410.924 JLINK_IsHalted()
+T84B8 041:411.312 - 0.388ms returns FALSE
+T84B8 041:519.512 JLINK_IsHalted()
+T84B8 041:519.976 - 0.463ms returns FALSE
+T84B8 041:519.992 JLINK_IsHalted()
+T84B8 041:520.404 - 0.411ms returns FALSE
+T84B8 041:629.000 JLINK_IsHalted()
+T84B8 041:629.432 - 0.430ms returns FALSE
+T84B8 041:629.444 JLINK_IsHalted()
+T84B8 041:629.812 - 0.366ms returns FALSE
+T84B8 041:738.488 JLINK_IsHalted()
+T84B8 041:738.916 - 0.426ms returns FALSE
+T84B8 041:738.940 JLINK_IsHalted()
+T84B8 041:739.312 - 0.372ms returns FALSE
+T84B8 041:847.524 JLINK_IsHalted()
+T84B8 041:847.944 - 0.420ms returns FALSE
+T84B8 041:847.956 JLINK_IsHalted()
+T84B8 041:848.308 - 0.350ms returns FALSE
+T84B8 041:957.560 JLINK_IsHalted()
+T84B8 041:957.980 - 0.422ms returns FALSE
+T84B8 041:957.992 JLINK_IsHalted()
+T84B8 041:958.352 - 0.357ms returns FALSE
+T84B8 042:066.600 JLINK_IsHalted()
+T84B8 042:067.016 - 0.416ms returns FALSE
+T84B8 042:067.028 JLINK_IsHalted()
+T84B8 042:067.384 - 0.358ms returns FALSE
+T85C4 042:093.676 JLINK_IsHalted()
+T85C4 042:094.116 - 0.436ms returns FALSE
+T85C4 042:094.132 JLINK_IsHalted()
+T85C4 042:094.488 - 0.355ms returns FALSE
+T84B8 042:175.864 JLINK_IsHalted()
+T84B8 042:176.292 - 0.424ms returns FALSE
+T84B8 042:176.308 JLINK_IsHalted()
+T84B8 042:176.664 - 0.354ms returns FALSE
+T84B8 042:285.808 JLINK_IsHalted()
+T84B8 042:286.280 - 0.471ms returns FALSE
+T84B8 042:286.300 JLINK_IsHalted()
+T84B8 042:286.688 - 0.388ms returns FALSE
+T84B8 042:394.484 JLINK_IsHalted()
+T84B8 042:394.904 - 0.422ms returns FALSE
+T84B8 042:394.920 JLINK_IsHalted()
+T84B8 042:395.300 - 0.378ms returns FALSE
+T84B8 042:503.712 JLINK_IsHalted()
+T84B8 042:504.168 - 0.459ms returns FALSE
+T84B8 042:504.184 JLINK_IsHalted()
+T84B8 042:504.584 - 0.397ms returns FALSE
+T84B8 042:613.520 JLINK_IsHalted()
+T84B8 042:613.992 - 0.471ms returns FALSE
+T84B8 042:614.012 JLINK_IsHalted()
+T84B8 042:614.424 - 0.409ms returns FALSE
+T84B8 042:722.408 JLINK_IsHalted()
+T84B8 042:722.828 - 0.418ms returns FALSE
+T84B8 042:722.840 JLINK_IsHalted()
+T84B8 042:723.196 - 0.358ms returns FALSE
+T84B8 042:832.256 JLINK_IsHalted()
+T84B8 042:832.688 - 0.431ms returns FALSE
+T84B8 042:832.700 JLINK_IsHalted()
+T84B8 042:833.068 - 0.367ms returns FALSE
+T84B8 042:941.880 JLINK_IsHalted()
+T84B8 042:942.284 - 0.406ms returns FALSE
+T84B8 042:942.296 JLINK_IsHalted()
+T84B8 042:942.720 - 0.424ms returns FALSE
+T84B8 043:050.552 JLINK_IsHalted()
+T84B8 043:050.956 - 0.404ms returns FALSE
+T84B8 043:050.968 JLINK_IsHalted()
+T84B8 043:051.328 - 0.358ms returns FALSE
+T85C4 043:094.700 JLINK_IsHalted()
+T85C4 043:095.116 - 0.415ms returns FALSE
+T85C4 043:095.132 JLINK_IsHalted()
+T85C4 043:095.480 - 0.347ms returns FALSE
+T84B8 043:160.168 JLINK_IsHalted()
+T84B8 043:160.672 - 0.504ms returns FALSE
+T84B8 043:160.692 JLINK_IsHalted()
+T84B8 043:161.052 - 0.358ms returns FALSE
+T84B8 043:269.752 JLINK_IsHalted()
+T84B8 043:270.172 - 0.419ms returns FALSE
+T84B8 043:270.184 JLINK_IsHalted()
+T84B8 043:270.548 - 0.359ms returns FALSE
+T84B8 043:379.404 JLINK_IsHalted()
+T84B8 043:379.804 - 0.399ms returns FALSE
+T84B8 043:379.816 JLINK_IsHalted()
+T84B8 043:380.164 - 0.347ms returns FALSE
+T84B8 043:488.744 JLINK_IsHalted()
+T84B8 043:489.176 - 0.427ms returns FALSE
+T84B8 043:489.184 JLINK_IsHalted()
+T84B8 043:489.584 - 0.398ms returns FALSE
+T84B8 043:597.640 JLINK_IsHalted()
+T84B8 043:598.100 - 0.457ms returns FALSE
+T84B8 043:598.120 JLINK_IsHalted()
+T84B8 043:598.532 - 0.409ms returns FALSE
+T84B8 043:706.644 JLINK_IsHalted()
+T84B8 043:707.084 - 0.444ms returns FALSE
+T84B8 043:707.100 JLINK_IsHalted()
+T84B8 043:707.468 - 0.368ms returns FALSE
+T84B8 043:816.384 JLINK_IsHalted()
+T84B8 043:816.880 - 0.494ms returns FALSE
+T84B8 043:816.916 JLINK_IsHalted()
+T84B8 043:817.272 - 0.356ms returns FALSE
+T84B8 043:925.592 JLINK_IsHalted()
+T84B8 043:926.008 - 0.418ms returns FALSE
+T84B8 043:926.028 JLINK_IsHalted()
+T84B8 043:926.420 - 0.387ms returns FALSE
+T84B8 044:035.688 JLINK_IsHalted()
+T84B8 044:036.176 - 0.488ms returns FALSE
+T84B8 044:036.204 JLINK_IsHalted()
+T84B8 044:036.668 - 0.463ms returns FALSE
+T85C4 044:096.116 JLINK_IsHalted()
+T85C4 044:096.532 - 0.416ms returns FALSE
+T85C4 044:096.548 JLINK_IsHalted()
+T85C4 044:096.940 - 0.395ms returns FALSE
+T84B8 044:144.520 JLINK_IsHalted()
+T84B8 044:144.968 - 0.443ms returns FALSE
+T84B8 044:144.984 JLINK_IsHalted()
+T84B8 044:145.416 - 0.433ms returns FALSE
+T84B8 044:253.888 JLINK_IsHalted()
+T84B8 044:254.328 - 0.441ms returns FALSE
+T84B8 044:254.344 JLINK_IsHalted()
+T84B8 044:254.708 - 0.361ms returns FALSE
+T84B8 044:362.920 JLINK_IsHalted()
+T84B8 044:363.336 - 0.420ms returns FALSE
+T84B8 044:363.352 JLINK_IsHalted()
+T84B8 044:363.692 - 0.340ms returns FALSE
+T84B8 044:472.732 JLINK_IsHalted()
+T84B8 044:473.192 - 0.459ms returns FALSE
+T84B8 044:473.212 JLINK_IsHalted()
+T84B8 044:473.688 - 0.472ms returns FALSE
+T84B8 044:582.324 JLINK_IsHalted()
+T84B8 044:582.808 - 0.485ms returns FALSE
+T84B8 044:582.828 JLINK_IsHalted()
+T84B8 044:583.216 - 0.387ms returns FALSE
+T84B8 044:691.732 JLINK_IsHalted()
+T84B8 044:692.160 - 0.430ms returns FALSE
+T84B8 044:692.176 JLINK_IsHalted()
+T84B8 044:692.520 - 0.343ms returns FALSE
+T84B8 044:800.644 JLINK_IsHalted()
+T84B8 044:801.044 - 0.401ms returns FALSE
+T84B8 044:801.056 JLINK_IsHalted()
+T84B8 044:801.416 - 0.356ms returns FALSE
+T84B8 044:910.216 JLINK_IsHalted()
+T84B8 044:910.696 - 0.476ms returns FALSE
+T84B8 044:910.712 JLINK_IsHalted()
+T84B8 044:911.076 - 0.361ms returns FALSE
+T84B8 045:019.192 JLINK_IsHalted()
+T84B8 045:019.668 - 0.473ms returns FALSE
+T84B8 045:019.680 JLINK_IsHalted()
+T84B8 045:020.048 - 0.369ms returns FALSE
+T85C4 045:097.408 JLINK_IsHalted()
+T85C4 045:097.804 - 0.394ms returns FALSE
+T85C4 045:097.816 JLINK_IsHalted()
+T85C4 045:098.160 - 0.344ms returns FALSE
+T84B8 045:128.872 JLINK_IsHalted()
+T84B8 045:129.300 - 0.428ms returns FALSE
+T84B8 045:129.320 JLINK_IsHalted()
+T84B8 045:129.688 - 0.366ms returns FALSE
+T84B8 045:237.944 JLINK_IsHalted()
+T84B8 045:238.384 - 0.437ms returns FALSE
+T84B8 045:238.400 JLINK_IsHalted()
+T84B8 045:238.760 - 0.357ms returns FALSE
+T84B8 045:347.532 JLINK_IsHalted()
+T84B8 045:347.968 - 0.435ms returns FALSE
+T84B8 045:347.992 JLINK_IsHalted()
+T84B8 045:348.352 - 0.357ms returns FALSE
+T84B8 045:457.272 JLINK_IsHalted()
+T84B8 045:457.720 - 0.445ms returns FALSE
+T84B8 045:457.732 JLINK_IsHalted()
+T84B8 045:458.104 - 0.371ms returns FALSE
+T84B8 045:566.492 JLINK_IsHalted()
+T84B8 045:566.984 - 0.489ms returns FALSE
+T84B8 045:567.004 JLINK_IsHalted()
+T84B8 045:567.428 - 0.422ms returns FALSE
+T84B8 045:675.432 JLINK_IsHalted()
+T84B8 045:675.928 - 0.496ms returns FALSE
+T84B8 045:675.960 JLINK_IsHalted()
+T84B8 045:676.376 - 0.419ms returns FALSE
+T84B8 045:785.680 JLINK_IsHalted()
+T84B8 045:786.140 - 0.461ms returns FALSE
+T84B8 045:786.160 JLINK_IsHalted()
+T84B8 045:786.560 - 0.398ms returns FALSE
+T84B8 045:894.320 JLINK_IsHalted()
+T84B8 045:894.748 - 0.429ms returns FALSE
+T84B8 045:894.760 JLINK_IsHalted()
+T84B8 045:895.196 - 0.432ms returns FALSE
+T84B8 046:004.264 JLINK_IsHalted()
+T84B8 046:004.676 - 0.410ms returns FALSE
+T84B8 046:004.688 JLINK_IsHalted()
+T84B8 046:005.048 - 0.359ms returns FALSE
+T85C4 046:099.080 JLINK_IsHalted()
+T85C4 046:099.480 - 0.400ms returns FALSE
+T85C4 046:099.492 JLINK_IsHalted()
+T85C4 046:099.824 - 0.333ms returns FALSE
+T84B8 046:113.484 JLINK_IsHalted()
+T84B8 046:113.952 - 0.468ms returns FALSE
+T84B8 046:113.968 JLINK_IsHalted()
+T84B8 046:114.328 - 0.360ms returns FALSE
+T84B8 046:222.552 JLINK_IsHalted()
+T84B8 046:223.016 - 0.466ms returns FALSE
+T84B8 046:223.040 JLINK_IsHalted()
+T84B8 046:223.456 - 0.416ms returns FALSE
+T84B8 046:332.408 JLINK_IsHalted()
+T84B8 046:332.840 - 0.432ms returns FALSE
+T84B8 046:332.852 JLINK_IsHalted()
+T84B8 046:333.204 - 0.352ms returns FALSE
+T84B8 046:441.560 JLINK_IsHalted()
+T84B8 046:441.996 - 0.435ms returns FALSE
+T84B8 046:442.008 JLINK_IsHalted()
+T84B8 046:442.380 - 0.371ms returns FALSE
+T84B8 046:550.848 JLINK_IsHalted()
+T84B8 046:551.272 - 0.421ms returns FALSE
+T84B8 046:551.284 JLINK_IsHalted()
+T84B8 046:551.656 - 0.375ms returns FALSE
+T84B8 046:659.768 JLINK_IsHalted()
+T84B8 046:660.184 - 0.413ms returns FALSE
+T84B8 046:660.196 JLINK_IsHalted()
+T84B8 046:660.552 - 0.357ms returns FALSE
+T84B8 046:769.608 JLINK_IsHalted()
+T84B8 046:770.052 - 0.441ms returns FALSE
+T84B8 046:770.064 JLINK_IsHalted()
+T84B8 046:770.428 - 0.363ms returns FALSE
+T84B8 046:879.276 JLINK_IsHalted()
+T84B8 046:879.720 - 0.443ms returns FALSE
+T84B8 046:879.748 JLINK_IsHalted()
+T84B8 046:880.144 - 0.397ms returns FALSE
+T84B8 046:988.216 JLINK_IsHalted()
+T84B8 046:988.708 - 0.490ms returns FALSE
+T84B8 046:988.720 JLINK_IsHalted()
+T84B8 046:989.084 - 0.365ms returns FALSE
+T84B8 047:097.304 JLINK_IsHalted()
+T84B8 047:097.768 - 0.464ms returns FALSE
+T84B8 047:097.784 JLINK_IsHalted()
+T84B8 047:098.164 - 0.375ms returns FALSE
+T85C4 047:100.492 JLINK_IsHalted()
+T85C4 047:100.960 - 0.465ms returns FALSE
+T85C4 047:100.980 JLINK_IsHalted()
+T85C4 047:101.392 - 0.411ms returns FALSE
+T84B8 047:207.192 JLINK_IsHalted()
+T84B8 047:207.664 - 0.470ms returns FALSE
+T84B8 047:207.720 JLINK_IsHalted()
+T84B8 047:208.100 - 0.377ms returns FALSE
+T84B8 047:316.544 JLINK_IsHalted()
+T84B8 047:316.976 - 0.432ms returns FALSE
+T84B8 047:317.000 JLINK_IsHalted()
+T84B8 047:317.368 - 0.371ms returns FALSE
+T84B8 047:425.680 JLINK_IsHalted()
+T84B8 047:426.192 - 0.511ms returns FALSE
+T84B8 047:426.212 JLINK_IsHalted()
+T84B8 047:426.716 - 0.502ms returns FALSE
+T84B8 047:535.400 JLINK_IsHalted()
+T84B8 047:535.848 - 0.449ms returns FALSE
+T84B8 047:535.868 JLINK_IsHalted()
+T84B8 047:536.240 - 0.373ms returns FALSE
+T84B8 047:644.604 JLINK_IsHalted()
+T84B8 047:645.060 - 0.454ms returns FALSE
+T84B8 047:645.072 JLINK_IsHalted()
+T84B8 047:645.440 - 0.368ms returns FALSE
+T84B8 047:753.552 JLINK_IsHalted()
+T84B8 047:753.992 - 0.438ms returns FALSE
+T84B8 047:754.012 JLINK_IsHalted()
+T84B8 047:754.376 - 0.364ms returns FALSE
+T84B8 047:863.696 JLINK_IsHalted()
+T84B8 047:864.120 - 0.425ms returns FALSE
+T84B8 047:864.136 JLINK_IsHalted()
+T84B8 047:864.496 - 0.358ms returns FALSE
+T84B8 047:972.552 JLINK_IsHalted()
+T84B8 047:972.960 - 0.407ms returns FALSE
+T84B8 047:972.968 JLINK_IsHalted()
+T84B8 047:973.320 - 0.350ms returns FALSE
+T84B8 048:082.216 JLINK_IsHalted()
+T84B8 048:082.648 - 0.437ms returns FALSE
+T84B8 048:082.664 JLINK_IsHalted()
+T84B8 048:082.996 - 0.332ms returns FALSE
+T85C4 048:101.640 JLINK_IsHalted()
+T85C4 048:102.104 - 0.463ms returns FALSE
+T85C4 048:102.124 JLINK_IsHalted()
+T85C4 048:102.500 - 0.376ms returns FALSE
+T84B8 048:191.420 JLINK_IsHalted()
+T84B8 048:191.812 - 0.391ms returns FALSE
+T84B8 048:191.820 JLINK_IsHalted()
+T84B8 048:192.164 - 0.340ms returns FALSE
+T84B8 048:301.224 JLINK_IsHalted()
+T84B8 048:301.660 - 0.435ms returns FALSE
+T84B8 048:301.672 JLINK_IsHalted()
+T84B8 048:302.032 - 0.359ms returns FALSE
+T84B8 048:410.104 JLINK_IsHalted()
+T84B8 048:410.532 - 0.430ms returns FALSE
+T84B8 048:410.548 JLINK_IsHalted()
+T84B8 048:410.924 - 0.376ms returns FALSE
+T84B8 048:519.704 JLINK_IsHalted()
+T84B8 048:520.152 - 0.445ms returns FALSE
+T84B8 048:520.168 JLINK_IsHalted()
+T84B8 048:520.536 - 0.368ms returns FALSE
+T84B8 048:629.416 JLINK_IsHalted()
+T84B8 048:629.884 - 0.471ms returns FALSE
+T84B8 048:629.908 JLINK_IsHalted()
+T84B8 048:630.320 - 0.413ms returns FALSE
+T84B8 048:738.380 JLINK_IsHalted()
+T84B8 048:738.824 - 0.440ms returns FALSE
+T84B8 048:738.840 JLINK_IsHalted()
+T84B8 048:739.204 - 0.360ms returns FALSE
+T84B8 048:847.336 JLINK_IsHalted()
+T84B8 048:847.796 - 0.462ms returns FALSE
+T84B8 048:847.828 JLINK_IsHalted()
+T84B8 048:848.228 - 0.399ms returns FALSE
+T84B8 048:956.992 JLINK_IsHalted()
+T84B8 048:957.452 - 0.463ms returns FALSE
+T84B8 048:957.476 JLINK_IsHalted()
+T84B8 048:957.884 - 0.407ms returns FALSE
+T84B8 049:066.556 JLINK_IsHalted()
+T84B8 049:067.000 - 0.439ms returns FALSE
+T84B8 049:067.016 JLINK_IsHalted()
+T84B8 049:067.384 - 0.369ms returns FALSE
+T85C4 049:102.984 JLINK_IsHalted()
+T85C4 049:103.424 - 0.439ms returns FALSE
+T85C4 049:103.440 JLINK_IsHalted()
+T85C4 049:103.788 - 0.350ms returns FALSE
+T84B8 049:175.588 JLINK_IsHalted()
+T84B8 049:176.056 - 0.471ms returns FALSE
+T84B8 049:176.080 JLINK_IsHalted()
+T84B8 049:176.504 - 0.420ms returns FALSE
+T84B8 049:285.580 JLINK_IsHalted()
+T84B8 049:286.040 - 0.458ms returns FALSE
+T84B8 049:286.056 JLINK_IsHalted()
+T84B8 049:286.440 - 0.380ms returns FALSE
+T84B8 049:394.580 JLINK_IsHalted()
+T84B8 049:395.000 - 0.423ms returns FALSE
+T84B8 049:395.016 JLINK_IsHalted()
+T84B8 049:395.384 - 0.370ms returns FALSE
+T84B8 049:503.572 JLINK_IsHalted()
+T84B8 049:503.968 - 0.398ms returns FALSE
+T84B8 049:503.980 JLINK_IsHalted()
+T84B8 049:504.328 - 0.347ms returns FALSE
+T84B8 049:613.268 JLINK_IsHalted()
+T84B8 049:613.720 - 0.452ms returns FALSE
+T84B8 049:613.736 JLINK_IsHalted()
+T84B8 049:614.104 - 0.366ms returns FALSE
+T84B8 049:722.408 JLINK_IsHalted()
+T84B8 049:722.848 - 0.437ms returns FALSE
+T84B8 049:722.860 JLINK_IsHalted()
+T84B8 049:723.216 - 0.355ms returns FALSE
+T84B8 049:831.780 JLINK_IsHalted()
+T84B8 049:832.232 - 0.448ms returns FALSE
+T84B8 049:832.252 JLINK_IsHalted()
+T84B8 049:832.660 - 0.407ms returns FALSE
+T84B8 049:941.792 JLINK_IsHalted()
+T84B8 049:942.232 - 0.439ms returns FALSE
+T84B8 049:942.244 JLINK_IsHalted()
+T84B8 049:942.652 - 0.410ms returns FALSE
+T84B8 050:050.824 JLINK_IsHalted()
+T84B8 050:051.252 - 0.431ms returns FALSE
+T84B8 050:051.268 JLINK_IsHalted()
+T84B8 050:051.648 - 0.380ms returns FALSE
+T85C4 050:104.496 JLINK_IsHalted()
+T85C4 050:104.932 - 0.434ms returns FALSE
+T85C4 050:104.944 JLINK_IsHalted()
+T85C4 050:105.312 - 0.368ms returns FALSE
+T84B8 050:160.672 JLINK_IsHalted()
+T84B8 050:161.144 - 0.470ms returns FALSE
+T84B8 050:161.164 JLINK_IsHalted()
+T84B8 050:161.564 - 0.400ms returns FALSE
+T84B8 050:269.272 JLINK_IsHalted()
+T84B8 050:269.688 - 0.414ms returns FALSE
+T84B8 050:269.696 JLINK_IsHalted()
+T84B8 050:270.044 - 0.347ms returns FALSE
+T84B8 050:378.536 JLINK_IsHalted()
+T84B8 050:379.000 - 0.462ms returns FALSE
+T84B8 050:379.016 JLINK_IsHalted()
+T84B8 050:379.384 - 0.365ms returns FALSE
+T84B8 050:488.556 JLINK_IsHalted()
+T84B8 050:488.992 - 0.433ms returns FALSE
+T84B8 050:489.012 JLINK_IsHalted()
+T84B8 050:489.400 - 0.385ms returns FALSE
+T84B8 050:597.496 JLINK_IsHalted()
+T84B8 050:597.956 - 0.458ms returns FALSE
+T84B8 050:597.972 JLINK_IsHalted()
+T84B8 050:598.372 - 0.400ms returns FALSE
+T84B8 050:707.052 JLINK_IsHalted()
+T84B8 050:707.528 - 0.473ms returns FALSE
+T84B8 050:707.552 JLINK_IsHalted()
+T84B8 050:707.968 - 0.416ms returns FALSE
+T84B8 050:816.616 JLINK_IsHalted()
+T84B8 050:817.052 - 0.438ms returns FALSE
+T84B8 050:817.076 JLINK_IsHalted()
+T84B8 050:817.432 - 0.357ms returns FALSE
+T84B8 050:925.368 JLINK_IsHalted()
+T84B8 050:925.792 - 0.425ms returns FALSE
+T84B8 050:925.800 JLINK_IsHalted()
+T84B8 050:926.144 - 0.341ms returns FALSE
+T84B8 051:034.728 JLINK_IsHalted()
+T84B8 051:035.160 - 0.428ms returns FALSE
+T84B8 051:035.176 JLINK_IsHalted()
+T84B8 051:035.544 - 0.369ms returns FALSE
+T85C4 051:104.852 JLINK_IsHalted()
+T85C4 051:105.252 - 0.400ms returns FALSE
+T85C4 051:105.264 JLINK_IsHalted()
+T85C4 051:105.656 - 0.390ms returns FALSE
+T84B8 051:144.724 JLINK_IsHalted()
+T84B8 051:145.124 - 0.402ms returns FALSE
+T84B8 051:145.132 JLINK_IsHalted()
+T84B8 051:145.484 - 0.352ms returns FALSE
+T84B8 051:253.604 JLINK_IsHalted()
+T84B8 051:254.040 - 0.435ms returns FALSE
+T84B8 051:254.056 JLINK_IsHalted()
+T84B8 051:254.428 - 0.370ms returns FALSE
+T84B8 051:363.444 JLINK_IsHalted()
+T84B8 051:363.848 - 0.403ms returns FALSE
+T84B8 051:363.860 JLINK_IsHalted()
+T84B8 051:364.216 - 0.359ms returns FALSE
+T84B8 051:472.548 JLINK_IsHalted()
+T84B8 051:472.972 - 0.423ms returns FALSE
+T84B8 051:472.984 JLINK_IsHalted()
+T84B8 051:473.340 - 0.356ms returns FALSE
+T84B8 051:581.652 JLINK_IsHalted()
+T84B8 051:582.108 - 0.460ms returns FALSE
+T84B8 051:582.128 JLINK_IsHalted()
+T84B8 051:582.524 - 0.398ms returns FALSE
+T84B8 051:691.468 JLINK_IsHalted()
+T84B8 051:691.928 - 0.460ms returns FALSE
+T84B8 051:691.944 JLINK_IsHalted()
+T84B8 051:692.300 - 0.358ms returns FALSE
+T84B8 051:800.408 JLINK_IsHalted()
+T84B8 051:800.852 - 0.443ms returns FALSE
+T84B8 051:800.868 JLINK_IsHalted()
+T84B8 051:801.308 - 0.438ms returns FALSE
+T84B8 051:910.548 JLINK_IsHalted()
+T84B8 051:911.016 - 0.469ms returns FALSE
+T84B8 051:911.040 JLINK_IsHalted()
+T84B8 051:911.440 - 0.399ms returns FALSE
+T84B8 052:019.992 JLINK_IsHalted()
+T84B8 052:020.408 - 0.418ms returns FALSE
+T84B8 052:020.428 JLINK_IsHalted()
+T84B8 052:020.792 - 0.363ms returns FALSE
+T85C4 052:105.972 JLINK_IsHalted()
+T85C4 052:106.372 - 0.399ms returns FALSE
+T85C4 052:106.388 JLINK_IsHalted()
+T85C4 052:106.728 - 0.341ms returns FALSE
+T84B8 052:129.208 JLINK_IsHalted()
+T84B8 052:129.648 - 0.437ms returns FALSE
+T84B8 052:129.656 JLINK_IsHalted()
+T84B8 052:129.992 - 0.333ms returns FALSE
+T84B8 052:238.336 JLINK_IsHalted()
+T84B8 052:238.732 - 0.394ms returns FALSE
+T84B8 052:238.744 JLINK_IsHalted()
+T84B8 052:239.096 - 0.346ms returns FALSE
+T84B8 052:347.416 JLINK_IsHalted()
+T84B8 052:347.828 - 0.409ms returns FALSE
+T84B8 052:347.836 JLINK_IsHalted()
+T84B8 052:348.196 - 0.356ms returns FALSE
+T84B8 052:457.096 JLINK_IsHalted()
+T84B8 052:457.492 - 0.393ms returns FALSE
+T84B8 052:457.500 JLINK_IsHalted()
+T84B8 052:457.860 - 0.356ms returns FALSE
+T84B8 052:566.244 JLINK_IsHalted()
+T84B8 052:566.668 - 0.424ms returns FALSE
+T84B8 052:566.688 JLINK_IsHalted()
+T84B8 052:567.052 - 0.366ms returns FALSE
+T84B8 052:675.592 JLINK_IsHalted()
+T84B8 052:676.008 - 0.416ms returns FALSE
+T84B8 052:676.020 JLINK_IsHalted()
+T84B8 052:676.376 - 0.358ms returns FALSE
+T84B8 052:785.852 JLINK_IsHalted()
+T84B8 052:786.288 - 0.436ms returns FALSE
+T84B8 052:786.304 JLINK_IsHalted()
+T84B8 052:786.652 - 0.350ms returns FALSE
+T84B8 052:894.328 JLINK_IsHalted()
+T84B8 052:894.808 - 0.479ms returns FALSE
+T84B8 052:894.828 JLINK_IsHalted()
+T84B8 052:895.216 - 0.388ms returns FALSE
+T84B8 053:003.544 JLINK_IsHalted()
+T84B8 053:004.024 - 0.481ms returns FALSE
+T84B8 053:004.040 JLINK_IsHalted()
+T84B8 053:004.512 - 0.472ms returns FALSE
+T85C4 053:107.572 JLINK_IsHalted()
+T85C4 053:107.980 - 0.412ms returns FALSE
+T85C4 053:107.992 JLINK_IsHalted()
+T85C4 053:108.348 - 0.355ms returns FALSE
+T84B8 053:113.320 JLINK_IsHalted()
+T84B8 053:113.740 - 0.421ms returns FALSE
+T84B8 053:113.752 JLINK_IsHalted()
+T84B8 053:114.108 - 0.354ms returns FALSE
+T84B8 053:222.336 JLINK_IsHalted()
+T84B8 053:222.784 - 0.447ms returns FALSE
+T84B8 053:222.808 JLINK_IsHalted()
+T84B8 053:223.176 - 0.371ms returns FALSE
+T84B8 053:331.720 JLINK_IsHalted()
+T84B8 053:332.184 - 0.460ms returns FALSE
+T84B8 053:332.204 JLINK_IsHalted()
+T84B8 053:332.672 - 0.468ms returns FALSE
+T84B8 053:441.236 JLINK_IsHalted()
+T84B8 053:441.652 - 0.416ms returns FALSE
+T84B8 053:441.660 JLINK_IsHalted()
+T84B8 053:442.012 - 0.353ms returns FALSE
+T84B8 053:550.480 JLINK_IsHalted()
+T84B8 053:550.872 - 0.391ms returns FALSE
+T84B8 053:550.884 JLINK_IsHalted()
+T84B8 053:551.236 - 0.353ms returns FALSE
+T84B8 053:660.440 JLINK_IsHalted()
+T84B8 053:660.868 - 0.428ms returns FALSE
+T84B8 053:660.876 JLINK_IsHalted()
+T84B8 053:661.240 - 0.360ms returns FALSE
+T84B8 053:769.464 JLINK_IsHalted()
+T84B8 053:769.920 - 0.460ms returns FALSE
+T84B8 053:769.940 JLINK_IsHalted()
+T84B8 053:770.316 - 0.373ms returns FALSE
+T84B8 053:879.240 JLINK_IsHalted()
+T84B8 053:879.660 - 0.420ms returns FALSE
+T84B8 053:879.672 JLINK_IsHalted()
+T84B8 053:880.024 - 0.353ms returns FALSE
+T84B8 053:988.436 JLINK_IsHalted()
+T84B8 053:988.844 - 0.409ms returns FALSE
+T84B8 053:988.852 JLINK_IsHalted()
+T84B8 053:989.196 - 0.347ms returns FALSE
+T84B8 054:097.248 JLINK_IsHalted()
+T84B8 054:097.708 - 0.459ms returns FALSE
+T84B8 054:097.736 JLINK_IsHalted()
+T84B8 054:098.144 - 0.411ms returns FALSE
+T85C4 054:108.812 JLINK_IsHalted()
+T85C4 054:109.260 - 0.448ms returns FALSE
+T85C4 054:109.280 JLINK_IsHalted()
+T85C4 054:109.676 - 0.391ms returns FALSE
+T84B8 054:206.624 JLINK_IsHalted()
+T84B8 054:207.072 - 0.446ms returns FALSE
+T84B8 054:207.084 JLINK_IsHalted()
+T84B8 054:207.448 - 0.364ms returns FALSE
+T84B8 054:316.268 JLINK_IsHalted()
+T84B8 054:316.704 - 0.438ms returns FALSE
+T84B8 054:316.724 JLINK_IsHalted()
+T84B8 054:317.080 - 0.358ms returns FALSE
+T84B8 054:425.492 JLINK_IsHalted()
+T84B8 054:425.928 - 0.435ms returns FALSE
+T84B8 054:425.940 JLINK_IsHalted()
+T84B8 054:426.304 - 0.365ms returns FALSE
+T84B8 054:535.576 JLINK_IsHalted()
+T84B8 054:536.020 - 0.443ms returns FALSE
+T84B8 054:536.040 JLINK_IsHalted()
+T84B8 054:536.428 - 0.385ms returns FALSE
+T84B8 054:644.704 JLINK_IsHalted()
+T84B8 054:645.128 - 0.419ms returns FALSE
+T84B8 054:645.132 JLINK_IsHalted()
+T84B8 054:645.504 - 0.367ms returns FALSE
+T84B8 054:754.284 JLINK_IsHalted()
+T84B8 054:754.700 - 0.414ms returns FALSE
+T84B8 054:754.708 JLINK_IsHalted()
+T84B8 054:755.060 - 0.347ms returns FALSE
+T84B8 054:863.476 JLINK_IsHalted()
+T84B8 054:863.980 - 0.507ms returns FALSE
+T84B8 054:864.008 JLINK_IsHalted()
+T84B8 054:864.416 - 0.410ms returns FALSE
+T84B8 054:972.568 JLINK_IsHalted()
+T84B8 054:973.012 - 0.443ms returns FALSE
+T84B8 054:973.032 JLINK_IsHalted()
+T84B8 054:973.396 - 0.368ms returns FALSE
+T84B8 055:081.780 JLINK_IsHalted()
+T84B8 055:082.232 - 0.457ms returns FALSE
+T84B8 055:082.252 JLINK_IsHalted()
+T84B8 055:082.676 - 0.422ms returns FALSE
+T85C4 055:110.568 JLINK_IsHalted()
+T85C4 055:110.984 - 0.413ms returns FALSE
+T85C4 055:110.996 JLINK_IsHalted()
+T85C4 055:111.352 - 0.359ms returns FALSE
+T84B8 055:191.416 JLINK_IsHalted()
+T84B8 055:191.880 - 0.456ms returns FALSE
+T84B8 055:191.896 JLINK_IsHalted()
+T84B8 055:192.300 - 0.404ms returns FALSE
+T84B8 055:300.608 JLINK_IsHalted()
+T84B8 055:301.032 - 0.424ms returns FALSE
+T84B8 055:301.048 JLINK_IsHalted()
+T84B8 055:301.408 - 0.353ms returns FALSE
+T84B8 055:410.296 JLINK_IsHalted()
+T84B8 055:410.776 - 0.476ms returns FALSE
+T84B8 055:410.792 JLINK_IsHalted()
+T84B8 055:411.156 - 0.362ms returns FALSE
+T84B8 055:519.680 JLINK_IsHalted()
+T84B8 055:520.232 - 0.549ms returns FALSE
+T84B8 055:520.248 JLINK_IsHalted()
+T84B8 055:520.648 - 0.399ms returns FALSE
+T84B8 055:629.344 JLINK_IsHalted()
+T84B8 055:629.780 - 0.433ms returns FALSE
+T84B8 055:629.792 JLINK_IsHalted()
+T84B8 055:630.136 - 0.344ms returns FALSE
+T84B8 055:738.360 JLINK_IsHalted()
+T84B8 055:738.784 - 0.422ms returns FALSE
+T84B8 055:738.804 JLINK_IsHalted()
+T84B8 055:739.192 - 0.388ms returns FALSE
+T84B8 055:847.432 JLINK_IsHalted()
+T84B8 055:847.820 - 0.388ms returns FALSE
+T84B8 055:847.828 JLINK_IsHalted()
+T84B8 055:848.168 - 0.335ms returns FALSE
+T84B8 055:957.576 JLINK_IsHalted()
+T84B8 055:957.972 - 0.397ms returns FALSE
+T84B8 055:957.976 JLINK_IsHalted()
+T84B8 055:958.336 - 0.354ms returns FALSE
+T84B8 056:066.420 JLINK_IsHalted()
+T84B8 056:066.860 - 0.436ms returns FALSE
+T84B8 056:066.880 JLINK_IsHalted()
+T84B8 056:067.288 - 0.407ms returns FALSE
+T85C4 056:111.660 JLINK_IsHalted()
+T85C4 056:112.076 - 0.413ms returns FALSE
+T85C4 056:112.096 JLINK_IsHalted()
+T85C4 056:112.460 - 0.364ms returns FALSE
+T84B8 056:175.596 JLINK_IsHalted()
+T84B8 056:176.000 - 0.408ms returns FALSE
+T84B8 056:176.012 JLINK_IsHalted()
+T84B8 056:176.360 - 0.344ms returns FALSE
+T84B8 056:285.492 JLINK_IsHalted()
+T84B8 056:285.976 - 0.486ms returns FALSE
+T84B8 056:286.008 JLINK_IsHalted()
+T84B8 056:286.464 - 0.458ms returns FALSE
+T84B8 056:394.376 JLINK_IsHalted()
+T84B8 056:394.764 - 0.390ms returns FALSE
+T84B8 056:394.776 JLINK_IsHalted()
+T84B8 056:395.128 - 0.355ms returns FALSE
+T84B8 056:504.084 JLINK_IsHalted()
+T84B8 056:504.524 - 0.445ms returns FALSE
+T84B8 056:504.556 JLINK_IsHalted()
+T84B8 056:504.940 - 0.386ms returns FALSE
+T84B8 056:613.504 JLINK_IsHalted()
+T84B8 056:613.944 - 0.443ms returns FALSE
+T84B8 056:613.972 JLINK_IsHalted()
+T84B8 056:614.348 - 0.379ms returns FALSE
+T84B8 056:722.216 JLINK_IsHalted()
+T84B8 056:722.668 - 0.458ms returns FALSE
+T84B8 056:722.688 JLINK_IsHalted()
+T84B8 056:723.048 - 0.354ms returns FALSE
+T84B8 056:831.668 JLINK_IsHalted()
+T84B8 056:832.120 - 0.454ms returns FALSE
+T84B8 056:832.148 JLINK_IsHalted()
+T84B8 056:832.532 - 0.383ms returns FALSE
+T84B8 056:941.928 JLINK_IsHalted()
+T84B8 056:942.324 - 0.395ms returns FALSE
+T84B8 056:942.336 JLINK_IsHalted()
+T84B8 056:942.676 - 0.339ms returns FALSE
+T84B8 057:050.520 JLINK_IsHalted()
+T84B8 057:050.936 - 0.415ms returns FALSE
+T84B8 057:050.952 JLINK_IsHalted()
+T84B8 057:051.308 - 0.357ms returns FALSE
+T85C4 057:112.812 JLINK_IsHalted()
+T85C4 057:113.248 - 0.440ms returns FALSE
+T85C4 057:113.260 JLINK_IsHalted()
+T85C4 057:113.644 - 0.382ms returns FALSE
+T84B8 057:160.588 JLINK_IsHalted()
+T84B8 057:161.048 - 0.460ms returns FALSE
+T84B8 057:161.068 JLINK_IsHalted()
+T84B8 057:161.460 - 0.389ms returns FALSE
+T84B8 057:269.332 JLINK_IsHalted()
+T84B8 057:269.800 - 0.465ms returns FALSE
+T84B8 057:269.812 JLINK_IsHalted()
+T84B8 057:270.208 - 0.398ms returns FALSE
+T84B8 057:378.968 JLINK_IsHalted()
+T84B8 057:379.416 - 0.447ms returns FALSE
+T84B8 057:379.436 JLINK_IsHalted()
+T84B8 057:379.828 - 0.388ms returns FALSE
+T84B8 057:488.556 JLINK_IsHalted()
+T84B8 057:489.000 - 0.443ms returns FALSE
+T84B8 057:489.024 JLINK_IsHalted()
+T84B8 057:489.408 - 0.381ms returns FALSE
+T84B8 057:597.524 JLINK_IsHalted()
+T84B8 057:597.972 - 0.444ms returns FALSE
+T84B8 057:597.984 JLINK_IsHalted()
+T84B8 057:598.356 - 0.367ms returns FALSE
+T84B8 057:706.828 JLINK_IsHalted()
+T84B8 057:707.224 - 0.394ms returns FALSE
+T84B8 057:707.232 JLINK_IsHalted()
+T84B8 057:707.640 - 0.410ms returns FALSE
+T84B8 057:816.576 JLINK_IsHalted()
+T84B8 057:817.012 - 0.431ms returns FALSE
+T84B8 057:817.024 JLINK_IsHalted()
+T84B8 057:817.396 - 0.369ms returns FALSE
+T84B8 057:925.720 JLINK_IsHalted()
+T84B8 057:926.176 - 0.457ms returns FALSE
+T84B8 057:926.200 JLINK_IsHalted()
+T84B8 057:926.664 - 0.459ms returns FALSE
+T84B8 058:035.500 JLINK_IsHalted()
+T84B8 058:035.928 - 0.426ms returns FALSE
+T84B8 058:035.944 JLINK_IsHalted()
+T84B8 058:036.312 - 0.369ms returns FALSE
+T85C4 058:113.984 JLINK_IsHalted()
+T85C4 058:114.388 - 0.397ms returns FALSE
+T85C4 058:114.400 JLINK_IsHalted()
+T85C4 058:114.744 - 0.348ms returns FALSE
+T84B8 058:144.340 JLINK_IsHalted()
+T84B8 058:144.748 - 0.410ms returns FALSE
+T84B8 058:144.760 JLINK_IsHalted()
+T84B8 058:145.112 - 0.354ms returns FALSE
+T84B8 058:254.260 JLINK_IsHalted()
+T84B8 058:254.712 - 0.452ms returns FALSE
+T84B8 058:254.732 JLINK_IsHalted()
+T84B8 058:255.128 - 0.394ms returns FALSE
+T84B8 058:363.124 JLINK_IsHalted()
+T84B8 058:363.540 - 0.419ms returns FALSE
+T84B8 058:363.552 JLINK_IsHalted()
+T84B8 058:363.912 - 0.359ms returns FALSE
+T84B8 058:472.684 JLINK_IsHalted()
+T84B8 058:473.108 - 0.421ms returns FALSE
+T84B8 058:473.132 JLINK_IsHalted()
+T84B8 058:473.536 - 0.398ms returns FALSE
+T84B8 058:582.528 JLINK_IsHalted()
+T84B8 058:582.944 - 0.417ms returns FALSE
+T84B8 058:582.956 JLINK_IsHalted()
+T84B8 058:583.308 - 0.350ms returns FALSE
+T84B8 058:691.052 JLINK_IsHalted()
+T84B8 058:691.500 - 0.447ms returns FALSE
+T84B8 058:691.512 JLINK_IsHalted()
+T84B8 058:691.916 - 0.403ms returns FALSE
+T84B8 058:800.588 JLINK_IsHalted()
+T84B8 058:801.024 - 0.435ms returns FALSE
+T84B8 058:801.044 JLINK_IsHalted()
+T84B8 058:801.400 - 0.361ms returns FALSE
+T84B8 058:910.028 JLINK_IsHalted()
+T84B8 058:910.504 - 0.473ms returns FALSE
+T84B8 058:910.520 JLINK_IsHalted()
+T84B8 058:910.944 - 0.418ms returns FALSE
+T84B8 059:019.572 JLINK_IsHalted()
+T84B8 059:020.084 - 0.512ms returns FALSE
+T84B8 059:020.108 JLINK_IsHalted()
+T84B8 059:020.552 - 0.442ms returns FALSE
+T85C4 059:115.596 JLINK_IsHalted()
+T85C4 059:116.052 - 0.451ms returns FALSE
+T85C4 059:116.064 JLINK_IsHalted()
+T85C4 059:116.428 - 0.365ms returns FALSE
+T84B8 059:128.616 JLINK_IsHalted()
+T84B8 059:129.064 - 0.447ms returns FALSE
+T84B8 059:129.100 JLINK_IsHalted()
+T84B8 059:129.484 - 0.385ms returns FALSE
+T84B8 059:238.536 JLINK_IsHalted()
+T84B8 059:238.996 - 0.456ms returns FALSE
+T84B8 059:239.008 JLINK_IsHalted()
+T84B8 059:239.412 - 0.403ms returns FALSE
+T84B8 059:347.840 JLINK_IsHalted()
+T84B8 059:348.268 - 0.433ms returns FALSE
+T84B8 059:348.280 JLINK_IsHalted()
+T84B8 059:348.648 - 0.364ms returns FALSE
+T84B8 059:456.628 JLINK_IsHalted()
+T84B8 059:457.112 - 0.488ms returns FALSE
+T84B8 059:457.140 JLINK_IsHalted()
+T84B8 059:457.568 - 0.429ms returns FALSE
+T84B8 059:566.312 JLINK_IsHalted()
+T84B8 059:566.728 - 0.412ms returns FALSE
+T84B8 059:566.740 JLINK_IsHalted()
+T84B8 059:567.096 - 0.362ms returns FALSE
+T84B8 059:675.592 JLINK_IsHalted()
+T84B8 059:675.980 - 0.393ms returns FALSE
+T84B8 059:675.992 JLINK_IsHalted()
+T84B8 059:676.328 - 0.333ms returns FALSE
+T84B8 059:785.420 JLINK_IsHalted()
+T84B8 059:785.844 - 0.422ms returns FALSE
+T84B8 059:785.864 JLINK_IsHalted()
+T84B8 059:786.232 - 0.370ms returns FALSE
+T84B8 059:894.484 JLINK_IsHalted()
+T84B8 059:894.924 - 0.437ms returns FALSE
+T84B8 059:894.944 JLINK_IsHalted()
+T84B8 059:895.316 - 0.371ms returns FALSE
+T84B8 060:003.532 JLINK_IsHalted()
+T84B8 060:003.960 - 0.433ms returns FALSE
+T84B8 060:003.976 JLINK_IsHalted()
+T84B8 060:004.328 - 0.354ms returns FALSE
+T84B8 060:113.472 JLINK_IsHalted()
+T84B8 060:113.932 - 0.458ms returns FALSE
+T84B8 060:113.952 JLINK_IsHalted()
+T84B8 060:114.348 - 0.396ms returns FALSE
+T85C4 060:116.780 JLINK_IsHalted()
+T85C4 060:117.160 - 0.380ms returns FALSE
+T85C4 060:117.176 JLINK_IsHalted()
+T85C4 060:117.544 - 0.364ms returns FALSE
+T84B8 060:222.336 JLINK_IsHalted()
+T84B8 060:222.772 - 0.434ms returns FALSE
+T84B8 060:222.784 JLINK_IsHalted()
+T84B8 060:223.148 - 0.366ms returns FALSE
+T84B8 060:332.040 JLINK_IsHalted()
+T84B8 060:332.468 - 0.426ms returns FALSE
+T84B8 060:332.480 JLINK_IsHalted()
+T84B8 060:332.844 - 0.361ms returns FALSE
+T84B8 060:441.320 JLINK_IsHalted()
+T84B8 060:441.740 - 0.420ms returns FALSE
+T84B8 060:441.760 JLINK_IsHalted()
+T84B8 060:442.132 - 0.370ms returns FALSE
+T84B8 060:550.392 JLINK_IsHalted()
+T84B8 060:550.804 - 0.405ms returns FALSE
+T84B8 060:550.816 JLINK_IsHalted()
+T84B8 060:551.176 - 0.357ms returns FALSE
+T84B8 060:659.896 JLINK_IsHalted()
+T84B8 060:660.296 - 0.401ms returns FALSE
+T84B8 060:660.312 JLINK_IsHalted()
+T84B8 060:660.660 - 0.348ms returns FALSE
+T84B8 060:769.344 JLINK_IsHalted()
+T84B8 060:769.772 - 0.428ms returns FALSE
+T84B8 060:769.792 JLINK_IsHalted()
+T84B8 060:770.176 - 0.385ms returns FALSE
+T84B8 060:878.456 JLINK_IsHalted()
+T84B8 060:878.912 - 0.455ms returns FALSE
+T84B8 060:878.924 JLINK_IsHalted()
+T84B8 060:879.288 - 0.363ms returns FALSE
+T84B8 060:988.504 JLINK_IsHalted()
+T84B8 060:988.916 - 0.413ms returns FALSE
+T84B8 060:988.928 JLINK_IsHalted()
+T84B8 060:989.272 - 0.348ms returns FALSE
+T84B8 061:097.548 JLINK_IsHalted()
+T84B8 061:097.976 - 0.431ms returns FALSE
+T84B8 061:098.004 JLINK_IsHalted()
+T84B8 061:098.368 - 0.366ms returns FALSE
+T85C4 061:117.708 JLINK_IsHalted()
+T85C4 061:118.136 - 0.430ms returns FALSE
+T85C4 061:118.152 JLINK_IsHalted()
+T85C4 061:118.488 - 0.342ms returns FALSE
+T84B8 061:207.264 JLINK_IsHalted()
+T84B8 061:207.720 - 0.453ms returns FALSE
+T84B8 061:207.736 JLINK_IsHalted()
+T84B8 061:208.108 - 0.368ms returns FALSE
+T84B8 061:316.300 JLINK_IsHalted()
+T84B8 061:316.756 - 0.449ms returns FALSE
+T84B8 061:316.788 JLINK_IsHalted()
+T84B8 061:317.160 - 0.374ms returns FALSE
+T84B8 061:425.848 JLINK_IsHalted()
+T84B8 061:426.324 - 0.471ms returns FALSE
+T84B8 061:426.344 JLINK_IsHalted()
+T84B8 061:426.740 - 0.392ms returns FALSE
+T84B8 061:535.468 JLINK_IsHalted()
+T84B8 061:535.948 - 0.482ms returns FALSE
+T84B8 061:535.976 JLINK_IsHalted()
+T84B8 061:536.360 - 0.386ms returns FALSE
+T84B8 061:644.684 JLINK_IsHalted()
+T84B8 061:645.100 - 0.418ms returns FALSE
+T84B8 061:645.112 JLINK_IsHalted()
+T84B8 061:645.464 - 0.353ms returns FALSE
+T84B8 061:753.480 JLINK_IsHalted()
+T84B8 061:753.944 - 0.469ms returns FALSE
+T84B8 061:753.964 JLINK_IsHalted()
+T84B8 061:754.360 - 0.397ms returns FALSE
+T84B8 061:863.688 JLINK_IsHalted()
+T84B8 061:864.096 - 0.408ms returns FALSE
+T84B8 061:864.108 JLINK_IsHalted()
+T84B8 061:864.460 - 0.352ms returns FALSE
+T84B8 061:972.328 JLINK_IsHalted()
+T84B8 061:972.744 - 0.417ms returns FALSE
+T84B8 061:972.768 JLINK_IsHalted()
+T84B8 061:973.144 - 0.380ms returns FALSE
+T84B8 062:081.684 JLINK_IsHalted()
+T84B8 062:082.120 - 0.439ms returns FALSE
+T84B8 062:082.132 JLINK_IsHalted()
+T84B8 062:082.504 - 0.366ms returns FALSE
+T85C4 062:118.516 JLINK_IsHalted()
+T85C4 062:118.904 - 0.391ms returns FALSE
+T85C4 062:118.920 JLINK_IsHalted()
+T85C4 062:119.340 - 0.422ms returns FALSE
+T84B8 062:191.240 JLINK_IsHalted()
+T84B8 062:191.668 - 0.426ms returns FALSE
+T84B8 062:191.680 JLINK_IsHalted()
+T84B8 062:192.128 - 0.449ms returns FALSE
+T84B8 062:300.440 JLINK_IsHalted()
+T84B8 062:300.948 - 0.509ms returns FALSE
+T84B8 062:300.972 JLINK_IsHalted()
+T84B8 062:301.384 - 0.412ms returns FALSE
+T84B8 062:410.580 JLINK_IsHalted()
+T84B8 062:411.060 - 0.482ms returns FALSE
+T84B8 062:411.072 JLINK_IsHalted()
+T84B8 062:411.444 - 0.370ms returns FALSE
+T84B8 062:519.852 JLINK_IsHalted()
+T84B8 062:520.296 - 0.441ms returns FALSE
+T84B8 062:520.308 JLINK_IsHalted()
+T84B8 062:520.672 - 0.364ms returns FALSE
+T84B8 062:629.312 JLINK_IsHalted()
+T84B8 062:629.748 - 0.431ms returns FALSE
+T84B8 062:629.768 JLINK_IsHalted()
+T84B8 062:630.152 - 0.387ms returns FALSE
+T84B8 062:738.700 JLINK_IsHalted()
+T84B8 062:739.144 - 0.440ms returns FALSE
+T84B8 062:739.168 JLINK_IsHalted()
+T84B8 062:739.560 - 0.395ms returns FALSE
+T84B8 062:847.208 JLINK_IsHalted()
+T84B8 062:847.636 - 0.428ms returns FALSE
+T84B8 062:847.648 JLINK_IsHalted()
+T84B8 062:848.032 - 0.381ms returns FALSE
+T84B8 062:956.928 JLINK_IsHalted()
+T84B8 062:957.356 - 0.425ms returns FALSE
+T84B8 062:957.368 JLINK_IsHalted()
+T84B8 062:957.728 - 0.358ms returns FALSE
+T84B8 063:066.696 JLINK_IsHalted()
+T84B8 063:067.116 - 0.422ms returns FALSE
+T84B8 063:067.128 JLINK_IsHalted()
+T84B8 063:067.488 - 0.355ms returns FALSE
+T85C4 063:119.976 JLINK_IsHalted()
+T85C4 063:120.424 - 0.446ms returns FALSE
+T85C4 063:120.440 JLINK_IsHalted()
+T85C4 063:120.844 - 0.398ms returns FALSE
+T84B8 063:175.360 JLINK_IsHalted()
+T84B8 063:175.796 - 0.436ms returns FALSE
+T84B8 063:175.808 JLINK_IsHalted()
+T84B8 063:176.236 - 0.430ms returns FALSE
+T84B8 063:285.832 JLINK_IsHalted()
+T84B8 063:286.280 - 0.450ms returns FALSE
+T84B8 063:286.304 JLINK_IsHalted()
+T84B8 063:286.680 - 0.380ms returns FALSE
+T84B8 063:394.552 JLINK_IsHalted()
+T84B8 063:395.016 - 0.461ms returns FALSE
+T84B8 063:395.028 JLINK_IsHalted()
+T84B8 063:395.412 - 0.377ms returns FALSE
+T84B8 063:503.724 JLINK_IsHalted()
+T84B8 063:504.224 - 0.503ms returns FALSE
+T84B8 063:504.248 JLINK_IsHalted()
+T84B8 063:504.692 - 0.443ms returns FALSE
+T84B8 063:613.448 JLINK_IsHalted()
+T84B8 063:613.876 - 0.425ms returns FALSE
+T84B8 063:613.888 JLINK_IsHalted()
+T84B8 063:614.292 - 0.406ms returns FALSE
+T84B8 063:722.400 JLINK_IsHalted()
+T84B8 063:722.848 - 0.449ms returns FALSE
+T84B8 063:722.872 JLINK_IsHalted()
+T84B8 063:723.288 - 0.415ms returns FALSE
+T84B8 063:831.820 JLINK_IsHalted()
+T84B8 063:832.264 - 0.437ms returns FALSE
+T84B8 063:832.280 JLINK_IsHalted()
+T84B8 063:832.692 - 0.409ms returns FALSE
+T84B8 063:941.504 JLINK_IsHalted()
+T84B8 063:941.912 - 0.405ms returns FALSE
+T84B8 063:941.920 JLINK_IsHalted()
+T84B8 063:942.260 - 0.340ms returns FALSE
+T84B8 064:050.584 JLINK_IsHalted()
+T84B8 064:051.000 - 0.420ms returns FALSE
+T84B8 064:051.016 JLINK_IsHalted()
+T84B8 064:051.368 - 0.349ms returns FALSE
+T85C4 064:121.480 JLINK_IsHalted()
+T85C4 064:121.960 - 0.481ms returns FALSE
+T85C4 064:121.984 JLINK_IsHalted()
+T85C4 064:122.408 - 0.418ms returns FALSE
+T84B8 064:159.928 JLINK_IsHalted()
+T84B8 064:160.416 - 0.485ms returns FALSE
+T84B8 064:160.436 JLINK_IsHalted()
+T84B8 064:160.840 - 0.404ms returns FALSE
+T84B8 064:269.976 JLINK_IsHalted()
+T84B8 064:270.412 - 0.430ms returns FALSE
+T84B8 064:270.432 JLINK_IsHalted()
+T84B8 064:270.792 - 0.361ms returns FALSE
+T84B8 064:378.548 JLINK_IsHalted()
+T84B8 064:378.984 - 0.432ms returns FALSE
+T84B8 064:378.996 JLINK_IsHalted()
+T84B8 064:379.352 - 0.354ms returns FALSE
+T84B8 064:487.864 JLINK_IsHalted()
+T84B8 064:488.308 - 0.445ms returns FALSE
+T84B8 064:488.320 JLINK_IsHalted()
+T84B8 064:488.692 - 0.366ms returns FALSE
+T84B8 064:598.260 JLINK_IsHalted()
+T84B8 064:598.688 - 0.428ms returns FALSE
+T84B8 064:598.708 JLINK_IsHalted()
+T84B8 064:599.064 - 0.359ms returns FALSE
+T84B8 064:706.912 JLINK_IsHalted()
+T84B8 064:707.320 - 0.408ms returns FALSE
+T84B8 064:707.328 JLINK_IsHalted()
+T84B8 064:707.672 - 0.346ms returns FALSE
+T84B8 064:816.404 JLINK_IsHalted()
+T84B8 064:816.832 - 0.427ms returns FALSE
+T84B8 064:816.852 JLINK_IsHalted()
+T84B8 064:817.208 - 0.357ms returns FALSE
+T84B8 064:925.600 JLINK_IsHalted()
+T84B8 064:926.104 - 0.503ms returns FALSE
+T84B8 064:926.124 JLINK_IsHalted()
+T84B8 064:926.504 - 0.372ms returns FALSE
+T84B8 065:035.672 JLINK_IsHalted()
+T84B8 065:036.096 - 0.422ms returns FALSE
+T84B8 065:036.116 JLINK_IsHalted()
+T84B8 065:036.500 - 0.380ms returns FALSE
+T85C4 065:122.776 JLINK_IsHalted()
+T85C4 065:123.256 - 0.479ms returns FALSE
+T85C4 065:123.276 JLINK_IsHalted()
+T85C4 065:123.668 - 0.392ms returns FALSE
+T84B8 065:144.204 JLINK_IsHalted()
+T84B8 065:144.652 - 0.444ms returns FALSE
+T84B8 065:144.680 JLINK_IsHalted()
+T84B8 065:145.080 - 0.401ms returns FALSE
+T84B8 065:254.336 JLINK_IsHalted()
+T84B8 065:254.732 - 0.398ms returns FALSE
+T84B8 065:254.752 JLINK_IsHalted()
+T84B8 065:255.116 - 0.360ms returns FALSE
+T84B8 065:363.512 JLINK_IsHalted()
+T84B8 065:363.976 - 0.458ms returns FALSE
+T84B8 065:363.992 JLINK_IsHalted()
+T84B8 065:364.372 - 0.378ms returns FALSE
+T84B8 065:472.584 JLINK_IsHalted()
+T84B8 065:473.004 - 0.422ms returns FALSE
+T84B8 065:473.016 JLINK_IsHalted()
+T84B8 065:473.368 - 0.353ms returns FALSE
+T84B8 065:581.588 JLINK_IsHalted()
+T84B8 065:581.996 - 0.414ms returns FALSE
+T84B8 065:582.008 JLINK_IsHalted()
+T84B8 065:582.360 - 0.350ms returns FALSE
+T84B8 065:644.776 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 065:644.832   CPU_ReadMem(4 bytes @ 0x200496DC)
+T84B8 065:645.224   Data:  03 00 00 00
+T84B8 065:645.248 - 0.468ms returns 0
+T84B8 065:660.780 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 065:660.812   CPU_ReadMem(4 bytes @ 0x200496DC)
+T84B8 065:661.196   Data:  03 00 00 00
+T84B8 065:661.216 - 0.438ms returns 0
+T84B8 065:661.256 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 065:661.268   CPU_ReadMem(4 bytes @ 0x200496DC)
+T84B8 065:661.676   Data:  03 00 00 00
+T84B8 065:661.696 - 0.443ms returns 0
+T84B8 065:662.328 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 065:662.356   CPU_ReadMem(4 bytes @ 0x200496DC)
+T84B8 065:662.712   Data:  03 00 00 00
+T84B8 065:662.732 - 0.399ms returns 0
+T84B8 065:662.760 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 065:662.772   CPU_ReadMem(4 bytes @ 0x200496DC)
+T84B8 065:663.104   Data:  03 00 00 00
+T84B8 065:663.116 - 0.356ms returns 0
+T84B8 065:663.700 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 065:663.720   CPU_ReadMem(4 bytes @ 0x200496DC)
+T84B8 065:664.064   Data:  03 00 00 00
+T84B8 065:664.076 - 0.376ms returns 0
+T84B8 065:664.096 JLINK_ReadMem(0x200496DC, 0x4 Bytes, ...)
+T84B8 065:664.108   CPU_ReadMem(4 bytes @ 0x200496DC)
+T84B8 065:664.436   Data:  03 00 00 00
+T84B8 065:664.448 - 0.350ms returns 0
+T78D4 066:161.844 JLINK_Halt()
+T78D4 066:165.868 - 4.023ms returns 0x00
+T78D4 066:165.900 JLINK_ReadReg(XPSR)
+T78D4 066:166.280 - 0.378ms returns 0x8100000E
+T78D4 066:169.460 JLINK_Close()
+T78D4 066:169.716   OnDisconnectTarget() start
+T78D4 066:169.736    J-Link Script File: Executing OnDisconnectTarget()
+T78D4 066:169.740   Restoring low power mode settings.
+T78D4 066:171.896   OnDisconnectTarget() end - Took 2.16ms
+T78D4 066:183.892 - 14.431ms
+T78D4 066:183.912   
+T78D4 066:183.916   Closed

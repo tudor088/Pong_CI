@@ -3,6 +3,10 @@
 #define COMMON_DATA_H_
 #include <stdint.h>
 #include "bsp_api.h"
+#include "r_ctsuv2.h"
+#include "r_ctsuv2_api.h"
+#include "sf_touch_ctsuv2.h"
+#include "sf_touch_ctsuv2_api.h"
 #include "r_dtc.h"
 #include "r_transfer_api.h"
 #include "r_riic.h"

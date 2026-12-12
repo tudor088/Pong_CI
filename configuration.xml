@@ -1025,6 +1025,10 @@
       <description>TES D/AVE 2D Port: Provides=[D/AVE 2D Port] , Requires=[ThreadX ,D/AVE 2D]</description>
       <originalPack>Renesas.Synergy.2.7.0.pack</originalPack>
     </component>
+    <component apiversion="" class="Framework Services" condition="" group="all" subgroup="sf_touch_ctsuv2" variant="" vendor="Renesas" version="2.7.0">
+      <description>Framework Capacitive Touch: Provides=[Framework Capacitive Touch] , Requires=[CTSU ,ThreadX ,UART]</description>
+      <originalPack>Renesas.Synergy.2.7.0.pack</originalPack>
+    </component>
     <component apiversion="" class="Framework Services" condition="" group="all" subgroup="sf_touch_panel_v2" variant="" vendor="Renesas" version="2.7.0">
       <description>Framework Touch Panel: Provides=[Framework Touch Panel] , Requires=[ThreadX ,Framework I2C ,Framework External IRQ]</description>
       <originalPack>Renesas.Synergy.2.7.0.pack</originalPack>
@@ -1035,6 +1039,10 @@
     </component>
     <component apiversion="" class="HAL Drivers" condition="" group="all" subgroup="r_cgc" variant="" vendor="Renesas" version="2.7.0">
       <description>Clock Generation Circuit: Provides=[CGC]</description>
+      <originalPack>Renesas.Synergy.2.7.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="all" subgroup="r_ctsuv2" variant="" vendor="Renesas" version="2.7.0">
+      <description>Capacitive Touch Sensing Unit: Provides=[CTSU] , Requires=[Transfer]</description>
       <originalPack>Renesas.Synergy.2.7.0.pack</originalPack>
     </component>
     <component apiversion="" class="HAL Drivers" condition="" group="all" subgroup="r_dtc" variant="" vendor="Renesas" version="2.7.0">
@@ -1462,6 +1470,28 @@
       <property id="module.driver.transfer.p_callback" value="NULL"/>
       <property id="module.driver.transfer.irq_ipl" value="board.icu.common.irq.disabled"/>
     </module>
+    <module id="module.framework.sf_touch_ctsu_on_sf_touch_ctsuv2.318993937"/>
+    <module id="module.driver.ctsu_on_ctsuv2.318898357"/>
+    <module id="module.driver.external_irq_on_icu.1735643924">
+      <property id="module.driver.external_irq.name" value="g_button_up_irq"/>
+      <property id="module.driver.external_irq.channel" value="11"/>
+      <property id="module.driver.external_irq.trigger" value="module.driver.external_irq.trigger.trig_both_edge"/>
+      <property id="module.driver.external_irq.filter_enable" value="module.driver.external_irq.filter_enable.true"/>
+      <property id="module.driver.external_irq.pclk_div" value="module.driver.external_irq.pclk_div.pclk_div_by_64"/>
+      <property id="module.driver.external_irq.interrupt_enable" value="module.driver.external_irq.interrupt_enable.true"/>
+      <property id="module.driver.external_irq.p_callback" value="button_up_callback"/>
+      <property id="module.driver.external_irq.irq_ipl" value="board.icu.common.irq.priority12"/>
+    </module>
+    <module id="module.driver.external_irq_on_icu.1257387789">
+      <property id="module.driver.external_irq.name" value="g_button_down_irq"/>
+      <property id="module.driver.external_irq.channel" value="10"/>
+      <property id="module.driver.external_irq.trigger" value="module.driver.external_irq.trigger.trig_both_edge"/>
+      <property id="module.driver.external_irq.filter_enable" value="module.driver.external_irq.filter_enable.true"/>
+      <property id="module.driver.external_irq.pclk_div" value="module.driver.external_irq.pclk_div.pclk_div_by_64"/>
+      <property id="module.driver.external_irq.interrupt_enable" value="module.driver.external_irq.interrupt_enable.true"/>
+      <property id="module.driver.external_irq.p_callback" value="button_down_callback"/>
+      <property id="module.driver.external_irq.irq_ipl" value="board.icu.common.irq.priority12"/>
+    </module>
     <context id="_hal.0">
       <stack module="module.driver.ioport_on_ioport.918725209"/>
       <stack module="module.driver.cgc_on_cgc.1335811009"/>
@@ -1507,6 +1537,9 @@
           </stack>
         </stack>
       </stack>
+      <stack module="module.framework.sf_touch_ctsu_on_sf_touch_ctsuv2.318993937">
+        <stack module="module.driver.ctsu_on_ctsuv2.318898357" requires="module.framework.sf_touch_ctsu_on_sf_touch_ctsuv2.requires.ctsu"/>
+      </stack>
       <object id="rtos.threadx.object.semaphore.2029776137">
         <property id="rtos.threadx.object.semaphore.name" value="Main Semaphore"/>
         <property id="rtos.threadx.object.semaphore.symbol" value="g_main_semaphore_lcdc"/>
@@ -1516,6 +1549,24 @@
         <property id="rtos.threadx.object.flags.name" value="New Event Flags"/>
         <property id="rtos.threadx.object.flags.symbol" value="g_touch_event_flags"/>
       </object>
+    </context>
+    <context id="rtos.threadx.thread.1797662672">
+      <property id="_symbol" value="input_thread"/>
+      <property id="rtos.threadx.thread.name" value="Input Thread"/>
+      <property id="rtos.threadx.thread.stack" value="4096"/>
+      <property id="rtos.threadx.thread.priority" value="4"/>
+      <property id="rtos.threadx.thread.autostart" value="rtos.threadx.thread.autostart.enabled"/>
+      <property id="rtos.threadx.thread.timeslice" value="0"/>
+      <stack module="module.driver.external_irq_on_icu.1735643924"/>
+      <stack module="module.driver.external_irq_on_icu.1257387789"/>
+    </context>
+    <context id="rtos.threadx.thread.1275259116">
+      <property id="_symbol" value="game_thread"/>
+      <property id="rtos.threadx.thread.name" value="Game Thread"/>
+      <property id="rtos.threadx.thread.stack" value="4096"/>
+      <property id="rtos.threadx.thread.priority" value="5"/>
+      <property id="rtos.threadx.thread.autostart" value="rtos.threadx.thread.autostart.enabled"/>
+      <property id="rtos.threadx.thread.timeslice" value="0"/>
     </context>
     <config id="config.driver.jpeg_decode">
       <property id="config.driver.jpeg_decode.param_checking_enable" value="config.driver.jpeg_decode.param_checking_enable.enabled"/>
@@ -1555,6 +1606,15 @@
       <property id="config.driver.fmi.param_checking_enable" value="config.driver.fmi.param_checking_enable.enabled"/>
       <property id="config.driver.fmi.custom_base_address_symbol" value="g_fmi_data"/>
       <property id="config.driver.fmi.part_number_mask" value="0xFE00"/>
+    </config>
+    <config id="config.driver.ctsuv2">
+      <property id="config.driver.ctsuv2.param_checking_enable" value="config.driver.ctsuv2.param_checking_enable.bsp"/>
+      <property id="config.driver.ctsuv2.dtc_enable" value="config.driver.ctsuv2.dtc_enable.disabled"/>
+      <property id="module.driver.ctsuv2.int_priority_level" value="board.icu.common.irq.priority12"/>
+    </config>
+    <config id="config.framework.sf_touch_ctsuv2">
+      <property id="config.framework.sf_touch_ctsuv2.param_checking_enable" value="config.framework.sf_touch_ctsuv2.param_checking_enable.bsp"/>
+      <property id="config.framework.sf_touch_ctsuv2.uart_support" value="config.framework.sf_touch_ctsuv2.uart_support.disabled"/>
     </config>
     <config id="config.el.gx">
       <property id="config.el.gx.enable_synergy_drw" value="config.el.gx.enable_synergy_drw.yes"/>

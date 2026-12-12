@@ -1,5 +1,16 @@
 /* generated common source file - do not edit */
 #include "common_data.h"
+#if SYNERGY_NOT_DEFINED != BSP_IRQ_DISABLED
+ #if !defined(SSP_SUPPRESS_ISR_g_ctsuv2) && !defined(SSP_SUPPRESS_ISR_CTSU)
+ SSP_VECTOR_DEFINE(ctsu_write_isr, CTSU, WRITE);
+ #endif
+ #if !defined(SSP_SUPPRESS_ISR_g_ctsuv2) && !defined(SSP_SUPPRESS_ISR_CTSU)
+ SSP_VECTOR_DEFINE(ctsu_read_isr, CTSU, READ);
+ #endif
+ #if !defined(SSP_SUPPRESS_ISR_g_ctsuv2) && !defined(SSP_SUPPRESS_ISR_CTSU)
+ SSP_VECTOR_DEFINE(ctsu_end_isr, CTSU, END);
+ #endif
+#endif
 #if (BSP_IRQ_DISABLED) != BSP_IRQ_DISABLED
 #if !defined(SSP_SUPPRESS_ISR_g_transfer5) && !defined(SSP_SUPPRESS_ISR_DTCELC_EVENT_IIC2_RXI)
 #define DTC_ACTIVATION_SRC_ELC_EVENT_IIC2_RXI

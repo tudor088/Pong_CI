@@ -663,6 +663,15 @@ Synergy Configuration
   Module "I2C Master Driver on r_riic"
     Parameter Checking: Enabled
     
+  Module "Cap Touch Framework on sf_touch_ctsuv2"
+    Parameter Checking: Default (BSP)
+    Support for QE monitoring using UART: Disabled
+    
+  Module "CTSU Driver on r_ctsuv2"
+    Parameter Checking: Default (BSP)
+    Support for using DTC: Disabled
+    Interrupt priority level: Priority 12
+    
   HAL
     Instance "g_ioport I/O Port Driver on r_ioport"
       Name [Fixed]: g_ioport
@@ -1035,6 +1044,10 @@ Synergy Configuration
             Callback: NULL
             Pin Interrupt Priority: Priority 3
             
+    Instance " Cap Touch Framework on sf_touch_ctsuv2"
+      
+      Instance " CTSU Driver on r_ctsuv2"
+        
     Object "g_main_semaphore_lcdc Semaphore"
       Name: Main Semaphore
       Symbol: g_main_semaphore_lcdc
@@ -1044,6 +1057,42 @@ Synergy Configuration
       Name: New Event Flags
       Symbol: g_touch_event_flags
       
+  Thread "Input Thread"
+    Symbol: input_thread
+    Name: Input Thread
+    Stack size (bytes): 4096
+    Priority: 4
+    Auto start: Enabled
+    Time slicing interval (ticks): 0
+    
+    Instance "g_button_up_irq External IRQ Driver on r_icu"
+      Name: g_button_up_irq
+      Channel: 11
+      Trigger: Both Edges
+      Digital Filtering: Enabled
+      Digital Filtering Sample Clock (Only valid when Digital Filtering is Enabled): PCLK / 64
+      Interrupt enabled after initialization: True
+      Callback: button_up_callback
+      Pin Interrupt Priority: Priority 12
+      
+    Instance "g_button_down_irq External IRQ Driver on r_icu"
+      Name: g_button_down_irq
+      Channel: 10
+      Trigger: Both Edges
+      Digital Filtering: Enabled
+      Digital Filtering Sample Clock (Only valid when Digital Filtering is Enabled): PCLK / 64
+      Interrupt enabled after initialization: True
+      Callback: button_down_callback
+      Pin Interrupt Priority: Priority 12
+      
+  Thread "Game Thread"
+    Symbol: game_thread
+    Name: Game Thread
+    Stack size (bytes): 4096
+    Priority: 5
+    Auto start: Enabled
+    Time slicing interval (ticks): 0
+    
   Messaging
     Subscriber "Main Thread" 0 0
       

@@ -1,0 +1,63 @@
+/***********************************************************************
+*
+* FILE : qe_touch_sample.c
+* DESCRIPTION : Main Program for Synergy
+*
+* NOTE:THIS IS A TYPICAL EXAMPLE.
+*
+***********************************************************************/
+#include "qe_touch_config.h"
+#define TOUCH_SCAN_INTERVAL_EXAMPLE (20)    /* milliseconds */
+
+void qe_touch_main(void);
+
+
+uint64_t button_status;
+#if (SF_TOUCH_CTSU_CFG_NUM_SLIDERS != 0)
+uint16_t slider_position[SF_TOUCH_CTSU_CFG_NUM_SLIDERS];
+#endif
+#if (SF_TOUCH_CTSU_CFG_NUM_WHEELS != 0)
+uint16_t wheel_position[SF_TOUCH_CTSU_CFG_NUM_WHEELS];
+#endif
+
+
+
+void qe_touch_main(void)
+{
+    ssp_err_t err;
+
+
+
+    /* Open Touch middleware */
+    err = g_qe_touch_instance_config01.p_api->open(g_qe_touch_instance_config01.p_ctrl, g_qe_touch_instance_config01.p_cfg);
+    if (SSP_SUCCESS != err)
+    {
+        while (true) {}
+    }
+
+    /* Main loop */
+    while (true)
+    {
+
+        /* for [CONFIG01] configuration */
+        err = g_qe_touch_instance_config01.p_api->scanStart(g_qe_touch_instance_config01.p_ctrl);
+        if (SSP_SUCCESS != err)
+        {
+            while (true) {}
+        }
+        while (0 == g_qe_touch_flag) {}
+        g_qe_touch_flag = 0;
+
+        err = g_qe_touch_instance_config01.p_api->dataGet(g_qe_touch_instance_config01.p_ctrl, &button_status, NULL, NULL);
+        if (SSP_SUCCESS == err)
+        {
+            /* TODO: Add your own code here. */
+        }
+
+
+
+
+        /* FIXME: Since this is a temporary process, so re-create a waiting process yourself. */
+        R_BSP_SoftwareDelay(TOUCH_SCAN_INTERVAL_EXAMPLE, BSP_DELAY_UNITS_MILLISECONDS);
+    }
+}

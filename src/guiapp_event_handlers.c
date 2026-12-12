@@ -4,6 +4,7 @@
 #include "gui/guiapp_specifications.h"
 
 #include "main_thread.h"
+#include "input_test.h"
 
 static bool button_enabled = false;
 
@@ -12,6 +13,31 @@ extern GX_WINDOW_ROOT * p_window_root;
 static UINT show_window(GX_WINDOW * p_new, GX_WIDGET * p_widget, bool detach_old);
 static void update_prompt_text_id(GX_WIDGET * p_widget, GX_RESOURCE_ID id, UINT string_id);
 static void update_button_text_id(GX_WIDGET * p_widget, GX_RESOURCE_ID id, UINT string_id);
+
+static void draw_input_indicator(GX_VALUE y, GX_CONST GX_CHAR * label, uint8_t mask)
+{
+    GX_RECTANGLE rectangle = { 12, y, 28, (GX_VALUE) (y + 16) };
+    GX_RESOURCE_ID fill = (0 != (g_input_test_buttons & mask)) ?
+                          GX_COLOR_ID_WINDOW_FILL : GX_COLOR_ID_SHADOW;
+
+    gx_context_brush_define(GX_COLOR_ID_TEXT, fill, GX_BRUSH_SOLID_FILL);
+    gx_canvas_rectangle_draw(&rectangle);
+    gx_context_brush_define(GX_COLOR_ID_TEXT, GX_COLOR_ID_CANVAS, GX_BRUSH_SOLID_FILL);
+    gx_canvas_text_draw(38, (GX_VALUE) (y + 2), label, -1);
+}
+
+void input_test_window_draw(GX_WIDGET * widget)
+{
+    gx_window_draw((GX_WINDOW *) widget);
+    gx_context_font_set(GX_FONT_ID_PROMPT);
+    gx_context_brush_define(GX_COLOR_ID_TEXT, GX_COLOR_ID_CANVAS, GX_BRUSH_SOLID_FILL);
+    gx_canvas_text_draw(18, 38, "FOUR-BUTTON INPUT TEST", -1);
+
+    draw_input_indicator(92, "P1 UP    S1", INPUT_TEST_P1_UP);
+    draw_input_indicator(126, "P1 DOWN  S3", INPUT_TEST_P1_DOWN);
+    draw_input_indicator(160, "P2 UP    S4", INPUT_TEST_P2_UP);
+    draw_input_indicator(194, "P2 DOWN  S5", INPUT_TEST_P2_DOWN);
+}
 
 UINT window1_handler(GX_WINDOW *widget, GX_EVENT *event_ptr)
 {

@@ -4,6 +4,7 @@
 #include "gx_api.h"
 #include "gui/guiapp_specifications.h"
 #include "gui/guiapp_resources.h"
+#include "input_test.h"
 
 #if defined(BSP_BOARD_S7G2_SK)||defined(BSP_BOARD_S5D9_PK)
 #include "hardware/lcd.h"
@@ -62,13 +63,9 @@ void main_thread_entry(void) {
 
     // Create the widgets we have defined with the GUIX data structures and resources.
     GX_CONST GX_STUDIO_WIDGET ** pp_studio_widget = &guiapp_widget_table[0];
-    GX_WIDGET * p_first_screen = NULL;
-
     while (GX_NULL != *pp_studio_widget)
     {
-        // We must first create the widgets according the data generated in GUIX Studio.
-
-        // Once we are working on the widget we want to see first, save the pointer for later.
+        // Create the widgets according to the data generated in GUIX Studio.
         if (0 == strcmp("window1", (char*)(*pp_studio_widget)->widget_name))
         {
             gx_studio_named_widget_create((*pp_studio_widget)->widget_name, (GX_WIDGET *)p_window_root, GX_NULL);
@@ -78,8 +75,14 @@ void main_thread_entry(void) {
         // Move to next top-level widget
         pp_studio_widget++;
     }
-    // Attach the first screen to the root so we can see it when the root is shown
-   gx_widget_attach(p_window_root, p_first_screen);
+    /* The original Hello World controls are not part of the diagnostic screen. */
+    gx_widget_hide((GX_WIDGET *) &window1.window1_buttonenabler);
+    gx_widget_hide((GX_WIDGET *) &window1.window1_instructions);
+    gx_widget_hide((GX_WIDGET *) &window1.window1_windowchanger);
+    gx_widget_hide((GX_WIDGET *) &window1.window1_window1_text);
+    gx_widget_draw_set((GX_WIDGET *) &window1, input_test_window_draw);
+
+    // window1 is attached to the root by gx_studio_named_widget_create above.
 
 
     if(TX_SUCCESS != status)
@@ -141,12 +144,19 @@ void main_thread_entry(void) {
         ULONG event_flag;
         status = tx_event_flags_get(&g_touch_event_flags,
                                     UINT32_MAX,
-                                    TX_AND_CLEAR,
+                                    TX_OR_CLEAR,
                                     &event_flag,
                                     TX_WAIT_FOREVER );
 
+        if (0 != (event_flag & INPUT_TEST_DISPLAY_FLAG))
+        {
+            GX_EVENT redraw_event = { 0 };
+            redraw_event.gx_event_type = GX_EVENT_REDRAW;
+            redraw_event.gx_event_target = (GX_WIDGET *) &window1;
+            gx_system_event_send(&redraw_event);
+        }
 
-        if (UINT32_MAX == event_flag)
+        if (event_flag != INPUT_TEST_DISPLAY_FLAG)
         {
             gx_system_event_send(&g_gx_event);
         }

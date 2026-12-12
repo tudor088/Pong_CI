@@ -1,11 +1,145 @@
 #include "input_thread.h"
+#include "main_thread.h"
+#include "input_test.h"
+#include "qe_touch_config.h"
+
+volatile uint8_t g_input_test_buttons;
+volatile uint32_t g_input_test_irq_up_count;
+volatile uint32_t g_input_test_irq_down_count;
+volatile uint32_t g_input_test_touch_scan_count;
+volatile uint32_t g_input_test_touch_error_count;
+
+static volatile uint8_t g_button_irq_pending;
+static uint8_t g_mechanical_stable;
+static uint8_t g_mechanical_last_raw;
+static uint8_t g_mechanical_same_count;
+
+void button_up_callback(external_irq_callback_args_t * p_args)
+{
+    (void) p_args;
+    g_input_test_irq_up_count++;
+    g_button_irq_pending |= INPUT_TEST_P2_UP;
+}
+
+void button_down_callback(external_irq_callback_args_t * p_args)
+{
+    (void) p_args;
+    g_input_test_irq_down_count++;
+    g_button_irq_pending |= INPUT_TEST_P2_DOWN;
+}
+
+static uint8_t read_mechanical_buttons(void)
+{
+    ioport_level_t level;
+    uint8_t raw_state = 0;
+
+    if (SSP_SUCCESS == g_ioport.p_api->pinRead(IOPORT_PORT_00_PIN_06, &level) &&
+        IOPORT_LEVEL_LOW == level)
+    {
+        raw_state |= INPUT_TEST_P2_UP;
+    }
+
+    if (SSP_SUCCESS == g_ioport.p_api->pinRead(IOPORT_PORT_00_PIN_05, &level) &&
+        IOPORT_LEVEL_LOW == level)
+    {
+        raw_state |= INPUT_TEST_P2_DOWN;
+    }
+
+    if (raw_state == g_mechanical_last_raw)
+    {
+        if (g_mechanical_same_count < 2u)
+        {
+            g_mechanical_same_count++;
+        }
+    }
+    else
+    {
+        g_mechanical_last_raw = raw_state;
+        g_mechanical_same_count = 0;
+    }
+
+    if (g_mechanical_same_count >= 2u)
+    {
+        g_mechanical_stable = raw_state;
+    }
+
+    return (uint8_t) (g_mechanical_stable &
+                      (INPUT_TEST_P2_UP | INPUT_TEST_P2_DOWN));
+}
+
+static uint8_t read_capacitive_buttons(void)
+{
+    uint64_t button_status = 0;
+    uint8_t state = (uint8_t) (g_input_test_buttons &
+                               (INPUT_TEST_P1_UP | INPUT_TEST_P1_DOWN));
+
+    if (0 != g_qe_touch_flag)
+    {
+        g_qe_touch_flag = 0;
+        g_input_test_touch_scan_count++;
+
+        if (SSP_SUCCESS == g_qe_touch_instance_config01.p_api->dataGet(
+                g_qe_touch_instance_config01.p_ctrl, &button_status, NULL, NULL))
+        {
+            /* dataGet returns the current button state, including releases. */
+            state = 0;
+            if (0 != (button_status & (1ULL << 0)))
+            {
+                state |= INPUT_TEST_P1_UP;
+            }
+            if (0 != (button_status & (1ULL << 1)))
+            {
+                state |= INPUT_TEST_P1_DOWN;
+            }
+        }
+        else
+        {
+            g_input_test_touch_error_count++;
+        }
+    }
+
+    return state;
+}
 
 /* Input Thread entry function */
 void input_thread_entry(void)
 {
-    /* TODO: add your own code here */
+    ssp_err_t err;
+    uint8_t capacitive_state = 0;
+
+    err = g_qe_touch_instance_config01.p_api->open(
+            g_qe_touch_instance_config01.p_ctrl,
+            g_qe_touch_instance_config01.p_cfg);
+    if (SSP_SUCCESS != err)
+    {
+        g_input_test_touch_error_count++;
+    }
+
     while (1)
     {
-        tx_thread_sleep (1);
+        if (SSP_SUCCESS == err)
+        {
+            if (SSP_SUCCESS == g_qe_touch_instance_config01.p_api->scanStart(
+                    g_qe_touch_instance_config01.p_ctrl))
+            {
+                uint8_t wait_count = 0;
+                while (0 == g_qe_touch_flag && wait_count < 2u)
+                {
+                    tx_thread_sleep(1);
+                    wait_count++;
+                }
+            }
+            else
+            {
+                g_input_test_touch_error_count++;
+            }
+
+            capacitive_state = read_capacitive_buttons();
+        }
+
+        g_input_test_buttons = (uint8_t) (capacitive_state | read_mechanical_buttons());
+        (void) g_button_irq_pending;
+        (void) tx_event_flags_set(&g_touch_event_flags, INPUT_TEST_DISPLAY_FLAG, TX_OR);
+        tx_thread_sleep(1);
     }
 }

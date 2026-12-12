@@ -1,871 +1,418 @@
 # Multiplayer Pong on the Renesas SK-S7G2
 
-## Current authoritative project status (2026-12-12)
+A local two-player Pong game written in C for the Renesas Synergy SK-S7G2 starter kit. The application runs on ThreadX and uses the board's integrated LCD, capacitive buttons and mechanical push buttons. GUIX handles the graphical interface and touchscreen controls.
 
-The current implementation uses four onboard buttons. This section supersedes any
-older control wording elsewhere in this document:
+The project was developed for the Embedded Computing (CI) laboratory and demonstrates concurrent threads, periodic scheduling, finite-state machines, hardware input, inter-thread synchronization and context-switch timing on an embedded system.
 
-- S1 / CTSU TS00 / P204: Player 1 down.
-- S3 / CTSU TS01 / P206: Player 1 up.
-- S4 / GPIO P006 / IRQ11: Player 2 up.
-- S5 / GPIO P005 / IRQ10: Player 2 down.
-- Both players use identical velocity-based movement. Both directions held for
-  one player produce neutral movement.
-- There is no capacitive slider, absolute-position paddle control, slider
-  normalization, slider release sentinel or slider filtering requirement.
+**Authors:** Crihalmeanu Tudor (CI-1B), Samachis Eduard (CI-1B)
 
-The manual SSP/QE configuration is complete for SSP 2.7.0. QE Touch 4.1.0
-generated the two-button configuration in `qe_gen/`, and the generated project
-contains the CTSU framework, CTSU driver, Input Thread, Game Thread and the two
-mechanical-button IRQ instances. The four-button diagnostic was validated on
-physical hardware for press, hold, release and simultaneous input. The current
-source now also contains the standalone Pong engine, ThreadX game loop, GUIX
-display path, touchscreen commands and host-side engine tests. Complete
-gameplay, timing and long-run stability remain hardware-validation tasks.
+## 1. Gameplay
 
-### Current implementation and validation notes
+Two players control paddles on opposite sides of the screen and attempt to return the ball. A player scores when the opponent fails to return it. The game prepares a new serve after each point, and the first player to reach 10 points wins.
 
-The source implementation now includes the pure-C Pong engine, host-side tests,
-the ThreadX Game Thread and Display Thread, GUIX game/menu rendering,
-touchscreen commands, explicit game/thread state machines, RTOS synchronization,
-and optional runtime instrumentation. The default firmware is playable Pong;
-`PONG_CONTEXT_BENCHMARK` is `0` by default. A separate benchmark mode reuses
-the existing Input and Game Threads and collects 100 DWT/semaphore/
-`tx_thread_relinquish()` samples without creating a benchmark-only thread.
+Both players use the same directional movement logic. Holding a button moves the corresponding paddle continuously; releasing it stops the movement. Holding both directions for one player produces neutral movement. The players can control their paddles simultaneously.
 
-The verified build and test procedures are documented in
-[docs/setup.md](docs/setup.md), the actual ownership and FSM design is in
-[docs/architecture.md](docs/architecture.md), and the debugger variables and
-memory report are in [docs/measurements.md](docs/measurements.md). No physical
-timing, latency, display-rate or long-run stability values are claimed until
-they are measured on the SK-S7G2.
+### Controls
 
-## Implementation specification for Codex
+| Input | Action | Hardware |
+| --- | --- | --- |
+| S3 | Player 1 up | CTSU TS01 / P206 |
+| S1 | Player 1 down | CTSU TS00 / P204 |
+| S4 | Player 2 up | GPIO P006 / IRQ11 |
+| S5 | Player 2 down | GPIO P005 / IRQ10 |
+| LCD touchscreen | Start, pause, resume, restart | SX8654 / IRQ9 |
 
-Implement a complete, playable, two-player Pong game on the **Renesas Synergy SK-S7G2 Starter Kit**, written in C and running on **ThreadX**, using the board's integrated LCD, two capacitive buttons and two mechanical push buttons. Use the Renesas Synergy Software Package (SSP) and GUIX already available in the development environment.
+The S2 capacitive slider is not used. All gameplay controls are available on the board; no external controller or computer is required to play.
 
-This is an Embedded Computing laboratory project. The deliverable is not merely a game: it must demonstrate real-time scheduling, concurrent tasks, hardware interrupts, inter-thread synchronization, finite state machines and experimental timing measurements. Keep the implementation simple, readable, maintainable and appropriate for a university laboratory project.
+### Playing the game
 
-The README is a specification of what must be implemented, not a claim that the project already works. Replace assumptions with measured or verified information as implementation progresses.
+- The initial screen displays `LOCAL TWO-PLAYER` and `TOUCH TO START`.
+- Touching the screen starts a match.
+- During a serve or rally, touching the upper display area pauses the game.
+- While paused, touching the upper area resumes the match; touching the lower area restarts it.
+- When a player reaches 10 points, the game displays the final result. Touching the screen starts another match.
 
----
+## 2. Hardware and software
 
-## 1. Starting point and instructions for Codex
-
-Assume that the development environment has already been installed and that an existing project or project skeleton may be present. The original implementation roadmap had seven numbered steps; the additional reference to step 8 is not sufficiently specific to infer another completed implementation milestone. Inspect the repository and preserve all existing working configuration and code before deciding what remains to be done.
-
-### 1.1 Inspect the existing project first
-
-Before modifying anything:
-
-1. Inspect the repository tree, Git status, existing README files, source files and build instructions.
-2. Locate `configuration.xml` (if present), the e² studio project metadata, linker scripts, generated thread entry points, board support files, existing GUIX resources and any example applications.
-3. Identify the exact SSP version, compiler/toolchain, ThreadX version, GUIX version, board selection and target MCU. Do not assume that an API from another SSP version is available.
-4. Determine whether the project already initializes the LCD, LCD touchscreen, CTSU buttons, physical buttons and RTOS objects. Reuse working components.
-5. Establish the baseline build result using the existing build procedure if the compiler and dependencies are accessible. Record existing failures separately from failures introduced by the implementation.
-6. Identify what can be changed through source code and what must be generated by the Synergy configurator or GUIX Studio.
-7. Write a short implementation plan based on the actual repository, then carry it out. Do not stop after producing a plan.
-
-### 1.2 Rules for modifying the project
-
-- Use C, the existing Renesas Synergy SSP, ThreadX and GUIX. Do not migrate to Renesas RA FSP, FreeRTOS, Arduino, LVGL or a different board.
-- Keep the existing toolchain, build configuration, board settings and known-good driver setup unless a change is required and justified.
-- Do not overwrite or discard unrelated user changes. Do not reset the repository or remove existing working files unnecessarily.
-- Prefer the Synergy configurator as the source of truth for generated peripheral, thread and RTOS-object configuration. Do not manually maintain parallel versions of generated code. Respect generated-file warnings and user-code sections.
-- Do not invent driver instances, callback signatures, interrupt numbers, API names or GUIX resource identifiers. Check the installed headers, generated configuration and version-matched examples.
-- Do not add mock hardware drivers or placeholder implementations to make a target build appear successful. Host-side tests may use stubs, but they must remain separate from the firmware.
-- Do not introduce a mandatory PC, external display, controller, sensor, network connection or external library into the deployed game.
-- Use conventional C with consistent indentation, short descriptive variable names, small functions, explicit error handling and comments for non-obvious RTOS and hardware decisions. Avoid unnecessary abstractions and overengineering.
-- Keep changes incremental and build after each substantial milestone where possible.
-- If a proprietary generator, compiler, license, debug probe or physical board is unavailable, complete the source work that can be done safely, provide exact manual steps for the blocked part, and clearly distinguish compiled, tested and unverified functionality. Do not claim hardware validation without hardware results.
-
----
-
-## 2. Target hardware and software
-
-| Item | Target / intended use |
+| Component | Configuration |
 | --- | --- |
-| Board | Renesas Synergy SK-S7G2 (not DK-S7G2) |
-| MCU | S7G2, Arm Cortex-M4 with FPU, up to 240 MHz |
-| Memory | 4 MB flash, 640 KiB SRAM on the S7G2 target; verify linker configuration |
-| LCD | Integrated 2.4-inch QVGA TFT, 240 × 320 native pixels |
-| S1 / S3 | Dedicated capacitive buttons, connected to CTSU; Player 1 up/down |
-| S4 | Mechanical button, P006 / IRQ11; Player 2 movement up |
-| S5 | Mechanical button, P005 / IRQ10; Player 2 movement down |
-| LCD touch panel | Separate from the four gameplay buttons; start, pause, resume and restart |
-| LCD touch IRQ | P004 / IRQ09 as used by the laboratory example; confirm against the installed board configuration |
-| S2 | Not used for gameplay |
-| RTOS | ThreadX supplied by SSP |
-| GUI | GUIX supplied by SSP |
-| IDE | Renesas e² studio and existing Synergy configurator |
-| Debug | Existing J-Link/debug configuration; DWT cycle counter for measurements |
+| Development board | Renesas Synergy SK-S7G2 |
+| MCU | R7FS7G27H3A01CFC, ARM Cortex-M4 with FPU |
+| Core clock (ICLK) | 240 MHz |
+| Flash | 4 MiB |
+| Internal SRAM | 640 KiB |
+| LCD | 240 × 320 pixels, native portrait, RGB565 |
+| Display interface | GLCDC, double framebuffer; ILI9341 panel initialization via SCI0 SPI |
+| Framebuffer dimensions | 256 × 320 pixels per buffer, including stride padding |
+| LCD touch controller | SX8654, I²C channel 2, IRQ9 / P004 |
+| Capacitive buttons | CTSU self-capacitance sensing, QE-generated configuration |
+| Mechanical buttons | Active-low GPIO inputs with software debounce |
+| RTOS | ThreadX, 100 Hz system tick |
+| Graphics | GUIX |
+| IDE | Renesas e² studio 2025-01 |
+| Software package | Renesas Synergy SSP 2.7.0 |
+| Compiler | GNU Arm Embedded 10.3-2021.10 |
+| Capacitive touch configuration | QE for Capacitive Touch 4.1.0 |
+| Programming and debugging | Onboard SEGGER J-Link |
 
-No additional hardware is needed for the core implementation. Do not confuse the LCD touchscreen framework with the CTSU button framework. S1 and S3 are the primary Player 1 controls; an LCD touchscreen paddle control is not an acceptable replacement.
+The firmware is based on the Renesas GUIX Hello World project (`GUIApp`). Its existing LCD and touchscreen configuration is reused by Pong. The separate capacitive touch subsystem uses the `sf_touch_ctsuv2` framework and the tuned parameters in `qe_gen/`.
 
-Confirm board revision, pin multiplexing, interrupt configuration, active-low button levels, display orientation and MCU clock in the actual project. The pin assignments above are based on the SK-S7G2 manual and the sample laboratory documentation, not a readout of the current repository.
+## 3. Application architecture
 
----
-
-## 3. Functional requirements
-
-### 3.1 Gameplay
-
-The game must implement classic local two-player Pong:
-
-- Two paddles on opposite sides of the playfield, moving along one axis.
-- A single ball moving continuously during a rally.
-- Collision detection with playfield walls and both paddles.
-- A point awarded to the opposing player when the ball passes a paddle and exits that player's side.
-- A visible score for both players, starting at 0–0.
-- A new serve after each point, with a short non-blocking delay.
-- A winning condition: first player to 10 points, configurable through a constant.
-- Start, pause, resume, game-over and restart functionality.
-- Both players must be able to move their paddles at the same time.
-- Paddle collision angle should depend on the ball's impact position on the paddle. Ball speed increases gradually during a rally, with a defined upper limit.
-
-Use a deterministic initial serve sequence or a simple pseudo-random sequence seeded once if desired. Alternate the horizontal serve direction between points. Avoid near-horizontal or near-vertical trajectories that make rallies uninteresting or collisions unreliable.
-
-### 3.2 Controls
-
-| Input | Action |
-| --- | --- |
-| Hold S1 | Move Player 1 paddle continuously downward |
-| Hold S3 | Move Player 1 paddle continuously upward |
-| Hold S4 | Move Player 2 paddle continuously upward |
-| Hold S5 | Move Player 2 paddle continuously downward |
-| Hold S4 and S5 | Neutral movement (do not assign arbitrary precedence) |
-| LCD Start | Start a new match |
-| LCD Pause / Resume | Pause and resume the current match without losing score |
-| LCD Restart / Play again | Reset the match, score, paddles, ball and serve state |
-
-All four controls are velocity inputs. To keep the game fair, limit both paddles to the same maximum movement speed. Releasing a button stops movement.
-
-Touching, dragging or holding a menu control must not issue repeated unintended commands. A menu command should be emitted once per deliberate activation. During gameplay, S1, S3, S4 and S5 are exclusively gameplay controls.
-
-### 3.3 Game-level states
-
-Use an explicit application-level state machine, independent of the thread-level FSMs:
-
-```mermaid
-stateDiagram-v2
-    [*] --> MENU
-    MENU --> SERVE: Start
-    SERVE --> PLAYING: Countdown expired
-    PLAYING --> SERVE: Point scored, no winner
-    PLAYING --> GAME_OVER: Winning point
-    SERVE --> PAUSED: Pause
-    PLAYING --> PAUSED: Pause
-    PAUSED --> SERVE: Resume previous serve
-    PAUSED --> PLAYING: Resume previous rally
-    PAUSED --> SERVE: Restart
-    GAME_OVER --> SERVE: Play again
-    GAME_OVER --> MENU: Menu (optional)
-```
-
-- `MENU`: initial screen; no physics updates.
-- `SERVE`: ball and paddles in defined start positions; show a short countdown or ready indicator. Paddles may move during the countdown.
-- `PLAYING`: normal simulation, input, collisions and scoring.
-- `PAUSED`: retain positions, velocities, score and remaining serve time; do not advance the simulation.
-- `GAME_OVER`: freeze gameplay and show the winner and final score.
-
-Do not implement serve or pause delays with a long `tx_thread_sleep()` in a state handler. Use time accumulated from periodic game updates or a deadline so the game remains responsive to commands. Ignore invalid commands safely and define their behavior in code.
-
----
-
-## 4. Display and visual design
-
-Use GUIX and the existing Renesas LCD driver stack. Prefer a simple custom game widget rather than creating a widget for each moving object or bringing in an external rendering library.
-
-The intended design is a classic arcade-style screen:
-
-```text
-+----------------------------------------+
-| P1          03     :     02         P2 |
-|--------------------+-------------------|
-|                    :                   |
-|  ##                :                   |
-|  ##                :                   |
-|  ##                :        o          |
-|                    :              ##   |
-|                    :              ##   |
-|                    :              ##   |
-|                    :                   |
-|                    :                   |
-|                           [ PAUSE ]    |
-+----------------------------------------+
-```
-
-- Dark background, white or light-colored ball and center line.
-- Clearly distinguish the two paddles, for example cyan and amber.
-- Large, readable score digits and a visible pause control.
-- Simple title screen with control instructions and a Start button.
-- Pause overlay with Resume and Restart buttons.
-- Game-over overlay with winner, final score and Play again button.
-- No external image assets or complex animation is needed.
-
-### 4.1 Orientation
-
-Prefer landscape (logical 320 × 240) for the classic left/right paddle layout **if the existing LCD, GUIX and touch configuration supports it reliably**. Do not simply swap width and height in application code while leaving the underlying canvas, framebuffer pitch or touch coordinate transformation unchanged.
-
-If landscape rotation is unsupported or would require destabilizing the working driver stack, use native portrait (240 × 320). A left/right paddle layout in portrait is acceptable; alternatively use top/bottom paddles with movement along the horizontal axis and adapt the labels and input mapping accordingly. Choose one working layout, keep the game's coordinate system consistent, and document the choice. Avoid implementing two orientations unless there is a good reason.
-
-### 4.2 Rendering requirements
-
-- Use existing GUIX drawing primitives, text widgets and/or a custom widget drawing callback.
-- Draw paddles and ball from a consistent render snapshot, not directly from game variables while another thread modifies them.
-- Invalidate the relevant GUIX widget or dirty regions when the state changes. Start with a simple correct redraw; optimize dirty regions only if measurement shows that full redraw is too expensive.
-- If using partial updates, invalidate both old and new object bounds and restore the background, including the center line where necessary.
-- Prefer the established display buffering and synchronization scheme. Avoid direct unsynchronized framebuffer writes, arbitrary delays or simultaneous access from multiple threads.
-- Use the existing color format and linker layout. RGB565 at 240 × 320 requires 153,600 bytes (150 KiB) per framebuffer; two buffers require 300 KiB before accounting for GUIX canvas storage, stacks, heap, other globals and alignment constraints.
-- Do not allocate an extra full-screen framebuffer without checking the actual memory map and whether existing GUIX/GLCDC buffers already satisfy the requirement.
-- Target approximately 50 rendering updates per second; a stable measured 25–30 FPS is an acceptable initial/fallback target if the display stack cannot achieve 50. Report actual results rather than claiming the target was reached.
-
----
-
-## 5. RTOS architecture
-
-Implement three distinct application responsibilities as three ThreadX application threads. SSP and GUIX may create additional framework-managed threads; preserve those and document them separately. If an existing application thread already owns GUIX/display initialization, adapt it into the Display Thread rather than duplicating initialization.
+The application has three main ThreadX threads. The Input Thread reads the buttons, the Game Thread maintains the game state, and the Main Thread manages the display and GUIX interaction.
 
 ```mermaid
 flowchart TD
-    S1S3[CTSU buttons S1/S3] --> SC[SSP CTSU callback]
-    B[S4 / S5 GPIO IRQs] --> BC[IRQ callbacks]
-    SC --> I[Input Thread]
-    BC --> I
-    T[Periodic RTOS or GPT timer] --> G[Game Thread]
-    I -->|Input snapshot + mutex| G
-    GUI[GUIX event and draw context] -->|Menu commands| G
-    G -->|Render snapshot + mutex| D[Display Thread]
-    G -->|Frame-ready semaphore| D
-    D -->|Coalesced GUIX event| GUI
-    GUI --> LCD[LCD / graphics driver]
-    TOUCH[LCD touchscreen] --> GUI
+    S13["S1 / S3 capacitive buttons"] --> CTSU["CTSU / QE scan result"]
+    S45["S4 / S5 mechanical buttons"] --> GPIO["Active-low GPIO reads"]
+    S45 -.-> IRQ["Configured IRQ10 / IRQ11 callbacks"]
+    CTSU --> INPUT["Input Thread"]
+    GPIO --> INPUT
+    IRQ -. "Edge counters / pending bits" .-> INPUT
+    INPUT -->|"PongInput / input mutex"| GAME["Game Thread"]
+    TIMER["ThreadX timer - 10 ms"] -->|"Game tick semaphore"| GAME
+    GAME -->|"PongRenderState / render mutex"| DISPLAY["Main / Display Thread"]
+    GAME -->|"Display event flag"| DISPLAY
+    DISPLAY -->|"GUIX update dispatch"| GUIX["GUIX window events and draw callback"]
+    GUIX --> LCD["240 x 320 LCD"]
+    TOUCH["LCD touchscreen / IRQ9"] --> GUIX
+    GUIX -->|"Command queue"| GAME
 ```
 
-| Application thread | Responsibility | Initial timing target | Relative priority |
-| --- | --- | --- | --- |
-| Input Thread | Acquire, debounce, validate and publish controls | 10 ms / 100 Hz | Highest of the three |
-| Game Thread | Own game state, process commands, simulate and publish | 10 ms / 100 Hz | High |
-| Display Thread | Consume frame notifications, prepare and dispatch graphics updates | 20 ms / 50 Hz | Below game/input threads |
+The dotted paths represent the configured mechanical interrupt notification path; the captured hardware counters did not confirm callback execution. The solid GPIO path provides the working mechanical button input independently of those notifications.
 
-ThreadX uses **lower numerical values for higher priorities**. Example application priorities are 5, 6 and 8 only if these fit the existing system. Inspect GUIX, CTSU and other framework thread priorities, preemption thresholds and time-slicing configuration before selecting final values. A higher-priority thread must block or sleep when idle; never allow it to starve a lower-priority framework thread.
+### Thread configuration
 
-Do not set arbitrary large stacks just to avoid debugging. Start with the SSP example settings where available, select reasonable sizes for new application threads, enable stack checking if the installed version supports it, inspect high-water marks and document final allocations. Check that the selected ThreadX port and compiler configuration correctly preserve FPU context if the game uses floating point.
+| Thread | Symbol | Priority / threshold | Stack | Responsibility |
+| --- | --- | --- | --- | --- |
+| Input Thread | `input_thread` | 4 / 4 | 4096 B | CTSU scanning, GPIO reads, debounce, input publication |
+| Game Thread | `game_thread` | 5 / 5 | 4096 B | Periodic game updates, commands, render publication |
+| Main / Display Thread | `main_thread` | Existing generated GUIX configuration | 2048 B | GUIX initialization, input events and display updates |
 
-### 5.1 Input Thread FSM
+In ThreadX, a lower numerical priority represents a higher scheduling priority. These are the three application responsibilities; SSP and GUIX also manage their own framework activity. The exact final Main Thread priority and preemption threshold are not recorded in the supplied architecture summary.
+
+### Input Thread
+
+The Input Thread starts a capacitive touch scan, obtains the button status, reads the mechanical GPIO levels and applies the debounce logic. It publishes the current four-button state as a `PongInput` snapshot protected by a mutex. Pressed and released states are both represented in the snapshot, allowing continuous movement without requiring repeated button interrupts.
 
 ```mermaid
 stateDiagram-v2
     [*] --> WAIT
-    WAIT --> READ: Periodic scan / input notification
-    READ --> FILTER: Raw input available
-    FILTER --> WRITE: Validated controls
-    WRITE --> WAIT: Snapshot published
+    WAIT --> READ: Input acquisition cycle
+    READ --> FILTER: CTSU and GPIO states available
+    FILTER --> PUBLISH: Button states processed
+    PUBLISH --> WAIT: PongInput published
 ```
 
-- `STATE_WAIT`: wait for periodic input service, optionally also wake on hardware input notification. Do not busy-wait.
-- `STATE_READ`: read physical GPIO levels and consume the most recent CTSU button status from the framework handoff.
-- `STATE_FILTER`: debounce mechanical buttons and validate the capacitive button status.
-- `STATE_WRITE`: copy the complete input snapshot into shared memory under a short mutex-protected critical section.
+| State | Operation |
+| --- | --- |
+| `WAIT` | Waits for the next acquisition cycle. |
+| `READ` | Performs CTSU scanning and reads the two GPIO inputs. |
+| `FILTER` | Processes capacitive states and mechanical debounce. |
+| `PUBLISH` | Writes the input snapshot under mutex protection. |
 
-Maintain debouncing and input state in this thread. Callbacks do not run game logic or render graphics. Publish new stable levels on press and release; continuous movement uses stable held levels, not repeated IRQs.
+The measured input publication rate is approximately 50 Hz, based on the latest gameplay measurement. The game loop can consume the same snapshot on successive updates.
 
-### 5.2 Game Thread FSM
+### Game Thread
+
+The Game Thread is the only writer of `PongGameState`. It waits on a semaphore associated with the ThreadX application timer, processes touchscreen commands and the most recent player input, and advances the game engine using a fixed step of 0.010 seconds.
+
+A render snapshot is published on every second game update, corresponding to a nominal display notification rate of 50 Hz. The Display Thread is notified using an event flag, rather than a separate frame-ready semaphore.
 
 ```mermaid
 stateDiagram-v2
     [*] --> WAIT
-    WAIT --> READ_INPUT: Game timer event
+    WAIT --> READ_INPUT: Game tick semaphore
     READ_INPUT --> UPDATE: Input and commands acquired
-    UPDATE --> COLLISION: Playing / proposed positions updated
-    UPDATE --> PUBLISH: Menu, paused, serve or game over
-    COLLISION --> PUBLISH: Physics and scoring complete
-    PUBLISH --> WAIT: Snapshot and notification handled
+    UPDATE --> PUBLISH: Game state updated
+    PUBLISH --> WAIT: Render publication handled
 ```
 
-- `STATE_WAIT`: block for the game timer notification.
-- `STATE_READ_INPUT`: copy the latest input snapshot and process pending UI commands without blocking indefinitely.
-- `STATE_UPDATE`: update the application-level game state, paddle positions and proposed ball motion. Do not advance ball physics outside `PLAYING`.
-- `STATE_COLLISION`: resolve wall/paddle collisions, score and match transitions.
-- `STATE_PUBLISH`: publish a coherent render snapshot and notify the Display Thread at the configured render cadence or on important UI state changes.
+| State | Operation |
+| --- | --- |
+| `WAIT` | Blocks until the periodic timer notification. |
+| `READ_INPUT` | Reads the latest input snapshot and drains pending commands. |
+| `UPDATE` | Advances game state, including paddle and ball movement, collisions and scoring. |
+| `PUBLISH` | Handles render publication and display notification at the configured cadence. |
 
-The Game Thread is the only owner/writer of the authoritative game state. Input callbacks, GUIX event handlers and Display Thread must never mutate it directly. The shared render snapshot is a separate data structure.
+### Main / Display Thread
 
-### 5.3 Display Thread FSM
+The existing Main Thread owns the GUIX initialization and display update path. It receives notifications from the Game Thread, accesses the latest `PongRenderState` through the render mutex, and dispatches GUIX updates. The GUIX window draw callback handles drawing on the LCD. Touchscreen events are converted into commands for the Game Thread.
 
 ```mermaid
 stateDiagram-v2
     [*] --> INIT
-    INIT --> WAIT: Display and GUIX ready
-    WAIT --> READ: Frame-ready semaphore
-    READ --> PREPARE: Snapshot copied
-    PREPARE --> DISPLAY: Render data ready
-    DISPLAY --> WAIT: GUIX event dispatched or coalesced
+    INIT --> WAIT: GUIX initialized
+    WAIT --> READ: Display event flag
+    READ --> DISPATCH: Render snapshot acquired
+    DISPATCH --> WAIT: GUIX update requested
 ```
 
-- `STATE_INIT`: initialize the display/GUIX and touchscreen through the existing driver sequence, if this thread owns initialization. Signal readiness only after successful setup.
-- `STATE_WAIT`: block on the frame-ready semaphore.
-- `STATE_READ`: copy the latest render snapshot under a mutex and release the mutex immediately.
-- `STATE_PREPARE`: convert positions to pixel coordinates and prepare any display-only data.
-- `STATE_DISPLAY`: submit a GUIX update event or use the existing supported GUIX synchronization path. Return to `WAIT` rather than waiting synchronously for a full LCD refresh.
+This is a functional state diagram of the documented display path; its labels describe the operations, not independently verified C enum names.
 
-The GUIX event handler copies the prepared snapshot into GUIX-owned data, updates text/menu visibility and marks the game widget dirty. The drawing callback consumes only that GUIX-owned copy. Perform actual GUIX drawing in the supported GUIX thread/drawing context. Do not call internal drawing APIs from arbitrary application threads.
+## 4. Game engine
 
-Use explicit C enums and a clear `switch` or small state handlers for the three thread FSMs. Do not create a complex generic FSM framework. The documented FSMs must match the final implementation, including initialization and error paths if present.
+The game rules are separated from the embedded platform in [`src/game.c`](src/game.c) and [`src/game.h`](src/game.h). The engine is written in plain C and can be tested independently of ThreadX, GUIX and the hardware drivers.
 
----
+The game state contains the information needed to update the paddles, ball, score and match mode. Only the Game Thread modifies that state. The display consumes a separate render snapshot instead of directly changing gameplay variables.
 
-## 6. Thread communication and timing
+### Game state machine
 
-### 6.1 Shared data and ownership
-
-Use small, statically allocated structures. The following are illustrative definitions; adapt types to the existing C compiler and naming conventions without changing the ownership model.
-
-```c
-#include <stdbool.h>
-#include <stdint.h>
-
-typedef struct
-{
-    bool p1_up;
-    bool p1_down;
-    bool p2_up;
-    bool p2_down;
-} PlayerInput;
-
-typedef enum
-{
-    GAME_MENU,
-    GAME_SERVE,
-    GAME_PLAYING,
-    GAME_PAUSED,
-    GAME_OVER
-} GameMode;
-
-typedef struct
-{
-    float ball_x;
-    float ball_y;
-    float ball_vx;
-    float ball_vy;
-    float paddle1_y;
-    float paddle2_y;
-    uint8_t score1;
-    uint8_t score2;
-    GameMode mode;
-    GameMode resume_mode;
-    float serve_remaining;
-    uint8_t winner;
-} GameState;
-
-typedef struct
-{
-    int16_t ball_x;
-    int16_t ball_y;
-    int16_t paddle1_y;
-    int16_t paddle2_y;
-    uint8_t score1;
-    uint8_t score2;
-    uint8_t winner;
-    GameMode mode;
-    uint32_t sequence;
-    uint16_t serve_remaining_ms;
-} RenderState;
+```mermaid
+stateDiagram-v2
+    [*] --> MENU
+    MENU --> SERVE: Touch to start
+    SERVE --> PLAYING: Serve delay ends
+    PLAYING --> SERVE: Point scored, no winner
+    PLAYING --> GAME_OVER: Winning point
+    SERVE --> PAUSED: Pause
+    PLAYING --> PAUSED: Pause
+    PAUSED --> SERVE: Resume serve or restart
+    PAUSED --> PLAYING: Resume rally
+    GAME_OVER --> SERVE: Touch to restart
 ```
 
-The ball coordinates represent the center of the ball; paddle coordinates represent their top edge in the landscape layout. Document any different convention. The types above are not required to be copied verbatim.
-
-| Data | Writer | Reader | Synchronization |
-| --- | --- | --- | --- |
-| Raw CTSU button event/sample | CTSU callback | Input Thread | ISR-safe non-blocking handoff, as appropriate to callback context |
-| Raw GPIO state | Hardware | Input Thread | GPIO reads; IRQ notification is a wakeup/hint |
-| Stable `PlayerInput` | Input Thread | Game Thread | Input mutex |
-| UI commands | GUIX event handler | Game Thread | Small ThreadX queue, non-blocking send/receive |
-| Authoritative `GameState` | Game Thread | Game Thread only | No mutex required |
-| Latest `RenderState` | Game Thread | Display Thread | Render mutex |
-| Prepared GUI snapshot and event-pending flag | Display Thread / GUIX event handler | GUIX context | Short mutex or another documented safe handoff |
-| GUIX-owned draw data | GUIX event handler | GUIX drawing callback | GUIX execution context |
-
-Use the configurator to create application RTOS objects when supported by the installed version, or create them once in a well-defined initialization path. Never access them before initialization. Suggested object names:
-
-| Object | Purpose |
+| State | Description |
 | --- | --- |
-| `g_input_mutex` | Protect stable input structure |
-| `g_render_mutex` | Protect latest render structure |
-| `g_gui_mutex` | Protect prepared snapshot and GUI event state if required |
-| `g_game_semaphore` | Periodic game tick, initially zero |
-| `g_frame_semaphore` | Latest frame notification, initially zero |
-| `g_input_events` | GPIO/CTSU notifications and/or input service wakeups |
-| `g_ready_events` | Initialization synchronization, if necessary |
-| `g_command_queue` | Bounded queue for UI commands |
+| `MENU` | Initial screen, waiting for a start command. |
+| `SERVE` | Preparation for the next rally. |
+| `PLAYING` | Active ball movement, paddle control, collisions and scoring. |
+| `PAUSED` | Match suspended; the player can resume or restart. |
+| `GAME_OVER` | Winning player and final score displayed. |
 
-Exact names and creation mechanism may differ in the existing project. Enable mutex priority inheritance where supported and appropriate. Hold a mutex only long enough to copy or update a small data structure. Never sleep, wait for a semaphore, perform I/O or call GUIX rendering functions while holding a shared-data mutex. Avoid nested mutex acquisitions; if unavoidable, define and obey one lock order.
+The state diagrams describe the application behavior recorded in the project documentation. Proposed optional transitions and unconfirmed tuning constants from the original implementation specification are not included.
 
-`volatile` is not a replacement for synchronization. Do not copy multi-field structures concurrently without a well-defined protected handoff. Do not use a ThreadX mutex from interrupt context.
+## 5. Peripherals and interrupts
 
-### 6.2 Game timer and fixed-step simulation
+### Capacitive buttons
 
-Start with a 10 ms game period and a 10 ms input service period. Use the existing ThreadX system tick as the timebase if it provides sufficient resolution. Use a ThreadX application timer or an SSP GPT timer for game ticks, not a blocking busy-loop.
+The S1 and S3 buttons use the board's CTSU peripheral with the QE-generated `config01` configuration. The Input Thread opens `g_qe_touch_instance_config01`, initiates scans, waits for the QE callback flag and obtains the button status bitmask using `dataGet`. The bitmask is translated into Player 1's directional inputs.
 
-1. Inspect the actual `TX_TIMER_TICKS_PER_SECOND` or equivalent installed ThreadX tick configuration and the hardware timer clock.
-2. Convert milliseconds to ticks explicitly. Do not assume one tick equals one millisecond. If the tick is 10 ms, a 100 Hz game update is one tick and a 50 Hz display dispatch is two ticks.
-3. If the requested interval is not representable with sufficient accuracy, use an appropriate achievable period or a GPT periodic interrupt. Document the actual period and use it in the simulation.
-4. Configure the timer callback to perform only a short, context-appropriate notification, for example `tx_semaphore_ceiling_put(&g_game_semaphore, 1)` when supported from that callback context. No game calculations, sleeps or mutex operations inside a hardware ISR.
-5. The Game Thread blocks on `tx_semaphore_get(..., TX_WAIT_FOREVER)` and simulates a fixed time step for each normal period.
-6. Use a monotonic tick or timer counter to detect delayed/missed periods. Do not silently let a binary semaphore turn missed notifications into permanently slower physics. A small bounded number of fixed-step catch-up iterations (e.g. at most three) is acceptable; count any remaining dropped steps and document the resulting behavior. An alternative documented overrun strategy is acceptable if it keeps the game responsive and prevents unbounded catch-up.
-7. Notify the Display Thread every second game iteration for a nominal 50 Hz display cadence, or use an equivalent time-based rate limit. Publish important UI transitions promptly.
+The tuned configuration is stored in:
 
-The Input Thread must perform periodic button level checks even if no IRQ is received. A timed event-flag wait or absolute periodic scheduling is suitable. Additional IRQ wakeups must not accidentally cause the game to execute more physics updates or advance input debounce timers faster than real elapsed time.
+- `qe_gen/qe_touch_define.h`
+- `qe_gen/qe_touch_config.h`
+- `qe_gen/qe_touch_config.c`
+- `qe_gen/qe_touch_sample.txt` (generated API usage example)
 
-Use actual time elapsed for debounce and benchmark timestamps. If relying on RTOS ticks, handle tick counter wrap using unsigned differences. Avoid drift caused by sleeping for a fixed period after doing variable-duration work; periodic scheduling should be tied to a timer or absolute deadline.
+The electrodes use TS00 and TS01, with TSCAP on P205. Their sensitivity was tuned on the actual board. The LCD touch panel is a separate input peripheral and does not provide paddle movement.
 
-### 6.3 Frame coalescing and GUIX events
+### Mechanical buttons and LCD touchscreen
 
-Use a frame-ready semaphore with a maximum count of one. If the Game Thread produces a new state before the previous frame is consumed, overwrite the shared render snapshot under the mutex and keep one pending notification. Treat an already-full semaphore as an expected coalescing condition, not a fatal error. Check the actual return codes of the installed API.
+S4 and S5 are read as active-low GPIO inputs. Software debounce provides stable button states. External IRQ instances are configured for the two mechanical buttons; the documented callbacks count edges and set pending bits without executing game logic.
 
-The Display Thread must not continuously enqueue GUIX events if GUIX is busy. Implement a small coalescing mechanism:
+| Interrupt / source | Pin or peripheral | Role |
+| --- | --- | --- |
+| IRQ9 | P004 | LCD touchscreen notification, managed by the existing touch framework |
+| IRQ10 | P005 | Configured S5 (Player 2 down) interrupt |
+| IRQ11 | P006 | Configured S4 (Player 2 up) interrupt |
+| CTSU interrupts | CTSU | Capacitive scan processing and completion |
+| ThreadX timebase | System timer | RTOS ticks and periodic game scheduling |
 
-1. Copy the newest published game snapshot.
-2. Under a short lock, replace the prepared GUI snapshot with the new one.
-3. If a custom update event is already pending, leave the newest snapshot available and do not enqueue another event.
-4. Otherwise, mark the event pending, release the lock and dispatch one custom event using the version-supported GUIX API (for example `gx_system_event_send`, if available and suitable).
-5. In the GUIX event handler, copy the latest prepared snapshot and clear the pending flag under the same lock. Release the lock, update GUIX widgets and invalidate the drawing area.
-6. Handle event-send failure without leaving the pending flag permanently set or losing the ability to render future updates. Retry through a later frame notification rather than spinning. Track failures if the API reports them.
+Mechanical GPIO input was validated in gameplay. The IRQ10 and IRQ11 diagnostic counters were both zero in the recorded experiments, so operation of their interrupt callbacks has not been demonstrated by those measurements.
 
-This design must not lose the latest frame indefinitely when publication races with event handling. Test delayed GUIX processing and verify that rendering recovers to the latest score and positions. The event payload should contain stable identifiers or values, never a pointer to a short-lived stack object.
+## 6. Synchronization and shared data
 
-If the existing GUIX project provides a different supported asynchronous update mechanism, it may replace this specific implementation, but preserve snapshot consistency, bounded buffering, error recovery and single-context drawing.
+ThreadX synchronization separates input acquisition, game updates and graphics processing. The Input and Display Threads exchange snapshots with the Game Thread, while touchscreen events enter the Game Thread through a command queue.
 
-### 6.4 Initialization and failures
+| Object | Type | Purpose |
+| --- | --- | --- |
+| `g_pong_input_mutex` | Mutex | Protects the latest `PongInput` snapshot. |
+| `g_pong_render_mutex` | Mutex | Protects the latest `PongRenderState` snapshot. |
+| `g_pong_game_tick` | Semaphore | Notifies the Game Thread of a periodic game tick. |
+| `g_pong_command_queue` | Bounded queue | Transfers touchscreen commands to the Game Thread. |
+| `g_touch_event_flags` | Event flags | Existing GUIX event group, including display and diagnostic notifications. |
+| ThreadX application timer | Timer | Supplies the nominal 10 ms game update period. |
+| Benchmark synchronization | Semaphore | Coordinates the Input and Game Threads in benchmark mode. |
 
-Use a startup sequence compatible with the generated SSP project:
+The ownership of the main data structures is as follows:
 
-- Create/initialize synchronization objects before enabling callbacks that use them.
-- Initialize board drivers, display, GUIX and touch frameworks in their required order. Reuse any framework-managed initialization; do not open the same driver twice.
-- Initialize game/input/render state and readiness flags.
-- Enable external IRQs, CTSU notifications and the game timer only after their consumers and RTOS objects are ready, or gate early callbacks safely.
-- Show the title screen once the display is ready. Ensure an initial frame is published even if the game timer has not yet fired.
-- Check SSP, ThreadX and GUIX return values where they can fail. On a fatal initialization failure, expose the failing operation through the debugger, existing logging or an LED error indication. Do not spin forever at high priority or continue dereferencing uninitialized instances.
+| Data | Writer | Consumer |
+| --- | --- | --- |
+| `PongInput` | Input Thread | Game Thread |
+| `PongGameState` | Game Thread | Game engine in the Game Thread |
+| `PongRenderState` | Game Thread | Display path |
+| Touchscreen commands | GUIX event handler | Game Thread |
 
----
+## 7. Context-switch benchmark
 
-## 7. Peripheral implementation
+The firmware contains a separate operating mode that measures the observed ThreadX context-switch latency using the existing Input Thread and Game Thread. No additional benchmark-only threads are created.
 
-### 7.1 Mechanical buttons: S4 and S5
+In benchmark mode, the two threads temporarily use priority and preemption threshold 5. A semaphore coordinates their execution, `tx_thread_relinquish()` yields execution between them, and the Cortex-M4 DWT `CYCCNT` counter provides the timestamps. The benchmark collects 100 samples and stores the raw measurements and calculated statistics in `g_pong_benchmark`. Normal gameplay is inactive during this experiment.
 
-Configure the two physical buttons as GPIO inputs and use their associated external IRQ channels where supported by the current board configuration.
+At the configured core frequency of 240 MHz, the conversion is:
 
-| Button | MCU pin | External IRQ | Mapping |
-| --- | --- | --- | --- |
-| S4 | P006 | IRQ11 | Up |
-| S5 | P005 | IRQ10 | Down |
+$$t_{\mu s} = \frac{N_{cycles}}{240}$$
 
-The board's button circuitry is active-low; verify by reading the actual input levels before writing the movement logic. Prefer both-edge interrupts when the configured driver and pin support them. If only a single edge is practical, use that edge for notification and rely on periodic level sampling for release detection.
+The measured interval includes scheduling and timestamp overhead and can be influenced by interrupt activity. It represents the observed context-switch latency of this benchmark, not an isolated register-save/restore cost. The exact inclusion of semaphore wake-up time is not established by the available documentation.
 
-Implementation steps:
+### Measured results
 
-1. Verify P006/P005 pin functions and pull configuration in the existing configurator and board schematic.
-2. Add/configure the appropriate SSP External IRQ driver instances (commonly `r_icu`), if not already present.
-3. Configure distinct callbacks or use the provided callback context/channel to distinguish them.
-4. Configure IRQ priorities compatible with the installed ThreadX port and SSP driver requirements. Confirm that any RTOS API used is valid at the callback's interrupt priority/context.
-5. In the callback, set an event flag or post a supported non-blocking notification. Do not update paddle coordinates there.
-6. Read GPIO input levels from the Input Thread using the installed IOPORT interface.
-7. Implement independent software debounce for each button. Start with 20 ms of stable level before accepting a change; tune after testing.
-8. Publish debounced pressed/released levels. A held button must remain pressed even when no new interrupt occurs.
+The benchmark was executed on the physical SK-S7G2 board on December 12, 2026. The completion flag was `true`, and all 100 samples were collected.
 
-A straightforward debounce algorithm maintains the last raw value, the timestamp of its most recent change and the stable value for each button. If the raw level is unchanged for the debounce interval, accept it as the new stable value. Measure elapsed time rather than counting callback invocations.
+| Statistic | CPU cycles | Time (µs) |
+| --- | ---: | ---: |
+| Minimum | 441 | 1.8375 |
+| Maximum | 474 | 1.9750 |
+| Mean (reported) | 473 | 1.9708 |
+| Median | 474 | 1.9750 |
+| Standard deviation | 3.3511 | 0.01396 |
 
-Do not treat the board reset button as a gameplay control. Do not remove the GPIO interrupts merely because polling would be easier: the project is intended to demonstrate hardware interrupts and safe RTOS handoff.
+The measured mean is approximately 1.97 µs, which is small compared with the nominal 10 ms game update period. The low standard deviation indicates consistent timing within the recorded benchmark. Cycle averages are reported as integer values by the firmware.
 
-### 7.2 Capacitive buttons: S1 and S3
+## 8. Gameplay performance
 
-**Authoritative replacement:** the following legacy slider text is superseded by
-the completed QE configuration. Use S1/TS00 and S3/TS01 as velocity buttons;
-there is no slider position, normalization, release sentinel or slider filter.
+The normal firmware provides lightweight runtime instrumentation through `g_pong_performance`. The following table contains the latest hardware measurements, collected during a run with 7,286 game iterations. It replaces the earlier run that contained a large timing outlier.
 
-The installed QE Touch configuration defines two capacitive buttons, not a
-continuous position sensor. S1 / CTSU TS00 / P204 maps to Player 1 down, and S3 /
-CTSU TS01 / P206 maps to Player 1 up. The Input Thread opens
-`g_qe_touch_instance_config01`, starts a scan, waits for the generated QE
-callback flag, and reads the button bitmask with the installed `dataGet` API.
-No position normalization, release sentinel, slider filtering or slider
-framework is used. Do not edit generated QE or SSP files by hand.
-
-The generated QE configuration and installed SSP APIs are the source of truth for the capacitive buttons.
-
-Do not use the separate LCD touchscreen or an RA FSP touch API for these controls.
-
-Implementation steps:
-
-1. Preserve the generated CTSU/QE configuration and verify the S1/S3 electrode mapping.
-2. Open the generated QE instance, start scans, read the button bitmask and publish stable velocity inputs in the Input Thread.
-3. Verify S1 and S3 with a simple diagnostic widget before using them for gameplay.
-<!-- The generated QE thresholds and hysteresis are retained as the source of truth. -->
-6. Determine the actual valid position range, release/no-touch representation, callback event types and callback execution context from headers and examples. Do not assume a 0–100 or 0–255 raw range.
-6. Publish the latest button bitmask to the Input Thread and verify it with the diagnostic widget before gameplay.
-
-The framework's scan cadence is handled by the generated QE configuration; the
-Input Thread retains only the latest button bitmask.
-
-### 7.3 LCD and touch panel
-
-Reuse a working GUIX project or the official GUIX Hello World for SK-S7G2 example, including the LCD panel initialization, graphics controller, canvas/framebuffer, required serial and I2C drivers, touch panel framework and GUIX event dispatch. The exact stack varies by SSP release.
-
-The LCD touchscreen is a different peripheral from the four gameplay buttons. Use its standard GUIX pen/touch and widget events for menu controls. The laboratory reference uses P004 / IRQ09 for LCD touch notification; verify the generated stack and avoid double-registering or reconfiguring an IRQ already owned by the touch framework.
-
-GUIX handlers submit compact commands to the Game Thread, such as:
-
-```c
-typedef enum
-{
-    CMD_START = 1,
-    CMD_PAUSE,
-    CMD_RESUME,
-    CMD_RESTART,
-    CMD_MENU
-} GameCommand;
-```
-
-A small ThreadX queue, for example eight one-word messages, is sufficient. Match the queue element size to ThreadX's `ULONG`-word message storage requirements, use the correct variable type for sending/receiving and initialize static queue storage with appropriate alignment. Send with `TX_NO_WAIT` from an event handler; never block GUIX indefinitely. If full, record the failure and keep the interface able to retry. Process queued commands in order and validate them against the current game mode. Keep menu activation debounced or edge-triggered at the widget/event level.
-
----
-
-## 8. Game engine implementation
-
-Keep physics and game rules in a small standalone module (`game.c` / `game.h`) without dependencies on ThreadX, GUIX, SSP or MCU registers. This makes the code easier to understand and allows deterministic host-side testing.
-
-### 8.1 Initial tuning values
-
-The following values are proposed starting points for the landscape layout, not measured hardware limits. Place them in one configuration header or small configuration structure. Adjust once testing the physical board.
-
-| Parameter | Initial value |
-| --- | --- |
-| Logical screen size | 320 × 240, or actual verified layout |
-| Playfield left / right | 0 / 320 (right edge exclusive) |
-| Playfield top / bottom | 30 / 210 (reserve UI areas) |
-| Paddle width | 6 pixels |
-| Paddle height | 40 pixels |
-| Paddle inset from each side | 10 pixels |
-| Ball radius | 3 pixels |
-| Paddle maximum speed | 220 pixels/s |
-| Initial ball speed magnitude | 120 pixels/s |
-| Maximum ball speed magnitude | 260 pixels/s |
-| Ball speed multiplier per paddle hit | 1.04 |
-| Maximum rebound angle | 60 degrees relative to horizontal |
-| Nominal physics time step | 0.010 s |
-| Serve delay | 0.75 s |
-| Winning score | 10 |
-
-For portrait layout, derive playfield boundaries and paddle placements from actual logical dimensions. Ensure the UI rectangles do not overlap gameplay objects or become invalid. Use the playable area rather than the entire LCD height when mapping inputs and clamping paddles.
-
-### 8.2 Paddle movement
-
-For Player 1, use the stable up/down button state to compute a velocity:
-
-```c
-int direction = (int)input.p1_down - (int)input.p1_up;
-paddle1_y += direction * paddle_speed * dt;
-```
-
-For Player 2, the direction is -1 for up, +1 for down and 0 if neither or both buttons are held:
-
-```c
-int direction = (int)input.button_down - (int)input.button_up;
-paddle2_y += direction * paddle_speed * dt;
-```
-
-Clamp both paddle top edges between `play_top` and `play_bottom - paddle_height`. Implement a small `clampf()` helper or reuse an existing one. The example assumes left/right paddles and a y-axis increasing downward.
-
-### 8.3 Ball movement and collision detection
-
-Use velocity in pixels per second and floating-point positions:
-
-```c
-ball_x += ball_vx * dt;
-ball_y += ball_vy * dt;
-```
-
-A Cortex-M4 FPU can handle these calculations easily at the proposed rate. Use `float` values and `f`-suffixed constants. If using `sinf`, `cosf` or `sqrtf`, ensure the existing toolchain links the appropriate math library. A simple normalized vector method can also be used to avoid trigonometry.
-
-Required collision behavior:
-
-- At the top and bottom playfield boundaries, reflect the vertical component and resolve penetration. Test collisions only in the relevant movement direction to prevent repeated bounces.
-- At a paddle, reflect the horizontal direction only when the ball approaches that paddle and intersects its collision area. Place the ball outside the paddle after a collision to prevent it sticking or counting the same hit twice.
-- Compute the impact offset relative to the paddle center, clamp to [-1, 1] and derive the rebound angle. Limit the angle and enforce a reasonable horizontal velocity component. Handle corner contacts consistently.
-- Increase speed on a paddle hit, capped at the configured maximum magnitude; do not accidentally increase both components independently without a magnitude cap.
-- Ensure the ball cannot tunnel through paddles or walls at the maximum speed. A simple swept crossing test of the paddle's front face, with the interpolated vertical position at impact, or sufficiently small bounded substeps is acceptable. With the proposed 10 ms step and 260 px/s cap, displacement is at most 2.6 px per update, but still test fast and corner cases explicitly.
-- Handle wall and paddle collisions that occur in the same step consistently. A small bounded collision/substep loop is preferable to an unbounded loop.
-- Award a point exactly once when the ball crosses the appropriate scoring boundary. Define whether this occurs when its center or its entire radius leaves the playfield, and implement both sides symmetrically.
-- After a point, update the score, check the win condition and either enter `GAME_OVER` or reset to `GAME_SERVE`. Do not continue simulating the old ball after a score.
-
-The engine should expose simple functions along the lines of:
-
-```c
-void game_init(GameState *game);
-void game_command(GameState *game, GameCommand command);
-void game_step(GameState *game, const PlayerInput *input, float dt);
-void game_make_render_state(const GameState *game, RenderState *render);
-```
-
-These are suggestions, not a prescribed API. Keep types and public functions consistent with the final module boundaries. Avoid dynamic allocation, recursion, global mutable state shared across unrelated modules and unnecessarily complex collision mathematics.
-
----
-
-## 9. Suggested project organization
-
-Adapt to the existing e² studio source layout. Do not create a second standalone target firmware project if there is already a usable one.
+| Metric | Recorded result |
+| --- | ---: |
+| Game iterations | 7,286 |
+| Nominal game update period | 10 ms |
+| Mean update period | 9.9907 ms |
+| Minimum update period | 9.9714 ms |
+| Maximum update period | 10.0245 ms |
+| Maximum absolute period deviation | 28.5875 µs |
+| Reported game update frequency | 100.093 Hz |
+| Missed updates (counter) | 0 |
+| Minimum game logic execution time | 67 cycles / 0.279 µs |
+| Maximum game logic execution time | 629 cycles / 2.621 µs |
+| Reported mean game logic execution time | 67 cycles / 0.279 µs |
+| Display notifications | 3,643 |
+| GUIX event submissions | 3,695 |
+| GUIX draw operations | 3,667 |
+| Input snapshot publications | 3,642 |
+| Input snapshot age measurements | 7,286 |
+| Minimum input snapshot age | 8.713 µs |
+| Mean input snapshot age | 4.998 ms |
+| Maximum input snapshot age | 10.018 ms |
+| S4 / S5 IRQ counters | 0 / 0 |
+| Capacitive scans / scan errors (reported) | 7,752 / 10 |
+
+The mean period is close to the configured 10 ms target, with no missed updates reported in this run. From the iteration count and measured period, the run duration is estimated at approximately 72.8 seconds. This corresponds to about 50 display notifications and 50 input publications per second, with approximately 50.4 GUIX draw operations per second.
+
+These supplementary results have the following limitations:
+
+- GUIX draw counts measure software drawing activity, not the physical LCD refresh rate or necessarily unique presented frames.
+- The input timing metric describes the age of the latest input snapshot as consumed by the Game Thread. It is not physical button-to-display latency.
+- The reported mean game logic time equals its minimum; the averaging implementation and mixture of active and inactive states were not independently checked. The maximum is the largest observed sample, not a proven worst-case execution time.
+- The capacitive scan counters may cover a different reset interval; no error rate is inferred from them.
+- The mechanical interrupt counters do not establish that the configured IRQ callbacks fired.
+
+## 9. Memory utilization
+
+The normal firmware linker reports:
 
 ```text
-Pong_S7G2/
-├── README.md
-├── configuration.xml                  # Existing SSP configuration
-├── .project / .cproject               # Existing IDE/toolchain metadata
-├── src/
-│   ├── input_thread_entry.c           # Input FSM
-│   ├── game_thread_entry.c            # Game FSM and scheduling
-│   ├── display_thread_entry.c         # Display FSM and notifications
-│   ├── game.c / game.h                # Hardware-independent game engine
-│   ├── input.c / input.h              # Buttons, debounce
-│   ├── graphics.c / graphics.h        # GUIX event and draw callbacks
-│   ├── shared_data.c / shared_data.h  # Shared snapshots and command types
-│   ├── app_config.h                   # Timing and gameplay constants
-│   └── benchmark.c / benchmark.h      # Timing instrumentation
-├── synergy/                           # Existing SSP files; do not hand-edit
-├── synergy_gen/                       # Generated configuration
-├── guix_studio/                       # GUIX project/resources if applicable
-├── tests/
-│   └── test_game.c                    # Optional separate host build, recommended
-└── docs/
-    ├── setup.md                       # Reproducible hardware/build settings
-    ├── architecture.md                # Final FSMs, IRQs, RTOS objects
-    └── measurements.md                # Actual results or explicit unmeasured status
+text     data     bss      dec
+260204   3216     479960   743380
 ```
 
-Do not add files simply to match this tree. Reuse existing generated entry functions, GUIX handlers and configuration locations. Keep the final source organization understandable and ensure any new source files are actually included in the e² studio build. If the project uses a different generated-source convention, retain it.
+| Resource | Allocation | Available / utilization |
+| --- | ---: | --- |
+| Estimated flash (`text + data`) | 263,420 B (257.25 KiB) | 4 MiB / 6.28% |
+| Estimated static SRAM (`data + bss`) | 483,176 B (471.85 KiB) | 640 KiB / 73.73% |
+| LCD framebuffers | 327,680 B (320 KiB) | 50% of total SRAM |
+| Application thread stacks | 10,240 B (10 KiB) | Included in static allocations |
 
----
+Each framebuffer contains 256 × 320 pixels, including stride padding, at two bytes per pixel. The two buffers therefore account for half of the total available SRAM.
 
-## 10. Context-switch benchmark and performance evaluation
+The flash and SRAM figures are estimates derived from the linker size output; exact region placement is available in the linker map. These are static allocations, not measured runtime stack high-water values.
 
-The supplied laboratory example (`CI.pdf`, GForce Meter) documents two application threads, thread-level state diagrams, external IRQ callbacks communicating through semaphores, shared data and a context-switch benchmark using two equally prioritized threads, `tx_thread_relinquish()` and the Cortex-M DWT counter. Reproduce the relevant concepts in this project, without copying its measured result as if it were a new measurement.
+## 10. Project files
 
-### 10.1 Context-switch benchmark (required)
+The main project files and directories are:
 
-Implement a dedicated benchmark procedure using two application test threads, A and B, with identical priorities. The benchmark can be enabled in a separate build configuration, via a debugger-controlled test mode, or by another simple mechanism that isolates it from normal gameplay. Do not add two continuously runnable benchmark threads to the normal game. The game must still start and play normally in its default configuration.
+| Path | Contents |
+| --- | --- |
+| `configuration.xml` | Synergy hardware and thread configuration |
+| `.project`, `.cproject` | e² studio project metadata |
+| `src/` | Application source and generated thread entry functions |
+| `src/game.c`, `src/game.h` | Hardware-independent game engine |
+| `src/pong_app.h` | Application configuration, including benchmark selection |
+| `qe_gen/` | Generated capacitive touch configuration and sample code |
+| `synergy/`, `synergy_cfg/`, `synergy_gen/` | SSP drivers and generated configuration |
+| `tests/test_game.c` | Host-side game-engine tests |
+| `Debug/` | Generated makefiles and firmware build outputs |
+| `docs/` | Setup, architecture and measurement documentation |
 
-Enable DWT cycle counting using the CMSIS definitions available for the target core, for example:
+## 11. Build and run
+
+The project uses the existing e² studio `GUIApp` build configuration and the GNU Arm toolchain included with the Synergy environment.
+
+### e² studio
+
+1. Import the project using **File → Import → General → Existing Projects into Workspace**.
+2. Select the repository directory without copying it into another workspace directory.
+3. Set `PONG_CONTEXT_BENCHMARK` to `(0)` in `src/pong_app.h` for normal gameplay (the default).
+4. Clean and build the project in e² studio.
+5. Connect the SK-S7G2 through its DEBUG_USB connector.
+6. Launch the existing `GUIApp Debug` J-Link configuration and resume execution with `F8`.
+
+The normal build produces `Debug/GUIApp.elf` and `Debug/GUIApp.srec`.
+
+### Command-line build
+
+From the repository root in PowerShell, using the documented installation path:
+
+```powershell
+Set-Location Debug
+$make = 'C:\Renesas\Synergy\e2studio_v2025-01_ssp_v2.7.0\eclipse\plugins\com.renesas.ide.exttools.gnumake.win32.x86_64_4.3.1.v20240909-0854\mk\make.exe'
+& $make clean all
+```
+
+The path depends on the local e² studio installation. The existing generated GNU Make files are used rather than a separate build system.
+
+### Host tests
+
+The standalone game engine has a separate test program. With a native GCC compiler available, run from the repository root:
+
+```powershell
+gcc -std=c99 -Wall -Wextra -Wpedantic -Isrc tests/test_game.c src/game.c -o tests/test_game.exe
+& .\tests\test_game.exe
+```
+
+The documented expected output is `game tests: PASS`. This is a separate host executable, not part of the target firmware. A fresh host test log was not provided with the measurement captures.
+
+## 12. Diagnostic and measurement modes
+
+### Input diagnostics
+
+The debugger variable `g_pong_diagnostic_mode` enables the optional four-button diagnostic screen when set to `true`. It displays the current states of the controls using the same input initialization as the normal game.
+
+### Context-switch measurement
+
+The benchmark mode is selected in `src/pong_app.h`:
 
 ```c
-CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
-DWT->CYCCNT = 0;
-DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+#define PONG_CONTEXT_BENCHMARK (1)
 ```
 
-Check that the counter increments on the actual device. Do not reset the global DWT counter during gameplay profiling if other measurements depend on it. Prefer timestamp differences for repeatable measurements.
+After a clean build and flash, the experiment runs automatically. Suspend the target after completion and inspect `g_pong_benchmark` in **Window → Show View → Other → Debug → Expressions**. The structure includes `complete`, `valid_samples`, `samples[100]` and the cycle/time statistics.
 
-Suggested benchmark sequence, closely related to the laboratory example:
+Setting the macro back to `(0)` and rebuilding restores normal gameplay with the original thread priorities.
 
-1. Create threads A and B at equal priority, plus a synchronization semaphore initially zero.
-2. Configure the benchmark so time slicing, preemption thresholds, unrelated runnable threads and active framework tasks do not unexpectedly alter the intended sequence. Use an isolated test configuration or an explicitly verified arrangement. Keep interrupts enabled unless the benchmark methodology specifically justifies otherwise; record their influence.
-3. Start with B blocked on the semaphore. A releases B and relinquishes execution so that B runs.
-4. B records the start cycle count immediately before `tx_thread_relinquish()` to A. A records the end count immediately after its own `tx_thread_relinquish()` returns.
-5. Store the unsigned cycle difference in a static array. Repeat with a synchronization handshake that guarantees B is ready and A/B execute in the intended order on every iteration. Do not print or break in the measured interval.
-6. Collect, for example, 100 valid samples. Record minimum, mean, median, maximum and optionally a standard deviation. Record clock frequency, compiler optimization, ThreadX version, enabled interrupts and FPU configuration.
-7. Convert cycles to time using the actual core clock: `time_us = cycles * 1000000.0 / core_clock_hz`. At exactly 240 MHz, this simplifies to `cycles / 240.0`.
+### Gameplay instrumentation
 
-The measured interval includes scheduler/API and timestamp overhead, and potentially interrupt interference. Label it accurately as **observed relinquish/context-switch latency**, not a guaranteed pure register-save/restore cost. A separate round-trip benchmark is acceptable but involves two switches and must be labeled as a round trip, not a single-switch measurement. If measuring the timestamp overhead separately, report both raw and adjusted results and the adjustment method.
+In normal mode, `g_pong_performance` contains the game timing, display and input counters. The debugger variable `g_pong_performance_reset_request` can be set to `true` to request a reset of the runtime statistics.
 
-The reference GForce Meter report obtained 501 cycles (about 2.0875 µs at 240 MHz). That is contextual information, **not an expected pass/fail threshold or a measurement of this game**. Do not fabricate similar results.
+For a representative measurement, start a match, suspend execution, set the reset request, resume, play continuously and suspend again to inspect the collected values. Breakpoints and debugger interruptions during the measurement can affect timing.
 
-### 10.2 Game and display measurements
+## 13. Validation and documentation
 
-Use lightweight instrumentation and avoid printing every frame. Prefer DWT cycle differences for short execution intervals and ThreadX ticks or hardware timer timestamps for longer periods. If the DWT counter is shared, use a consistent enabled timebase and wrap-safe unsigned differences. At 240 MHz a 32-bit cycle counter wraps in about 17.9 seconds; keep each measured interval shorter than one wrap.
+The four-button diagnostic was tested on the physical board for press, hold, release and simultaneous input. The normal Pong application was played on hardware, and both the context-switch benchmark and runtime timing measurements were collected through the debugger. The reported normal firmware linked successfully.
 
-| Metric | Measurement method | Goal |
-| --- | --- | --- |
-| Game logic execution time | DWT before/after `game_step`; report min/mean/max | Well below the actual game period |
-| Game update period and jitter | Timestamp consecutive game iterations | Approximately 10 ms, document actual spread |
-| Missed game periods | Counter from overrun handling | Zero under normal gameplay preferred |
-| Render dispatch rate | Count successful custom events / elapsed seconds | About 50/s initially |
-| Actual GUIX rendering rate | Count completed draw/update operations at an appropriate point | Stable ≥25–30 FPS preferred |
-| Physical LCD refresh/presentation rate | Use available display-driver/vsync instrumentation if feasible | Distinguish from GUIX update rate |
-| Input-to-game latency | Timestamp notification/stable input and consumption in Game Thread | Record button debounce and scheduling delays separately |
-| Memory usage | Linker map/size output; include buffers and thread stacks | Fits actual target flash/SRAM |
-| Event coalescing and queue failures | Counters outside drawing critical paths | Bounded backlog, recovery, no lost persistent input state |
+The captured experiments establish the observed behavior for those runs. They do not establish long-term stability, runtime stack high-water usage or mechanical IRQ callback execution. The README documents the recorded implementation and results rather than the original implementation plan.
 
-Do not call render dispatch rate the physical LCD frame rate. If actual LCD presentation cannot be measured, report GUIX draw/update rate as a proxy with that limitation. Likewise, a timestamp at the button IRQ or CTSU callback is not the physical finger-to-screen latency. Report clearly defined software intervals; an oscilloscope, logic analyzer or high-speed camera is optional for more precise end-to-end measurements.
+Additional project documentation:
 
-Record timing under normal two-player gameplay, including both players moving and scoring. Use a representative optimized build and record the optimization settings. Test for at least 60 seconds of continuous activity and a longer stability run if the board is available. If benchmarking changes timing substantially, provide the instrumentation configuration and note the effect.
+- [`docs/setup.md`](docs/setup.md) — firmware build, flash and benchmark procedures.
+- [`docs/architecture.md`](docs/architecture.md) — thread responsibilities and synchronization objects.
+- [`docs/measurements.md`](docs/measurements.md) — debugger variables and instrumentation methodology. Its original unmeasured-result placeholders predate the hardware results recorded above.
 
-Provide a results table in `docs/measurements.md` with columns for metric, target, actual result, sample count, method and conditions. Use `Not measured — hardware unavailable` or an equally explicit reason for missing values. Never fill it with invented data.
+## References
 
----
-
-## 11. Implementation sequence
-
-Carry out the work in manageable, testable milestones. For any milestone already implemented, verify it and skip redundant work.
-
-| Milestone | Work | Verification |
-| --- | --- | --- |
-| M0 — Existing project baseline | Inspect versions, generated code and build configuration | Existing build outcome recorded |
-| M1 — Display | Reuse/configure LCD, GUIX and touch; draw static playfield and menu | LCD initializes; geometry, colors and menu touch work |
-| M2 — Buttons | Add GPIO/IRQ input and debounce | Press/hold/release and simultaneous press work correctly |
-| M3 — Capacitive buttons | Verify CTSU configuration and event handoff | S1/S3 press, release and simultaneous input verified |
-| M4 — Game engine | Implement pure-C game rules and host tests | Ball, paddles, scoring, state transitions and pause behavior pass |
-| M5 — ThreadX integration | Implement thread FSMs, periodic timer, snapshots, synchronization | Input/game/display run independently; no deadlocks/backlog |
-| M6 — UI and complete gameplay | Connect menu commands, drawing and final rules | Play a complete match, pause, resume and restart |
-| M7 — Benchmarks | Add isolated context-switch benchmark and profiling | Record actual results or explicitly mark hardware-dependent tasks |
-| M8 — Documentation and cleanup | Final build, pin/RTOS configuration and reproducibility notes | Clean build where possible; acceptance checklist updated |
-
-M0–M8 are identifiers for this README's new implementation sequence, not assertions about completed steps from the earlier roadmap.
-
-Avoid debugging several untested subsystems simultaneously. In particular, prove the CTSU buttons and GUIX display independently before attempting to diagnose gameplay behavior. If the environment lacks the relevant example project, locate it through official Renesas resources and use the version-matched instructions. Do not blindly paste configuration XML from a different board or SSP version.
-
----
-
-## 12. Tests and acceptance criteria
-
-### 12.1 Hardware-independent tests
-
-Where a host C compiler is available, compile the game engine separately from the firmware and add a small assertion-based test executable. No external test framework is necessary. For example, adapt a command of this form to the actual paths and source dependencies:
-
-```sh
-cc -std=c99 -Wall -Wextra -Wpedantic -Isrc tests/test_game.c src/game.c -lm -o test_game
-./test_game
-```
-
-Do not add the host test `main()` to the embedded target build. Use a separate test directory and document the exact command that actually works.
-
-At minimum, test:
-
-- Initialization and correct default mode/score.
-- Start and non-blocking serve countdown.
-- Player 1 up/down, simultaneous press, release behavior and invalid input handling.
-- Player 2 up/down, simultaneous press, idle and paddle boundary clamping.
-- Both paddles moving simultaneously in the same game step.
-- Ball reflection at both walls.
-- Collision with both paddles, different impact positions, correct direction and speed cap.
-- No repeated collision from a ball moving away from a paddle.
-- Near-corner and high-speed trajectories; no missed collision within the supported parameter range.
-- One point per miss, correct scoring on both sides, alternating serve direction.
-- Transition to game over on the winning point, with no further scoring afterward.
-- Pause freezes ball, score and countdown; resume preserves velocity and remaining countdown.
-- Restart resets all match state and does not inherit stale pause/serve conditions.
-- Long deterministic simulation without invalid coordinates, NaNs, out-of-bounds paddles or runaway speed.
-
-Add a small independent debounce test if the debounce logic is separated from hardware. Test noisy transitions and elapsed-time wrap where relevant.
-
-### 12.2 Board-level acceptance checklist
-
-Mark each item `PASS`, `FAIL`, or `NOT TESTED` with a short explanation. A successful build alone is not evidence that these work on the board.
-
-- [ ] The actual SK-S7G2 target builds with the existing SSP/compiler and flashes through J-Link.
-- [ ] Firmware starts reliably after reset/power cycle; initial menu appears.
-- [ ] LCD colors, logical dimensions and touch coordinates are correct.
-- [ ] S1 and S3 capacitive buttons control Player 1, not the LCD touch panel.
-- [ ] S1/S3 press, release and simultaneous input remain stable.
-- [ ] S4 moves Player 2 up; S5 moves down; held buttons move continuously; releasing stops movement.
-- [ ] Mechanical bounce does not cause unintended actions; both buttons held produce neutral motion.
-- [ ] Both players can move at once while the ball continues moving smoothly.
-- [ ] The ball bounces correctly, scores are correct and complete matches are playable.
-- [ ] Start, Pause, Resume, Restart and Play again respond correctly through the LCD touchscreen.
-- [ ] No phantom actions from held touch controls, stale button samples or outdated frame data.
-- [ ] All three application thread FSMs are present and execute as documented.
-- [ ] The two mechanical-button IRQ paths are configured and demonstrably notify the Input Thread.
-- [ ] Shared data is synchronized correctly; callbacks use context-safe non-blocking operations.
-- [ ] Timer-driven game updates continue during normal input and display processing.
-- [ ] Display event buffering remains bounded under intentionally delayed rendering and recovers afterward.
-- [ ] No hard faults, stack overflow, deadlock, unexpected reset or obvious memory corruption during sustained gameplay.
-- [ ] Context-switch benchmark follows the intended scheduling sequence and reports real measured cycles/time.
-- [ ] Performance measurements and memory usage are recorded, with assumptions and limitations.
-- [ ] Default firmware is the playable game, not a permanently running benchmark or test application.
-- [ ] Final project can be rebuilt using the documented settings without relying on undocumented local changes.
-
-### 12.3 Build and flash instructions
-
-Use the actual build system found in the repository. Record in `docs/setup.md`:
-
-1. Exact e² studio version, SSP version, compiler version, board selection and MCU.
-2. Required installed SSP packs, dependencies and GUIX/CTSU tooling.
-3. How to import/open the project (existing project metadata or documented import route).
-4. How to regenerate SSP configuration, and when regeneration is required.
-5. How to generate GUIX resources and CTSU tuning data, if required, including files and tool versions.
-6. Exact build configuration (Debug/Release or other existing configuration), commands if available, output firmware path and known warnings.
-7. How to connect the board, select the existing debug configuration, flash, run and observe the game.
-8. How to build/run the host tests and how to enable/disable benchmark mode.
-
-If e² studio project generation cannot be executed from Codex's environment, give an exact list of configurator changes: module stack, thread ownership, instance and callback names, IRQ channel, properties, object initial values and any code generation steps. Only specify settings supported by the verified SSP version; clearly mark any items that must be checked in the local GUI. Do not leave vague instructions such as "configure touch" or "add GUIX" as the only description of a blocker.
-
----
-
-## 13. Laboratory documentation requirements
-
-The supplied two-page GForce Meter sample demonstrates the following structure:
-
-- Page 1: short application description; two threads (Display Thread and Sensor Thread); per-thread state descriptions; FSM transition diagrams; shared data and semaphore notifications.
-- Page 2: external interrupt assignments (LCD touch on IRQ09/P004 and external sensor on IRQ15/P506 in that project); interrupt-to-semaphore handoff; equal-priority context-switch experiment using `tx_thread_relinquish()` and DWT cycle counting.
-
-The external MPU6500 sensor and IRQ15/P506 belong to the GForce Meter application. They are **not requirements for Pong**. Do not add that sensor or configure its IRQ simply to imitate the example.
-
-Prepare documentation for the completed Pong application that includes:
-
-1. Project title, short application description, board, RTOS, controls and gameplay rules.
-2. System architecture diagram showing application threads, framework contexts, hardware peripherals and communication paths.
-3. Input Thread, Game Thread and Display Thread descriptions, their real priorities, periods, states and transition diagrams.
-4. Separate game-level FSM (menu/serve/playing/paused/game over).
-5. Interrupt table including physical buttons, existing LCD touch IRQ and any actual CTSU/timer interrupt configuration; distinguish driver-managed interrupts from application callbacks.
-6. Synchronization table describing semaphores, mutexes, flags, queues and the shared data they protect or signal.
-7. Context-switch benchmark procedure and measured results, with the actual clock and benchmark limitations.
-8. Game timing, rendering rate, input responsiveness and memory use, where measured.
-9. Screenshots or photographs of the title screen, gameplay and game-over screen if real hardware captures are available; label any mockups as such.
-10. Short conclusion discussing feasibility, achieved performance, limitations and future extensions.
-
-Use Markdown and Mermaid or simple diagrams in `docs/architecture.md` for the working technical documentation. The eventual laboratory report may be written in Romanian and condensed to the instructor's requested format.
-
-The sample is a reference project, not the official grading rubric. Do not invent mandatory requirements beyond what it supports. Confirm with the instructor if an external hardware peripheral, specific minimum thread count, specific interrupt count or formal report template is mandatory. The core Pong design uses onboard peripherals only.
-
----
-
-## 14. Definition of done and expected final Codex response
-
-The expected outcome is a functional, reproducible embedded Pong project, not only an explanation or partially connected source files. Prioritize a correct simple implementation over adding optional features.
-
-Required deliverables:
-
-- Firmware source and the actual SSP/e² studio project configuration changes, where tooling permits.
-- Working game engine, three application thread responsibilities/FSMs, four physical button inputs, GUIX output and LCD touchscreen menu controls.
-- Correct synchronization, interrupt handoff, timer-driven scheduling and resource initialization.
-- Context-switch benchmark and lightweight game/display timing instrumentation.
-- Host-side game tests and test results if a suitable compiler is accessible.
-- Reproducible setup/build/flash instructions and final architecture documentation.
-- An honest hardware acceptance checklist and measurement results, including any unverified items.
-
-Do not prioritize optional sound, AI opponents, persistent high scores, wireless multiplayer, complex menus or advanced visual effects before the core game and laboratory requirements are complete. LED score indicators may be added after the main functionality is verified if they do not destabilize the build.
-
-At the end of the coding task, provide a concise implementation summary containing:
-
-1. What was implemented and which existing components were reused.
-2. Files changed, generated configuration changes and important design decisions.
-3. Exact build and test commands executed, with actual results and relevant errors.
-4. Which features were tested on the physical board, if any, and which remain unverified.
-5. Any required manual steps in e² studio, GUIX Studio or the CTSU tuning tool, with precise instructions.
-6. Known limitations, measured performance and remaining tasks.
-
-A task is not complete merely because source files exist. If the firmware cannot be built or the hardware is not accessible, complete the feasible implementation and report the exact blocker. Never claim that it compiles, flashes, renders or meets a timing target unless verified. Do not alter the project's scope silently to avoid a difficult peripheral.
-
----
-
-## 15. Reference material
-
-Use official Renesas documentation appropriate to the SSP version found in the repository. These references identify the relevant board and frameworks; they do not replace inspecting the actual installed APIs.
-
-- [SK-S7G2 Starter Kit — official resources](https://www.renesas.com/en/design-resources/boards-kits/rtk7sks7g2s00003bu): board specifications, examples and downloads.
-- [SK-S7G2 User's Manual](https://www.renesas.com/en/document/mat/s7g2-starter-kit-sk-s7g2-users-manual): board circuitry, capacitive buttons, mechanical buttons and pin mappings.
-- [GUIX Hello World for SK-S7G2 and PK-S5D9 — Application Project](https://www.renesas.com/en/document/apn/guix-hello-world-sk-s7g2-and-pk-s5d9-application-project): display, LCD touchscreen, GUIX configuration and sample project.
-- [GUIX Hello World video tutorial](https://www.renesas.com/en/video/guix-hello-world-sk-s7g2-starter-kit): e² studio setup walkthrough.
-- The installed QE Touch generated sample and `qe_gen/` files are the reference for the two-button CTSU configuration.
-- [Renesas QE for Capacitive Touch](https://www.renesas.com/en/software-tool/qe-capacitive-touch-development-assistance-tool-capacitive-touch-sensors): capacitive sensing configuration/tuning tools; select the appropriate **Synergy** tooling, not RA FSP examples.
-- [S7G2 MCU product documentation](https://www.renesas.com/en/products/s7g2): MCU hardware and technical documentation.
-- Local laboratory reference: `CI.pdf`, **Proiect CI: GForce Meter**, pages 1–2 (if present in the repository; the relevant requirements and context are summarized in this README).
-
-Use the installed SSP documentation and source headers for ThreadX, GUIX, IOPORT, External IRQ, timer and CTSU APIs. Some official example downloads may require a Renesas account or an older compatible SSP package. If access is blocked, report the exact missing package or example and do not pretend it was inspected.
+- [Renesas SK-S7G2 Starter Kit](https://www.renesas.com/en/design-resources/boards-kits/rtk7sks7g2s00003bu)
+- [SK-S7G2 User's Manual](https://www.renesas.com/en/document/mat/s7g2-starter-kit-sk-s7g2-users-manual)
+- [GUIX Hello World application project](https://www.renesas.com/en/document/apn/guix-hello-world-sk-s7g2-and-pk-s5d9-application-project)
+- [Renesas Synergy Software Package (SSP)](https://www.renesas.com/en/software-tool/renesas-synergy-software-package-ssp)
+- [QE for Capacitive Touch](https://www.renesas.com/en/software-tool/qe-capacitive-touch-development-assistance-tool-capacitive-touch-sensors)
